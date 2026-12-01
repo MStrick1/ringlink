@@ -1,6 +1,6 @@
 {
   "name": "ringlink",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "engines": {
     "node": ">=22"
@@ -8,6 +8,8 @@
   "scripts": {
     "test": "node --test test.js",
     "build": "node build.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "prepare:archive": "node prepare-archive.js",
+    "test:import": "python3 -m unittest discover -s scripts -p 'test_*.py'"
   }
 }

@@ -1,6 +1,6 @@
 const RingLink = (()=>{
- const excluded = /battle[\s-]*royal(?:e)?|royal[\s-]*rumble|casino[\s-]*gauntlet|gauntlet|aztec[\s-]*warfare|reverse[\s-]*battle|rumble|royal[\s-]*rampage/i;
- const normalize = s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const excluded = /battle[\s_-]*royal(?:e)?|royal[\s-]*rumble|casino[\s-]*gauntlet|gauntlet|aztec[\s-]*warfare|reverse[\s-]*battle|rumble|royal[\s-]*rampage/i;
+ const normalize = s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  function build(data){
   const adj=new Map(), names=new Map(), aliases=new Map(); let valid=0, skipped=0;
   function register(n){if(!adj.has(n)){adj.set(n,new Map());const k=normalize(n);if(!names.has(k))names.set(k,new Set());names.get(k).add(n);}}
@@ -13,7 +13,7 @@ const RingLink = (()=>{
   }
   for(const [n,as] of Object.entries(data.aliases||{})){if(!adj.has(n)||!Array.isArray(as))continue;for(const a of as){if(typeof a!=='string')continue;const k=normalize(a);if(!names.has(k))names.set(k,new Set());names.get(k).add(n);if(!aliases.has(n))aliases.set(n,[]);aliases.get(n).push(a);}}
   const roster=[...adj.keys()].sort((a,b)=>a.localeCompare(b));
-  const resolve=s=>{const set=names.get(normalize(s));return set?.size===1?[...set][0]:null;};
+  const resolve=s=>{if(adj.has(s))return s;const set=names.get(normalize(s));return set?.size===1?[...set][0]:null;};
   const edges=(a,b)=>adj.get(a)?.get(b)||[];
   function path(a,b){if(!adj.has(a)||!adj.has(b))return null;const q=[a],prev=new Map([[a,null]]);for(let i=0;i<q.length;i++){const x=q[i];if(x===b){let chain=[];for(let y=b;y!==null;y=prev.get(y))chain.push(y);return chain.reverse();}for(const y of adj.get(x).keys())if(!prev.has(y)){prev.set(y,x);q.push(y);}}return null;}
   return {roster,resolve,edges,path,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};

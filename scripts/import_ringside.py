@@ -1,0 +1,125 @@
+"""Build a graph-preserving evidence archive from Ringside CSV tables."""
+import argparse, csv, json, os, re, shutil, tempfile, unicodedata, urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
+REV = "61205b6"
+TABLES = {
+    "wrestlers": {"id", "ring_name"},
+    "wrestler_aliases": {"wrestler_id", "alias"},
+    "promotions": {"id", "abbreviation"},
+    "events": {"id", "name", "date", "promotion_id", "cagematch_id"},
+    "matches": {"id", "event_id", "match_type", "stipulation"},
+    "match_participants": {"match_id", "wrestler_id", "team_number", "entry_order"},
+}
+EXCLUDED = re.compile(r"battle\s*royal|rumble|gauntlet|aztec\s*warfare|royal\s*rampage|casino\s*battle|battle\s*bowl|world\s*war\s*(3|iii)|battle\s*riot", re.I)
+ALLOWED = set("singles|tag team|triple threat|fatal four way|four way|five way|six way|ladder|cage|steel cage|hell in a cell|handicap|elimination chamber|war games|wargames|six man tag|eight man tag|ten man tag|trios|three way|deathmatch|hardcore|street fight|no dq|no disqualification|tables|tlc|iron man|last man standing|submission|2 out of 3 falls|two out of three falls".split("|"))
+
+def norm(s):
+    return "".join(c for c in unicodedata.normalize("NFKD", s).lower() if c.isalnum())
+
+def kind(s):
+    return " ".join(re.sub(r"[_-]+", " ", s.lower()).split())
+
+def rows(d, table):
+    with (d / (table + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+        r = csv.DictReader(f)
+        if TABLES[table] - set(r.fieldnames or []):
+            raise ValueError(f"Missing required columns: {table}")
+        for row in r:
+            yield {k: (v or "").strip() for k,v in row.items() if k is not None}
+
+def convert(d):
+    d = Path(d)
+    report = Counter()
+    w = {r["id"]: r["ring_name"] for r in rows(d,"wrestlers") if r["id"] and r["ring_name"]}
+    counts = Counter(norm(n) for n in w.values())
+    names = {i: n if counts[norm(n)] == 1 else f"{n} [Ringside {i}]" for i,n in w.items()}
+    aliases = defaultdict(set)
+    for i,n in w.items():
+        if names[i] != n:
+            aliases[names[i]].add(n)
+    for r in rows(d,"wrestler_aliases"):
+        if r["wrestler_id"] in names and r["alias"]:
+            aliases[names[r["wrestler_id"]]].add(r["alias"])
+    promos = {r["id"]:r["abbreviation"] for r in rows(d,"promotions")}
+    events = {r["id"]:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for r in rows(d,"events")}
+    parts = defaultdict(list)
+    for r in rows(d,"match_participants"):
+        parts[r["match_id"]].append((r["wrestler_id"],r["team_number"],r["entry_order"]))
+    seen, used, witnesses = set(), set(), []
+    for m in rows(d,"matches"):
+        report["sourceMatches"] += 1
+        mid = m["id"]
+        k,stip = kind(m["match_type"]),kind(m["stipulation"])
+        ps = parts.pop(mid, [])
+        if EXCLUDED.search(k+" "+stip) or any(p[2] for p in ps):
+            report["excludedBattleRoyalOrGauntlet"] += 1
+            continue
+        if k not in ALLOWED:
+            report["unknownMatchType"] += 1
+            continue
+        ids = [p[0] for p in ps]
+        if len(ids)<2 or len(ids)!=len(set(ids)) or any(i not in names for i in ids):
+            report["invalidParticipants"] += 1
+            continue
+        teams = defaultdict(list)
+        if k=="singles" and len(ids)==2 and all(not p[1] for p in ps):
+            teams = {"0":[ids[0]],"1":[ids[1]]}
+        elif all(re.fullmatch(r"\d+",p[1]) for p in ps):
+            for i,t,_ in ps:
+                teams[str(int(t))].append(i)
+        else:
+            report["ambiguousTeams"] += 1
+            continue
+        sides = list(teams.values())
+        if (len(sides)<2 or (k=="singles" and (len(ids)!=2 or len(sides)!=2))
+            or (k=="tag team" and any(len(s)<2 for s in sides))
+            or (k in {"triple threat","three way"} and (len(sides)!=3 or len(ids)!=3))
+            or (k in {"fatal four way","four way"} and (len(sides)!=4 or len(ids)!=4))):
+            report["ambiguousTeams"] += 1
+            continue
+        e = events.get(m["event_id"])
+        if not e or not all(e[:3]):
+            report["missingEventMetadata"] += 1
+            continue
+        event,date,promo,eid = e
+        pairs = {tuple(sorted((a,b))) for j,side in enumerate(sides) for other in sides[j+1:] for a in side for b in other}
+        report["qualifyingMatches"] += 1
+        if not pairs-seen:
+            continue
+        seen.update(pairs)
+        used.update(ids)
+        url = "https://www.cagematch.net/?id=1&nr="+eid if eid.isdigit() and int(eid)>0 else BASE+"/tree/"+REV
+        witnesses.append({"id":"ringside-"+mid,"event":event,"date":date,"promotion":promo,"kind":k+(" ("+stip+")" if stip and stip!=k else ""),"url":url,"sides":[[names[i] for i in side] for side in sides]})
+    report.update({"witnessMatches":len(witnesses),"opponentPairs":len(seen),"wrestlers":len(used),"orphanParticipantGroups":len(parts)})
+    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True}}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--csv-dir",type=Path)
+    p.add_argument("--download",action="store_true")
+    p.add_argument("--output",type=Path,default=Path("generated/archive.json"))
+    a=p.parse_args()
+    if bool(a.csv_dir)==a.download:
+        p.error("choose --csv-dir or --download")
+    with tempfile.TemporaryDirectory() as tmp:
+        d=a.csv_dir or Path(tmp)
+        if a.download:
+            for table in TABLES:
+                print("Downloading",table,flush=True)
+                with urllib.request.urlopen(f"{BASE}/resolve/{REV}/{table}.csv",timeout=120) as r,(d/(table+".csv")).open("wb") as f:
+                    shutil.copyfileobj(r,f)
+        archive=convert(d)
+        report=archive["meta"]["importReport"]
+        if not archive["matches"] or (a.download and report["qualifyingMatches"]<1000):
+            raise SystemExit(f"Unexpectedly small archive: {report}")
+        a.output.parent.mkdir(parents=True,exist_ok=True)
+        temp=a.output.with_suffix(".tmp")
+        temp.write_text(json.dumps(archive,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+        os.replace(temp,a.output)
+        print(json.dumps(report,indent=2))
+
+if __name__=="__main__":
+    main()
