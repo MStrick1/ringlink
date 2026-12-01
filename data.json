@@ -1,0 +1,640 @@
+{
+  "label": "Curated starter archive",
+  "matches": [
+    {
+      "id": "1",
+      "event": "WrestleMania 8",
+      "date": "1992-04-05",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Hulk Hogan"
+        ],
+        [
+          "Sid Justice"
+        ]
+      ]
+    },
+    {
+      "id": "2",
+      "event": "WrestleMania 8",
+      "date": "1992-04-05",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Ric Flair"
+        ],
+        [
+          "Randy Savage"
+        ]
+      ]
+    },
+    {
+      "id": "3",
+      "event": "WrestleMania 8",
+      "date": "1992-04-05",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Bret Hart"
+        ],
+        [
+          "Roddy Piper"
+        ]
+      ]
+    },
+    {
+      "id": "4",
+      "event": "WrestleMania 8",
+      "date": "1992-04-05",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "The Undertaker"
+        ],
+        [
+          "Jake Roberts"
+        ]
+      ]
+    },
+    {
+      "id": "5",
+      "event": "WrestleMania 18",
+      "date": "2002-03-17",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/18/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "The Rock"
+        ],
+        [
+          "Hulk Hogan"
+        ]
+      ]
+    },
+    {
+      "id": "6",
+      "event": "WrestleMania 19",
+      "date": "2003-03-30",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/19/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Shawn Michaels"
+        ],
+        [
+          "Chris Jericho"
+        ]
+      ]
+    },
+    {
+      "id": "7",
+      "event": "WrestleMania 20",
+      "date": "2004-03-14",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/20/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Christian Cage"
+        ],
+        [
+          "Chris Jericho"
+        ]
+      ]
+    },
+    {
+      "id": "8",
+      "event": "WrestleMania 24",
+      "date": "2008-03-30",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/24/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Shawn Michaels"
+        ],
+        [
+          "Ric Flair"
+        ]
+      ]
+    },
+    {
+      "id": "9",
+      "event": "WrestleMania 25",
+      "date": "2009-04-05",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/25/results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "The Undertaker"
+        ],
+        [
+          "Shawn Michaels"
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "event": "WrestleMania 26",
+      "date": "2010-03-28",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/26/matches/wrestlemaniaresults",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Chris Jericho"
+        ],
+        [
+          "Adam Copeland"
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "event": "WrestleMania 26",
+      "date": "2010-03-28",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/26/matches/wrestlemaniaresults",
+      "kind": "Singles",
+      "sides": [
+        [
+          "The Undertaker"
+        ],
+        [
+          "Shawn Michaels"
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "event": "WrestleMania 28",
+      "date": "2012-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "The Rock"
+        ],
+        [
+          "John Cena"
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "event": "WrestleMania 28",
+      "date": "2012-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+      "kind": "Hell in a Cell",
+      "sides": [
+        [
+          "The Undertaker"
+        ],
+        [
+          "Triple H"
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "event": "WrestleMania 28",
+      "date": "2012-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "CM Punk"
+        ],
+        [
+          "Chris Jericho"
+        ]
+      ]
+    },
+    {
+      "id": "15",
+      "event": "Royal Rumble",
+      "date": "2017-01-29",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/royalrumble/2017/article/royal-rumble-2017-results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "AJ Styles"
+        ],
+        [
+          "John Cena"
+        ]
+      ]
+    },
+    {
+      "id": "16",
+      "event": "WrestleMania 37",
+      "date": "2021-04-11",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-37-night-2/kevin-owens-vs-sami-zayn-results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Kevin Owens"
+        ],
+        [
+          "Sami Zayn"
+        ]
+      ]
+    },
+    {
+      "id": "17",
+      "event": "WrestleMania 39",
+      "date": "2023-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/the-usos-vs-kevin-owens-sami-zayn-results",
+      "kind": "Tag team",
+      "sides": [
+        [
+          "Kevin Owens",
+          "Sami Zayn"
+        ],
+        [
+          "Jimmy Uso",
+          "Jey Uso"
+        ]
+      ]
+    },
+    {
+      "id": "18",
+      "event": "WrestleMania 39",
+      "date": "2023-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/39",
+      "kind": "Singles",
+      "sides": [
+        [
+          "John Cena"
+        ],
+        [
+          "Austin Theory"
+        ]
+      ]
+    },
+    {
+      "id": "19",
+      "event": "WrestleMania 39",
+      "date": "2023-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/39",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Rey Mysterio"
+        ],
+        [
+          "Dominik Mysterio"
+        ]
+      ]
+    },
+    {
+      "id": "20",
+      "event": "WrestleMania 39",
+      "date": "2023-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/39",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Rhea Ripley"
+        ],
+        [
+          "Charlotte Flair"
+        ]
+      ]
+    },
+    {
+      "id": "21",
+      "event": "WrestleMania 39",
+      "date": "2023-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/39",
+      "kind": "Six-person tag",
+      "sides": [
+        [
+          "Trish Stratus",
+          "Lita",
+          "Becky Lynch"
+        ],
+        [
+          "Bayley",
+          "Dakota Kai",
+          "IYO SKY"
+        ]
+      ]
+    },
+    {
+      "id": "22",
+      "event": "WrestleMania 39",
+      "date": "2023-04-01",
+      "promotion": "WWE",
+      "url": "https://www.wwe.com/shows/wrestlemania/39",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Seth Rollins"
+        ],
+        [
+          "Logan Paul"
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "event": "WrestleDream",
+      "date": "2023-10-01",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-wrestledream-results",
+      "kind": "Two out of three falls",
+      "sides": [
+        [
+          "Darby Allin"
+        ],
+        [
+          "Christian Cage"
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "event": "Revolution",
+      "date": "2024-03-03",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-revolution-2024-results",
+      "kind": "Tornado tag",
+      "sides": [
+        [
+          "Darby Allin",
+          "Sting"
+        ],
+        [
+          "Matt Jackson",
+          "Nick Jackson"
+        ]
+      ]
+    },
+    {
+      "id": "25",
+      "event": "Revolution",
+      "date": "2020-02-29",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-revolution-results",
+      "kind": "Tag team",
+      "sides": [
+        [
+          "Kenny Omega",
+          "Hangman Adam Page"
+        ],
+        [
+          "Matt Jackson",
+          "Nick Jackson"
+        ]
+      ]
+    },
+    {
+      "id": "26",
+      "event": "Dynamite",
+      "date": "2024-02-07",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/aew-world-tag-team-championship-history",
+      "kind": "Tornado tag",
+      "sides": [
+        [
+          "Sting",
+          "Darby Allin"
+        ],
+        [
+          "Ricky Starks",
+          "Big Bill"
+        ]
+      ]
+    },
+    {
+      "id": "27",
+      "event": "All In Texas",
+      "date": "2025-07-12",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-all-in-texas-results-recap",
+      "kind": "Three-way tag",
+      "sides": [
+        [
+          "Christian Cage",
+          "Nick Wayne"
+        ],
+        [
+          "Kevin Knight",
+          "Mike Bailey"
+        ],
+        [
+          "Bobby Lashley",
+          "Shelton Benjamin"
+        ]
+      ]
+    },
+    {
+      "id": "28",
+      "event": "Collision",
+      "date": "2024-11-09",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-collision-results-for-november-9-2024",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Nick Wayne"
+        ],
+        [
+          "AR Fox"
+        ]
+      ]
+    },
+    {
+      "id": "29",
+      "event": "WrestleDream",
+      "date": "2024-10-12",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-wrestledream-2024-results",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Darby Allin"
+        ],
+        [
+          "Brody King"
+        ]
+      ]
+    },
+    {
+      "id": "30",
+      "event": "All In London",
+      "date": "2024-08-25",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/news/aew-all-in-london-2024-results",
+      "kind": "Coffin match",
+      "sides": [
+        [
+          "Jack Perry"
+        ],
+        [
+          "Darby Allin"
+        ]
+      ]
+    },
+    {
+      "id": "31",
+      "event": "Dynamite",
+      "date": "2025-08-27",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/news/aew-dynamite-results-recap-august-27-2025-kenny-omega-saves-hangman-copeland-and-cage-challenge-ftr-more",
+      "kind": "Falls count anywhere",
+      "sides": [
+        [
+          "Darby Allin"
+        ],
+        [
+          "Claudio Castagnoli"
+        ]
+      ]
+    },
+    {
+      "id": "32",
+      "event": "Dynamite",
+      "date": "2023-09-06",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-september-6-2023",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Nick Wayne"
+        ],
+        [
+          "Darby Allin"
+        ]
+      ]
+    },
+    {
+      "id": "33",
+      "event": "Dynamite: Fyter Fest",
+      "date": "2023-08-23",
+      "promotion": "AEW",
+      "url": "https://www.allelitewrestling.com/post/aew-dynamite-fyter-fest-2023-results",
+      "kind": "Tornado tag",
+      "sides": [
+        [
+          "Swerve Strickland",
+          "AR Fox"
+        ],
+        [
+          "Darby Allin",
+          "Nick Wayne"
+        ]
+      ]
+    },
+    {
+      "id": "34",
+      "event": "DEFY 50",
+      "date": "2022-02-26",
+      "promotion": "DEFY",
+      "url": "https://www.allelitewrestling.com/post/aew-dynamite-preview-for-may-22-2024",
+      "kind": "Singles",
+      "sides": [
+        [
+          "Swerve Strickland"
+        ],
+        [
+          "Nick Wayne"
+        ]
+      ]
+    }
+  ],
+  "aliases": {
+    "Christian Cage": [
+      "Christian"
+    ],
+    "Adam Copeland": [
+      "Edge",
+      "Cope"
+    ],
+    "Claudio Castagnoli": [
+      "Cesaro"
+    ],
+    "The Rock": [
+      "Rock",
+      "Dwayne Johnson"
+    ],
+    "Hulk Hogan": [
+      "Hollywood Hogan",
+      "Hollywood Hulk Hogan"
+    ],
+    "Sid Justice": [
+      "Sycho Sid",
+      "Sid Vicious"
+    ],
+    "Jake Roberts": [
+      "Jake The Snake Roberts"
+    ],
+    "The Undertaker": [
+      "Undertaker"
+    ],
+    "Triple H": [
+      "HHH",
+      "Hunter Hearst Helmsley"
+    ],
+    "Shawn Michaels": [
+      "HBK"
+    ],
+    "Chris Jericho": [
+      "Y2J"
+    ],
+    "Kenny Omega": [
+      "Omega"
+    ],
+    "Hangman Adam Page": [
+      "Adam Page",
+      "Hangman Page"
+    ],
+    "Mike Bailey": [
+      "Speedball Mike Bailey"
+    ],
+    "Big Bill": [
+      "Big Cass"
+    ],
+    "Matt Jackson": [
+      "Matthew Jackson"
+    ],
+    "Nick Jackson": [
+      "Nicholas Jackson"
+    ],
+    "IYO SKY": [
+      "Io Shirai"
+    ],
+    "Seth Rollins": [
+      "Seth Freakin Rollins"
+    ],
+    "Sami Zayn": [
+      "El Generico"
+    ],
+    "Kevin Owens": [
+      "Kevin Steen"
+    ]
+  }
+}

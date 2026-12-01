@@ -1,0 +1,23 @@
+const RingLink = (()=>{
+ const excluded = /battle[\s-]*royal(?:e)?|royal[\s-]*rumble|casino[\s-]*gauntlet|gauntlet|aztec[\s-]*warfare|reverse[\s-]*battle|rumble|royal[\s-]*rampage/i;
+ const normalize = s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ function build(data){
+  const adj=new Map(), names=new Map(), aliases=new Map(); let valid=0, skipped=0;
+  function register(n){if(!adj.has(n)){adj.set(n,new Map());const k=normalize(n);if(!names.has(k))names.set(k,new Set());names.get(k).add(n);}}
+  for(const m of data.matches){
+   if(!m || typeof m.kind!=='string'||!m.kind.trim()||excluded.test(m.kind)||!Array.isArray(m.sides)||m.sides.length<2||!m.sides.every(s=>Array.isArray(s)&&s.length&&s.every(n=>typeof n==='string'&&n.trim()))||new Set(m.sides.flat()).size!==m.sides.flat().length||!m.event||!m.date||!m.promotion||typeof m.url!=='string'||!/^https?:\/\//i.test(m.url)){skipped++;continue;}
+   valid++;m.sides.flat().forEach(register);
+   for(let i=0;i<m.sides.length;i++)for(let j=i+1;j<m.sides.length;j++)for(const a of m.sides[i])for(const b of m.sides[j]){
+    for(const [x,y] of [[a,b],[b,a]]){const neighbors=adj.get(x);if(!neighbors.has(y))neighbors.set(y,[]);neighbors.get(y).push(m);}
+   }
+  }
+  for(const [n,as] of Object.entries(data.aliases||{})){if(!adj.has(n)||!Array.isArray(as))continue;for(const a of as){if(typeof a!=='string')continue;const k=normalize(a);if(!names.has(k))names.set(k,new Set());names.get(k).add(n);if(!aliases.has(n))aliases.set(n,[]);aliases.get(n).push(a);}}
+  const roster=[...adj.keys()].sort((a,b)=>a.localeCompare(b));
+  const resolve=s=>{const set=names.get(normalize(s));return set?.size===1?[...set][0]:null;};
+  const edges=(a,b)=>adj.get(a)?.get(b)||[];
+  function path(a,b){if(!adj.has(a)||!adj.has(b))return null;const q=[a],prev=new Map([[a,null]]);for(let i=0;i<q.length;i++){const x=q[i];if(x===b){let chain=[];for(let y=b;y!==null;y=prev.get(y))chain.push(y);return chain.reverse();}for(const y of adj.get(x).keys())if(!prev.has(y)){prev.set(y,x);q.push(y);}}return null;}
+  return {roster,resolve,edges,path,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
+ }
+ return {build,normalize};
+})();
+if(typeof module!=='undefined')module.exports=RingLink;
