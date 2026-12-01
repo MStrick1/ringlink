@@ -1,6 +1,8 @@
 const fs=require('node:fs'),path=require('node:path');
+require('./prepare-archive');
+const archive=process.env.ARCHIVE_FILE||(process.env.RINGLINK_IMPORT_RINGSIDE==='1'?'generated/archive.json':'data.json');
 const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
-const html=read('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*DATA*/',()=>read('data.json').replace(/<\//g,'<\\/'));
+const html=read('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*DATA*/',()=>fs.readFileSync(path.resolve(__dirname,archive),'utf8').replace(/<\//g,'<\\/'));
 const base=(process.env.RINGLINK_API_BASE||'').trim().replace(/\/$/,'');
 if(base&&!/^https?:\/\//i.test(base))throw Error('RINGLINK_API_BASE must be an HTTP(S) URL');
 fs.mkdirSync(path.join(__dirname,'dist'),{recursive:true});

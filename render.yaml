@@ -3,7 +3,7 @@ services:
     name: ringlink-api
     runtime: node
     plan: free
-    buildCommand: npm test
+    buildCommand: npm test && npm run prepare:archive
     startCommand: npm start
     healthCheckPath: /health
     envVars:

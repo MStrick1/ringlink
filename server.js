@@ -3,11 +3,11 @@ const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
 const {build,normalize}=require('./engine');
-const archive=JSON.parse(fs.readFileSync(process.env.ARCHIVE_FILE||path.join(__dirname,'data.json'),'utf8'));
+const archive=JSON.parse(fs.readFileSync(process.env.ARCHIVE_FILE||path.join(__dirname,process.env.RINGLINK_IMPORT_RINGSIDE==='1'?'generated/archive.json':'data.json'),'utf8'));
 if(!Array.isArray(archive.matches))throw Error('Archive requires matches array');
 const graph=build(archive);
 if(!graph.valid)throw Error('No valid matches');
-const stats={wrestlers:graph.roster.length,matches:graph.valid,excluded:graph.skipped,opponentPairs:graph.edgeCount};
+const stats={wrestlers:graph.roster.length,matches:graph.valid,excluded:graph.skipped,opponentPairs:graph.edgeCount,importReport:archive.meta?.importReport||null};
 function handler(req,res){
  const headers={'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
  const send=(code,body)=>{res.writeHead(code,headers);res.end(JSON.stringify(body));};
