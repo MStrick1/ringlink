@@ -20,7 +20,7 @@ fs.writeFileSync(path.join(__dirname,'dist',jsonFile),compact);
 const config={gzip:gzipFile,json:jsonFile,bytes:compressed.length};
 const base=(process.env.RINGLINK_API_BASE||'').trim().replace(/\/$/,'');
 if(base&&!/^https?:\/\//i.test(base))throw Error('RINGLINK_API_BASE must be an HTTP(S) URL');
-const html=read('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*CODEC*/',()=>read('archive-codec.js')).replace('/*ARCHIVE_CONFIG*/',()=>JSON.stringify(config));
+const html=read('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*CODEC*/',()=>read('archive-codec.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*ARCHIVE_CONFIG*/',()=>JSON.stringify(config));
 fs.writeFileSync(path.join(__dirname,'dist/index.html'),html);
 fs.writeFileSync(path.join(__dirname,'dist/config.js'),'window.RINGLINK_API_BASE='+JSON.stringify(base)+';\n');
 console.log('RingLink archive:',JSON.stringify({records:original.matches.length,originalJSONBytes:Buffer.byteLength(JSON.stringify(original)),originalGzipBytes:zlib.gzipSync(Buffer.from(JSON.stringify(original)),{level:9}).length,compactJSONBytes:compact.length,downloadBytes:compressed.length,homepageBytes:Buffer.byteLength(html),hash},null,2));
