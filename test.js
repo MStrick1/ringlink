@@ -7,3 +7,11 @@ test('opponents only, no battle royals or Rumbles, aliases, multiway and shortes
 });
 test('starter archive rules',()=>{const g=build(require('./data.json'));assert.equal(g.resolve('Edge'),'Adam Copeland');assert.equal(g.edges('Jimmy Uso','Jey Uso').length,0);assert.equal(g.edges('Darby Allin','Sting').length,0);assert.ok(g.path('Nick Wayne','Ric Flair'));});
 test('HTTP API returns evidence and rejects invalid names',async()=>{const s=http.createServer(handler);await new Promise(r=>s.listen(0,'127.0.0.1',r));try{const base='http://127.0.0.1:'+s.address().port;const h=await fetch(base+'/health');assert.equal(h.status,200);assert.equal((await h.json()).status,'ok');const p=await (await fetch(base+'/api/path?from=Nick%20Wayne&to=Ric%20Flair')).json();assert.ok(p.found);assert.equal(p.links.length,p.degrees);assert.ok(p.links.every(x=>x.matches.length));const e=await (await fetch(base+'/api/edge?from=Jimmy%20Uso&to=Jey%20Uso')).json();assert.equal(e.valid,false);assert.equal((await fetch(base+'/api/path?from=Unknown&to=Ric%20Flair')).status,400);}finally{await new Promise(r=>s.close(r));}});
+
+const {pack,unpack}=require('./archive-codec'),zlib=require('node:zlib');
+test('lossless compact archive, including aliases and all match evidence',()=>{
+ const original=require('./data.json');const packed=pack(original);const zipped=zlib.gzipSync(JSON.stringify(packed));const restored=unpack(JSON.parse(zlib.gunzipSync(zipped)));
+ assert.deepEqual(restored,original);const a=build(original),b=build(restored);assert.deepEqual(a.roster,b.roster);assert.equal(a.edgeCount,b.edgeCount);assert.equal(a.valid,b.valid);assert.deepEqual(a.path('Nick Wayne','Ric Flair'),b.path('Nick Wayne','Ric Flair'));
+});
+test('archive metadata and duplicate names remain distinct',()=>{const a={matches:[{...m,id:'x',sides:[['Same [1]'],['Same [2]']],extra:{source:1}}],aliases:{'Same [1]':['Alias'],'Same [2]':['Alias']},meta:{importReport:{qualifyingMatches:9}}};assert.deepEqual(unpack(pack(a)),a);assert.equal(build(unpack(pack(a))).resolve('Alias'),null);});
+test('corrupt archive is rejected',()=>{assert.throws(()=>unpack({version:2}));});
