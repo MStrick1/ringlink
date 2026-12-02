@@ -2,6 +2,7 @@
 import argparse, csv, json, os, re, shutil, tempfile, unicodedata, urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
+from wrestler_identities import reconcile
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -33,21 +34,18 @@ def rows(d, table):
 def convert(d):
     d = Path(d)
     report = Counter()
-    w = {r["id"]: r["ring_name"] for r in rows(d,"wrestlers") if r["id"] and r["ring_name"]}
-    counts = Counter(norm(n) for n in w.values())
-    names = {i: n if counts[norm(n)] == 1 else f"{n} [Ringside {i}]" for i,n in w.items()}
-    aliases = defaultdict(set)
-    for i,n in w.items():
-        if names[i] != n:
-            aliases[names[i]].add(n)
+    records = {r["id"]: r for r in rows(d,"wrestlers") if r["id"] and r["ring_name"]}
+    aliases_by_id = defaultdict(list)
     for r in rows(d,"wrestler_aliases"):
-        if r["wrestler_id"] in names and r["alias"]:
-            aliases[names[r["wrestler_id"]]].add(r["alias"])
+        if r["wrestler_id"] in records and r["alias"]:
+            aliases_by_id[r["wrestler_id"]].append(r["alias"])
     promos = {r["id"]:r["abbreviation"] for r in rows(d,"promotions")}
     events = {r["id"]:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for r in rows(d,"events")}
     parts = defaultdict(list)
     for r in rows(d,"match_participants"):
         parts[r["match_id"]].append((r["wrestler_id"],r["team_number"],r["entry_order"]))
+    identity,names,aliases,audit = reconcile(records,aliases_by_id,parts.values())
+    report.update(audit)
     seen, used, witnesses = set(), set(), []
     for m in rows(d,"matches"):
         report["sourceMatches"] += 1
@@ -60,6 +58,10 @@ def convert(d):
         if k not in ALLOWED:
             report["unknownMatchType"] += 1
             continue
+        if any(p[0] not in identity for p in ps):
+            report["invalidParticipants"] += 1
+            continue
+        ps = [(identity[i],team,entry) for i,team,entry in ps]
         ids = [p[0] for p in ps]
         if len(ids)<2 or len(ids)!=len(set(ids)) or any(i not in names for i in ids):
             report["invalidParticipants"] += 1
