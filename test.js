@@ -55,3 +55,29 @@ test('autocomplete ignores artificial source ID suffixes but keeps disambiguatio
  assert.equal(g.search('Same Name').length,2);
  assert.equal(g.resolve('Same Name [Ringside 4737]'),'Same Name [Ringside 4737]');
 });
+
+const DatabaseReports=require('./database-reports');
+test('duplicate report preserves exact source identities and cannot merge a wrestler with themself',()=>{
+ const g=build({matches:[{...m,sides:[['AJ Styles [Ringside 498]'],['Opponent']]},{...m,sides:[['AJ Styles [Ringside 7618]'],['Opponent']]}],aliases:{'AJ Styles [Ringside 498]':['Alias']}});
+ const fields={issue_type:'duplicate',wrestler:'Alias',merge_with:'AJ Styles [Ringside 7618]',details:''};
+ const p=DatabaseReports.prepare(fields,g,{origin:'bundled',version:'archive/hash.bin',location:'autocomplete:from'});
+ assert.equal(p.wrestler,'AJ Styles [Ringside 498]');
+ assert.equal(p.wrestler_source_id,'498');assert.equal(p.merge_source_id,'7618');
+ assert.equal(p.archive_version,'archive/hash.bin');
+ assert.throws(()=>DatabaseReports.prepare({...fields,merge_with:'Alias'},g),/different/);
+ assert.throws(()=>DatabaseReports.prepare({...fields,merge_with:'Missing'},g),/existing/);
+ assert.equal(g.roster.length,3);
+});
+test('match and missing-match reports carry context without requiring existing names',()=>{
+ const p=DatabaseReports.prepare({issue_type:'incorrect-match',wrestler:'A',details:'Wrong opponent'},null,{match:{...m,id:'ringside-7',sides:[['A'],['B']]},from:'A',to:'B'});
+ assert.equal(p.match_id,'ringside-7');assert.equal(JSON.parse(p.match_context).to,'B');
+ assert.throws(()=>DatabaseReports.prepare({issue_type:'missing-match',details:''},null),/describe/);
+ assert.equal(DatabaseReports.prepare({issue_type:'missing-match',wrestler:'Not in archive',details:'Match on 2020-01-01'},null).wrestler,'Not in archive');
+});
+test('Netlify form is statically detectable and declares every submitted field',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const form=html.match(/<form id="reportForm"[\s\S]*?<\/form>/)[0];
+ assert.match(form,/data-netlify="true"/);assert.match(form,/name="database-report"/);
+ const payload=DatabaseReports.prepare({issue_type:'other',details:'Example'},null);
+ for(const name of Object.keys(payload))assert.ok(form.includes('name="'+name+'"'),name);
+});
