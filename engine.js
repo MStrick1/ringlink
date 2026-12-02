@@ -1,6 +1,7 @@
 const RingLink = (()=>{
  const excluded = /battle[\s_-]*royal(?:e)?|royal[\s-]*rumble|casino[\s-]*gauntlet|gauntlet|aztec[\s-]*warfare|reverse[\s-]*battle|rumble|royal[\s-]*rampage/i;
  const normalize = s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ const searchName = s=>normalize(s.replace(/\s*\[Ringside \d+\]$/i,''));
  function build(data){
   const adj=new Map(), names=new Map(), aliases=new Map(); let valid=0, skipped=0;
   function register(n){if(!adj.has(n)){adj.set(n,new Map());const k=normalize(n);if(!names.has(k))names.set(k,new Set());names.get(k).add(n);}}
@@ -14,6 +15,11 @@ const RingLink = (()=>{
   for(const [n,as] of Object.entries(data.aliases||{})){if(!adj.has(n)||!Array.isArray(as))continue;for(const a of as){if(typeof a!=='string')continue;const k=normalize(a);if(!names.has(k))names.set(k,new Set());names.get(k).add(n);if(!aliases.has(n))aliases.set(n,[]);aliases.get(n).push(a);}}
   const roster=[...adj.keys()].sort((a,b)=>a.localeCompare(b));
   const resolve=s=>{if(adj.has(s))return s;const set=names.get(normalize(s));return set?.size===1?[...set][0]:null;};
+  const searchEntries=roster.map(n=>({n,keys:[...new Set([n,...(aliases.get(n)||[])].map(searchName).filter(Boolean))]}));
+  function search(q,limit=12){
+   const term=searchName(q);if(!term)return [];
+   return searchEntries.map(({n,keys})=>({n,rank:keys.some(k=>k===term)?0:keys.some(k=>k.startsWith(term))?1:keys.some(k=>k.includes(term))?2:3})).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank||a.n.localeCompare(b.n)).slice(0,limit).map(x=>x.n);
+  }
   const edges=(a,b)=>adj.get(a)?.get(b)||[];
   function path(a,b,blocked=[]){if(!adj.has(a)||!adj.has(b))return null;const avoid=new Set(blocked);avoid.delete(a);if(avoid.has(b))return null;const q=[a],prev=new Map([[a,null]]);for(let i=0;i<q.length;i++){const x=q[i];if(x===b){let chain=[];for(let y=b;y!==null;y=prev.get(y))chain.push(y);return chain.reverse();}for(const y of adj.get(x).keys())if(!prev.has(y)&&!avoid.has(y)){prev.set(y,x);q.push(y);}}return null;}
   function distancesFrom(a,maxDepth=6){
@@ -22,7 +28,7 @@ const RingLink = (()=>{
    for(let i=0;i<q.length;i++){const x=q[i],d=distances.get(x);if(d>=maxDepth)continue;for(const y of adj.get(x).keys())if(!distances.has(y)){distances.set(y,d+1);q.push(y);}}
    return distances;
   }
-  return {roster,resolve,edges,path,distancesFrom,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
+  return {roster,resolve,search,edges,path,distancesFrom,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
  }
  return {build,normalize};
 })();
