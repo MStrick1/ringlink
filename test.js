@@ -34,3 +34,16 @@ test('random pairs hide all answer details until explicitly revealed',()=>{
 const GamePairs=require('./game-pairs');
 test('game endpoints are curated, alias-aware, distinct and connected; obscure guesses remain valid',()=>{const g=build({matches:[{...m,sides:[['Famous A'],['Obscure X']]},{...m,sides:[['Obscure X'],['Famous B']]},{...m,sides:[['Other'],['Obscure Y']]}],aliases:{'Famous A':['Alias A']}});const pool=GamePairs.pool(g,[['Alias A','Famous A'],['Famous A'],['Famous B'],['Missing']]);assert.deepEqual(pool,['Famous A','Famous B']);const p=GamePairs.choose(g,pool,()=>0);assert.equal(p.length,2);assert.equal(new Set(p).size,2);assert.ok(p.every(n=>pool.includes(n)));assert.equal(g.path(...p).length,3);assert.ok(g.edges('Famous A','Obscure X').length);assert.equal(GamePairs.choose(g,['Famous A','Other'],()=>0),null);assert.equal(GamePairs.choose(g,['Famous A'],()=>0),null);assert.equal(g.distancesFrom('Famous A',1).has('Famous B'),false);});
 test('starter archive produces recognizable playable pairs',()=>{const g=build(require('./data.json')),pool=GamePairs.pool(g);assert.ok(pool.length>=10);for(let i=0;i<30;i++){const p=GamePairs.choose(g,pool);assert.ok(p&&p.every(n=>pool.includes(n)));assert.ok(g.path(...p).length<=7);}});
+
+test('hint is one step on shortest available route, avoids used wrestlers, respects remaining moves',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['B','E'],['E','F'],['F','G'],['G','D']].map(s=>({...m,sides:s.map(n=>[n])}))});
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function nextHint('),end=html.indexOf('function updateGame()',start);
+ const nextHint=new Function(html.slice(start,end)+';return nextHint')();
+ assert.equal(nextHint(g,['A'],'D'),'B');
+ assert.equal(nextHint(g,['A','B'],'D'),'C');
+ assert.equal(nextHint(g,['C','B'],'D'),'E'); // Cannot go back to C.
+ assert.equal(nextHint(g,['C','B'],'D',3),null); // Detour does not fit.
+ assert.equal(nextHint(g,['D'],'D'),null);
+ assert.deepEqual(g.path('A','D'),['A','B','C','D']);
+});
