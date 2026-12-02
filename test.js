@@ -47,3 +47,11 @@ test('hint is one step on shortest available route, avoids used wrestlers, respe
  assert.equal(nextHint(g,['D'],'D'),null);
  assert.deepEqual(g.path('A','D'),['A','B','C','D']);
 });
+
+test('autocomplete ignores artificial source ID suffixes but keeps disambiguation',()=>{
+ const g=build({matches:[{...m,sides:[['Same Name [Ringside 4737]'],['Opponent']]},{...m,sides:[['Same Name [Ringside 123]'],['Ringside Wrestler']]}],aliases:{'Same Name [Ringside 4737]':['Same Name','Former Name']}});
+ assert.deepEqual(g.search('Rings'),['Ringside Wrestler']);
+ assert.deepEqual(g.search('Former Name'),['Same Name [Ringside 4737]']);
+ assert.equal(g.search('Same Name').length,2);
+ assert.equal(g.resolve('Same Name [Ringside 4737]'),'Same Name [Ringside 4737]');
+});

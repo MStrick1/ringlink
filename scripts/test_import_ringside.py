@@ -74,3 +74,54 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(a["meta"]["importReport"]["opponentPairs"],4)
             self.assertEqual([m["sides"][0][0] for m in a["matches"]],["Kane","Kane","Kane","Damien Kane"])
             self.assertIn("Kane (c)",a["aliases"]["Kane"])
+
+    def test_broader_duplicate_cleanup(self):
+        from wrestler_identities import reconcile
+        records={
+            "498":{"ring_name":"A.J. Styles"},
+            "504":{"ring_name":"A.J. Styles"},
+            "7618":{"ring_name":"AJ Styles"},
+            "6620":{"ring_name":"A.J. Lee"},
+            "9234":{"ring_name":"A.J. Lee"},
+            "714":{"ring_name":"A. R. Fox"},
+            "185":{"ring_name":"AR Fox"},
+            "181":{"ring_name":"Angelico"},
+            "552":{"ring_name":"Angélico"},
+            "520":{"ring_name":"Dr. Britt Baker, D.M.D."},
+            "7686":{"ring_name":"Dr. Britt Baker, D.M.D."},
+            "100":{"ring_name":"Britt Baker"},
+            "1322":{"ring_name":"Anna Jay A.S."},
+            "101":{"ring_name":"Anna Jay"},
+            "102":{"ring_name":"Example Person"},
+            "103":{"ring_name":"Example Person"},
+            "104":{"ring_name":"Unrelated Same Name"},
+            "105":{"ring_name":"Unrelated Same Name"},
+            "106":{"ring_name":"Former Name"},
+            "107":{"ring_name":"New Name"},
+            "108":{"ring_name":"Conflicting Name","cagematch_id":"123"},
+            "109":{"ring_name":"Conflicting Name","cagematch_id":"456"},
+            "110":{"ring_name":"Cooccurring Name"},
+            "111":{"ring_name":"Cooccurring Name"},
+            **{str(i):{"ring_name":"Opponent "+str(i)} for i in range(200,203)},
+        }
+        bouts=[]
+        for i in ["102","103","106","107","108","109","110","111"]:
+            for j in range(200,203):
+                bouts.append([(i,"1",""),(str(j),"2","")])
+        bouts.append([("110","1",""),("111","2","")])
+        mapping,labels,aliases,audit=reconcile(records,{"106":["New Name"]},bouts)
+        for group,label in [
+            (["498","504","7618"],"AJ Styles"),(["6620","9234"],"AJ Lee"),
+            (["714","185"],"AR Fox"),(["181","552"],"Angélico"),
+            (["520","7686","100"],"Britt Baker"),(["1322","101"],"Anna Jay")
+        ]:
+            self.assertEqual(len({mapping[i] for i in group}),1)
+            self.assertEqual(labels[mapping[group[0]]],label)
+        self.assertEqual(mapping["102"],mapping["103"])
+        self.assertEqual(mapping["106"],mapping["107"])
+        self.assertNotEqual(mapping["104"],mapping["105"])
+        self.assertNotEqual(mapping["108"],mapping["109"])
+        self.assertNotEqual(mapping["110"],mapping["111"])
+        self.assertIn("Dr. Britt Baker, D.M.D.",aliases["Britt Baker"])
+        self.assertEqual(audit["identityKnownNameMerges"],8)
+        self.assertEqual(audit["identityHistoryMerges"],2)
