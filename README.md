@@ -45,3 +45,7 @@ Keep RINGLINK_IMPORT_RINGSIDE=1 on Netlify, assuming permission to use the archi
 ## Match references
 
 Match cards preserve known original links (including Cagematch event or match pages). Generic Ringside dataset URLs are replaced in the UI with match-specific and event-specific Google searches using participants, promotion, event and date. Search results are not verified direct match pages. No external API or archive changes. The pinned archive remains the underlying data provenance. Direct match IDs not supplied by the dataset are never guessed.
+
+## Wrestler identity cleanup
+
+The import now consolidates matching external profile IDs, matching non-placeholder real names plus ring names, the user-reported Kane records (source IDs 4148 and 5244, checked against their names), and championship suffix variants where the base name resolves to one identity. Distinct people with the same ring name remain separate unless stronger evidence exists. Any proposed merge between records appearing in the same match is blocked. Match histories and aliases are consolidated before opponent-pair deduplication. Import log includes merge counts and unresolved name collisions. This is conservative, not a complete identity audit; ambiguous source records require review. This archive change causes a one-time fresh download after deployment.
