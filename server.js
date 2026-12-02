@@ -19,8 +19,7 @@ function handler(req,res){
  if(url.pathname==='/api/archive')return send(200,archive);
  if(url.pathname==='/api/stats')return send(200,stats);
  if(url.pathname==='/api/wrestlers'){
- const term=normalize(q.get('q')||'');
- const matches=graph.roster.filter(n=>[n,...(graph.aliases.get(n)||[])].some(a=>normalize(a).includes(term))).slice(0,50);
+ const matches=graph.search(q.get('q')||'',50);
  return send(200,{wrestlers:matches});
  }
  if(url.pathname==='/api/path'||url.pathname==='/api/edge'){
