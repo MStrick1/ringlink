@@ -23,7 +23,7 @@ function setupInput(id){
   if(!graph||el.disabled)return;
   const q=RingLink.normalize(el.value);suggestions.replaceChildren();
   if(!q){hide();return;}
-  const matches=graph.roster.filter(n=>[n,...(graph.aliases.get(n)||[])].some(a=>RingLink.normalize(a).includes(q))).sort((a,b)=>Number(!RingLink.normalize(a).startsWith(q))-Number(!RingLink.normalize(b).startsWith(q)));
+  const matches=graph.search(el.value,12);
   if(!matches.length){hide();return;}
   const close=make('button','Close suggestions ×','suggest-close');close.type='button';close.onclick=()=>hide(true);suggestions.append(close);
   for(const n of matches.slice(0,12)){
