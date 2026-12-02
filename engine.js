@@ -16,7 +16,13 @@ const RingLink = (()=>{
   const resolve=s=>{if(adj.has(s))return s;const set=names.get(normalize(s));return set?.size===1?[...set][0]:null;};
   const edges=(a,b)=>adj.get(a)?.get(b)||[];
   function path(a,b){if(!adj.has(a)||!adj.has(b))return null;const q=[a],prev=new Map([[a,null]]);for(let i=0;i<q.length;i++){const x=q[i];if(x===b){let chain=[];for(let y=b;y!==null;y=prev.get(y))chain.push(y);return chain.reverse();}for(const y of adj.get(x).keys())if(!prev.has(y)){prev.set(y,x);q.push(y);}}return null;}
-  return {roster,resolve,edges,path,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
+  function distancesFrom(a,maxDepth=6){
+   const distances=new Map();if(!adj.has(a))return distances;
+   distances.set(a,0);const q=[a];
+   for(let i=0;i<q.length;i++){const x=q[i],d=distances.get(x);if(d>=maxDepth)continue;for(const y of adj.get(x).keys())if(!distances.has(y)){distances.set(y,d+1);q.push(y);}}
+   return distances;
+  }
+  return {roster,resolve,edges,path,distancesFrom,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
  }
  return {build,normalize};
 })();
