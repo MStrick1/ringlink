@@ -81,3 +81,38 @@ test('Netlify form is statically detectable and declares every submitted field',
  const payload=DatabaseReports.prepare({issue_type:'other',details:'Example'},null);
  for(const name of Object.keys(payload))assert.ok(form.includes('name="'+name+'"'),name);
 });
+
+const Challenges=require('./challenges');
+test('fixed daily schedule: UTC dates, distinct pairs, valid starter graph paths',()=>{
+ assert.equal(Challenges.today(new Date('2026-12-03T23:59:59Z')),'2026-12-03');
+ assert.equal(Challenges.today(new Date('2026-12-04T00:00:00Z')),'2026-12-04');
+ assert.equal(Challenges.daily('2026-12-03').number,1);
+ assert.equal(Challenges.daily('2026-12-04').number,2);
+ assert.equal(Challenges.daily('2026-02-30'),null);
+ assert.equal(Challenges.daily('2026-12-02'),null);
+ const g=build(require('./data.json')),seen=new Set();
+ for(const pair of Challenges.schedule){assert.ok(Challenges.resolve(g,pair));const k=pair.slice().sort().join('|');assert.ok(!seen.has(k));seen.add(k);}
+ assert.notDeepEqual(Challenges.daily('2026-12-03').pair,Challenges.daily('2026-12-04').pair);
+});
+test('challenge validation rejects missing, identical and over-six endpoints',()=>{
+ const g=build({matches:Array.from({length:7},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]}))});
+ assert.equal(Challenges.resolve(g,['0','7']),null);
+ assert.equal(Challenges.resolve(g,['0','0']),null);
+ assert.equal(Challenges.resolve(g,['0','Missing']),null);
+ assert.equal(Challenges.resolve(g,['0','6']).best,6);
+});
+test('daily save validates chain and restores outcomes',()=>{
+ const g=build({matches:[{...m,sides:[['A'],['B']]},{...m,sides:[['B'],['C']]}]});
+ const state={chain:['A','B','C'],outcome:'solved',hints:1,best:2};
+ assert.deepEqual(Challenges.validSave(state,g,['A','C']),state);
+ assert.equal(Challenges.validSave({...state,chain:['A','C']},g,['A','C']),null);
+ assert.equal(Challenges.validSave({...state,outcome:'playing'},g,['A','C']),null);
+ assert.equal(Challenges.validSave({...state,hints:-1},g,['A','C']),null);
+});
+test('shared results are spoiler-free and distinguish reveals from solves',()=>{
+ const c={mode:'daily',number:1,pair:['A','C']},link='https://example.com/?mode=daily&day=2026-12-03';
+ const s=Challenges.resultText(c,{moves:2,outcome:'solved',hints:1,best:2},link);
+ assert.match(s,/Daily #001/);assert.match(s,/Solved in 2 connections/);assert.match(s,/Hints used: 1/);
+ assert.ok(s.endsWith(link));assert.ok(!s.includes('A → B → C'));
+ assert.match(Challenges.resultText(c,{moves:0,outcome:'revealed',hints:0,best:2},link),/Solution revealed after 0 connections/);
+});
