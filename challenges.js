@@ -23,19 +23,44 @@ const Challenges=(()=>{
   const route=graph.path(a,b);return route&&route.length>=2&&route.length<=7?{pair:[a,b],best:route.length-1}:null;
  }
  function key(c){return 'ringlink-daily-'+c.version+'-'+c.day;}
+ // Record the directed connection exposed by a hint, not just the current move.
+ // Retain this history even after undo: re-adding a known connection is still assisted.
+ function rememberHint(history,from,to){
+  return history.some(([a,b])=>a===from&&b===to)?history:[...history,[from,to]];
+ }
+ function hintedMoves(chain,history=[]){
+  return chain.slice(1).map((n,i)=>history.some(([a,b])=>a===chain[i]&&b===n));
+ }
  function validSave(s,graph,pair){
   if(!s||!Array.isArray(s.chain)||s.chain.length<1||s.chain.length>7||!['playing','solved','failed','revealed'].includes(s.outcome)||!Number.isSafeInteger(s.hints)||s.hints<0)return null;
   if(s.chain.some(n=>typeof n!=='string'||!graph.resolve(n)))return null;
   const chain=s.chain.map(n=>graph.resolve(n));
   if(chain[0]!==pair[0]||new Set(chain).size!==chain.length||!chain.slice(1).every((n,i)=>graph.edges(chain[i],n).length))return null;
   if((s.outcome==='solved')!==(chain.at(-1)===pair[1])||(s.outcome==='failed'&&chain.length!==7)||(s.outcome==='playing'&&chain.length===7))return null;
-  return {chain,outcome:s.outcome,hints:s.hints,best:Number.isInteger(s.best)&&s.best>=1&&s.best<=6?s.best:null};
+  let hintEdges=[],hintHistoryComplete=s.hintHistoryComplete!==false&&(Array.isArray(s.hintEdges)||s.hints===0);
+  if(Array.isArray(s.hintEdges)){
+   if(s.hintEdges.length>s.hints)hintHistoryComplete=false;
+   else for(const edge of s.hintEdges){
+    if(!Array.isArray(edge)||edge.length!==2||edge.some(n=>typeof n!=='string')){hintHistoryComplete=false;continue;}
+    const [a,b]=edge.map(n=>graph.resolve(n));
+    if(!a||!b||!graph.edges(a,b).length){hintHistoryComplete=false;continue;}
+    hintEdges=rememberHint(hintEdges,a,b);
+   }
+  }
+  if(s.hints>0&&!hintEdges.length)hintHistoryComplete=false;
+  return {chain,outcome:s.outcome,hints:s.hints,best:Number.isInteger(s.best)&&s.best>=1&&s.best<=6?s.best:null,hintEdges,hintHistoryComplete};
+ }
+ // One symbol per accepted connection; the terminal symbol is not a move.
+ function resultMotif(s){
+  const links=Array.from({length:s.moves},(_,i)=>s.assisted?.[i]?'💡':s.hintHistoryComplete===false&&s.hints>0?'❔':'🔗');
+  const finish=s.outcome==='solved'?(s.moves===s.best&&s.hints===0?'🏆':'🏁'):s.outcome==='failed'?'❌':s.outcome==='revealed'?'🏳️':'';
+  return [links.join('—'),finish].filter(Boolean).join('  |  ');
  }
  function resultText(c,s,link){
   const title=c.mode==='daily'?'RingLink Daily #'+String(c.number).padStart(3,'0'):'RingLink Challenge';
-  const tiles=Array.from({length:s.moves},(_,i)=>s.outcome==='solved'&&i===s.moves-1?'🟩':'🟨').join(' ');
-  return [title,c.pair.join(' → '),tiles,s.outcome==='solved'?'Solved in '+s.moves+' '+(s.moves===1?'connection':'connections'):s.outcome==='revealed'?'Solution revealed after '+s.moves+' connections':'Not solved in six connections','Archive best: '+s.best,'Hints used: '+s.hints,link].filter(Boolean).join('\n');
+  const motif=resultMotif(s);
+  return [title,c.pair.join(' → '),motif,s.outcome==='solved'?'Solved in '+s.moves+' '+(s.moves===1?'connection':'connections'):s.outcome==='revealed'?'Solution revealed after '+s.moves+' connections':'Not solved in six connections','Archive best: '+s.best,'Hints used: '+s.hints,s.hintHistoryComplete===false&&s.hints>0?'Some earlier hint locations are unknown.':'',link].filter(Boolean).join('\n');
  }
- return {epoch,version,schedule,today,daily,resolve,key,validSave,resultText};
+ return {epoch,version,schedule,today,daily,resolve,key,rememberHint,hintedMoves,validSave,resultMotif,resultText};
 })();
 if(typeof module!=='undefined')module.exports=Challenges;
