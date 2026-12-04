@@ -104,7 +104,7 @@ test('challenge validation rejects missing, identical and over-six endpoints',()
 test('daily save validates chain and restores outcomes',()=>{
  const g=build({matches:[{...m,sides:[['A'],['B']]},{...m,sides:[['B'],['C']]}]});
  const state={chain:['A','B','C'],outcome:'solved',hints:1,best:2};
- assert.deepEqual(Challenges.validSave(state,g,['A','C']),state);
+ assert.deepEqual(Challenges.validSave(state,g,['A','C']),{...state,hintEdges:[],hintHistoryComplete:false});
  assert.equal(Challenges.validSave({...state,chain:['A','C']},g,['A','C']),null);
  assert.equal(Challenges.validSave({...state,outcome:'playing'},g,['A','C']),null);
  assert.equal(Challenges.validSave({...state,hints:-1},g,['A','C']),null);
@@ -115,4 +115,36 @@ test('shared results are spoiler-free and distinguish reveals from solves',()=>{
  assert.match(s,/Daily #001/);assert.match(s,/Solved in 2 connections/);assert.match(s,/Hints used: 1/);
  assert.ok(s.endsWith(link));assert.ok(!s.includes('A → B → C'));
  assert.match(Challenges.resultText(c,{moves:0,outcome:'revealed',hints:0,best:2},link),/Solution revealed after 0 connections/);
+});
+
+test('chain motif has exactly one symbol per move plus separate outcome',()=>{
+ assert.equal(Challenges.resultMotif({moves:3,outcome:'solved',best:3,hints:0}),'🔗—🔗—🔗  |  🏆');
+ assert.equal(Challenges.resultMotif({moves:4,outcome:'solved',best:3,hints:1,assisted:[false,true,false,false]}),'🔗—💡—🔗—🔗  |  🏁');
+ assert.equal(Challenges.resultMotif({moves:2,outcome:'solved',best:2,hints:1,assisted:[false,true]}),'🔗—💡  |  🏁');
+ assert.equal(Challenges.resultMotif({moves:3,outcome:'solved',best:2,hints:0}),'🔗—🔗—🔗  |  🏁');
+ assert.equal(Challenges.resultMotif({moves:6,outcome:'failed',best:3,hints:0}),'🔗—🔗—🔗—🔗—🔗—🔗  |  ❌');
+ assert.equal(Challenges.resultMotif({moves:0,outcome:'revealed',best:3,hints:0}),'🏳️');
+ assert.equal(Challenges.resultMotif({moves:2,outcome:'revealed',best:3,hints:1,assisted:[true,false]}),'💡—🔗  |  🏳️');
+});
+test('hint assistance is tied to exposed directed connections, not clicks or move positions',()=>{
+ let history=Challenges.rememberHint([],'A','B');
+ history=Challenges.rememberHint(history,'A','B'); // repeated request
+ assert.deepEqual(history,[['A','B']]);
+ assert.deepEqual(Challenges.hintedMoves(['A','D','B'],history),[false,false]); // different route
+ assert.deepEqual(Challenges.hintedMoves(['A','B','C'],history),[true,false]);
+ assert.deepEqual(Challenges.hintedMoves(['A'],history),[]); // undo
+ assert.deepEqual(Challenges.hintedMoves(['A','B'],history),[true]); // re-add
+ assert.deepEqual(Challenges.hintedMoves(['B','A'],history),[false]); // direction matters
+});
+test('saved daily hint history survives reload and legacy hints remain unknown',()=>{
+ const g=build({matches:[{...m,sides:[['A'],['B']]},{...m,sides:[['B'],['C']]}]});
+ const state={chain:['A','B','C'],outcome:'solved',hints:1,best:2,hintEdges:[['B','C']],hintHistoryComplete:true};
+ assert.deepEqual(Challenges.validSave(state,g,['A','C']),state);
+ const old=Challenges.validSave({chain:state.chain,outcome:state.outcome,hints:1,best:2},g,['A','C']);
+ assert.equal(old.hintHistoryComplete,false);
+ assert.equal(Challenges.resultMotif({moves:2,outcome:'solved',hints:1,best:2,hintHistoryComplete:false}),'❔—❔  |  🏁');
+ const clean=Challenges.validSave({chain:state.chain,outcome:'solved',hints:0,best:2},g,['A','C']);
+ assert.equal(clean.hintHistoryComplete,true);
+ const bad=Challenges.validSave({...state,hintEdges:[['A','C']]},g,['A','C']);
+ assert.equal(bad.hintHistoryComplete,false);assert.deepEqual(bad.hintEdges,[]);
 });
