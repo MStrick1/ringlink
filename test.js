@@ -198,3 +198,49 @@ test('history pagination is newest first, bounded at epoch and never future',()=
  assert.deepEqual(PlayerRecords.historyPage('2026-12-02','2026-12-03').days,[]);
  assert.equal(PlayerRecords.shift('2027-01-01',-1),'2026-12-31');
 });
+
+
+test('random challenge settings validate and persist independently of daily saves',()=>{
+ const store=memoryStorage();
+ assert.deepEqual(GamePairs.settings(null),{tier:'fan',minimum:2});
+ assert.deepEqual(GamePairs.settings({tier:'__proto__',minimum:7}),{tier:'fan',minimum:2});
+ assert.deepEqual(GamePairs.saveSettings(store,{tier:'hardcore',minimum:4}),{tier:'hardcore',minimum:4});
+ assert.deepEqual(GamePairs.loadSettings(store),{tier:'hardcore',minimum:4});
+ assert.deepEqual(GamePairs.loadSettings(null),{tier:'fan',minimum:2});
+});
+test('curated pools use archive aliases and keep endpoint restrictions separate from allowed guesses',()=>{
+ const g=build({matches:[['Steve Austin','Intermediate'],['Intermediate','John Cena'],['Intermediate','Nick Gage'],['Intermediate','Terry Funk'],['Intermediate','Unknown Person']].map(s=>({...m,sides:s.map(n=>[n])})),aliases:{'Steve Austin':['Stone Cold Steve Austin']}});
+ assert.deepEqual(GamePairs.tierPool(g,'casual'),['Steve Austin','John Cena']);
+ assert.ok(GamePairs.tierPool(g,'fan').includes('Terry Funk'));
+ assert.ok(GamePairs.tierPool(g,'hardcore').includes('Nick Gage'));
+ assert.ok(!GamePairs.tierPool(g,'hardcore').includes('John Cena'));
+ assert.deepEqual(GamePairs.tierPool(g,'anything'),g.roster);
+ const pair=GamePairs.chooseConfigured(g,GamePairs.tierPool(g,'casual'),2,()=>0);
+ assert.ok(pair&&g.path(...pair).includes('Intermediate'));
+ assert.equal(GamePairs.chooseConfigured(g,GamePairs.tierPool(g,'casual'),3,()=>0),null);
+});
+test('configured generator honors exact lower bound and six-move maximum, even on failure',()=>{
+ const g=build({matches:Array.from({length:7},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]}))});
+ for(const minimum of [1,2,3,4]){
+  const pair=GamePairs.chooseConfigured(g,g.roster,minimum,()=>0);
+  const distance=g.path(...pair).length-1;
+  assert.ok(distance>=minimum&&distance<=6);
+ }
+ assert.equal(GamePairs.chooseConfigured(g,['0','1'],2,()=>0),null);
+ assert.equal(GamePairs.chooseConfigured(g,['0','7'],1,()=>0),null);
+ assert.equal(GamePairs.chooseConfigured(g,['0','4'],4,()=>0).length,2);
+ let searches=0;const fake={distancesFrom(){searches++;return new Map();}};
+ assert.equal(GamePairs.chooseConfigured(fake,g.roster,4,()=>0,3),null);
+ assert.equal(searches,3);
+});
+test('starter archive supports default and both curated specialty modes without changing daily schedule',()=>{
+ const g=build(require('./data.json'));
+ for(const tier of ['casual','fan','hardcore','anything']){
+  const roster=GamePairs.tierPool(g,tier);
+  assert.ok(roster.length>=2);
+  const pair=GamePairs.chooseConfigured(g,roster,2,()=>0,roster.length);
+  assert.ok(pair&&pair.every(n=>roster.includes(n)));
+  assert.ok(g.path(...pair).length>=3&&g.path(...pair).length<=7);
+ }
+ assert.equal(Challenges.daily('2026-12-03').number,1);
+});
