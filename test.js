@@ -244,3 +244,28 @@ test('starter archive supports default and both curated specialty modes without 
  }
  assert.equal(Challenges.daily('2026-12-03').number,1);
 });
+
+
+const ReleaseNotes=require('./release-notes');
+test('changelog version matches package and entries are newest first',()=>{
+ const notes=require('./changelog.json'),{version}=require('./package.json');
+ assert.doesNotThrow(()=>ReleaseNotes.validate(notes,version));
+ assert.throws(()=>ReleaseNotes.validate(notes,'9.9.9'),/match package/);
+ assert.throws(()=>ReleaseNotes.validate([notes[0],notes[0]],version),/unique and newest/);
+ assert.throws(()=>ReleaseNotes.validate([...notes].reverse(),version),/match package/);
+});
+test('changelog renders all milestones with escaped content and preview labels only on previews',()=>{
+ const fixture=[{version:'0.5.0',title:'Title <script>',changes:[{type:'Added',text:'A & B <img>'}]}];
+ const preview=ReleaseNotes.render(fixture,'0.5.0','branch-deploy');
+ assert.match(preview,/v0\.5\.0/);assert.match(preview,/Development preview/);
+ assert.match(preview,/&lt;script&gt;/);assert.match(preview,/A &amp; B &lt;img&gt;/);
+ assert.doesNotMatch(preview,/<script>|<img>/);
+ assert.doesNotMatch(ReleaseNotes.render(fixture,'0.5.0','production'),/Development preview/);
+ const html=ReleaseNotes.render(require('./changelog.json'),require('./package.json').version);
+ assert.match(html,/v0\.4\.0/);assert.match(html,/v0\.3\.0/);
+});
+test('static footer contains exactly one changelog injection point',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.equal(html.match(/<!--CHANGELOG-->/g).length,1);
+ assert.match(html,/<footer[\s\S]*?<!--CHANGELOG--><\/footer>/);
+});
