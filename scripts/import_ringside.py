@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from wrestler_identities import reconcile
 from coverage_audit import CoverageAudit
+from recover_sides import recover
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -43,8 +44,16 @@ def convert(d, diagnostics=None):
     promos = {r["id"]:r["abbreviation"] for r in rows(d,"promotions")}
     events = {r["id"]:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for r in rows(d,"events")}
     parts = defaultdict(list)
+    outcomes = defaultdict(dict)
+    outcome_counts = Counter()
     for r in rows(d,"match_participants"):
-        parts[r["match_id"]].append((r["wrestler_id"],r["team_number"],r["entry_order"]))
+        mid, wid = r["match_id"], r["wrestler_id"]
+        parts[mid].append((wid,r["team_number"],r["entry_order"]))
+        outcome = r.get("result", "").lower()
+        outcome_counts[outcome or "(blank)"] += 1
+        if outcome:
+            outcomes[mid][wid] = outcome
+    print("RingLink source participant result labels:", json.dumps(dict(outcome_counts), sort_keys=True), flush=True)
     identity,names,aliases,audit = reconcile(records,aliases_by_id,parts.values())
     report.update(audit)
     coverage = CoverageAudit(records, aliases_by_id, identity, names) if diagnostics is not None else None
@@ -55,9 +64,10 @@ def convert(d, diagnostics=None):
         k,stip = kind(m["match_type"]),kind(m["stipulation"])
         ps = parts.pop(mid, [])
         raw = ps
+        raw_outcomes = outcomes.pop(mid, {})
         def observe(decision, pairs=(), retained=False):
             if coverage is not None:
-                coverage.observe(mid, k, stip, raw, decision, pairs, retained)
+                coverage.observe(mid, k, stip, raw, decision, pairs, retained, raw_outcomes)
         if EXCLUDED.search(k+" "+stip) or any(p[2] for p in ps):
             report["excludedBattleRoyalOrGauntlet"] += 1
             observe("excludedBattleRoyalOrGauntlet")
@@ -77,7 +87,17 @@ def convert(d, diagnostics=None):
             observe("invalidParticipants")
             continue
         teams = defaultdict(list)
-        if k=="singles" and len(ids)==2 and all(not p[1] for p in ps):
+        recovered = False
+        # Use participant results only when team IDs are wholly absent and the
+        # match format and balanced outcome groups support exactly two sides.
+        canonical_outcomes = {identity[i]: v for i, v in raw_outcomes.items() if i in identity}
+        recovered_sides = recover(k, stip, ps, canonical_outcomes)
+        if recovered_sides:
+            teams = {str(i): side for i, side in enumerate(recovered_sides)}
+            recovered = True
+            if k == "singles":
+                k = "tag team"
+        elif k=="singles" and len(ids)==2 and all(not p[1] for p in ps):
             teams = {"0":[ids[0]],"1":[ids[1]]}
         elif all(re.fullmatch(r"\d+",p[1]) for p in ps):
             for i,t,_ in ps:
@@ -102,7 +122,10 @@ def convert(d, diagnostics=None):
         event,date,promo,eid = e
         pairs = {tuple(sorted((a,b))) for j,side in enumerate(sides) for other in sides[j+1:] for a in side for b in other}
         report["qualifyingMatches"] += 1
-        observe("qualified", pairs, bool(pairs-seen))
+        if recovered:
+            report["outcomeRecoveredMatches"] += 1
+            report["outcomeRecoveredNewPairs"] += len(pairs-seen)
+        observe("qualifiedOutcomeRecovered" if recovered else "qualified", pairs, bool(pairs-seen))
         if not pairs-seen:
             continue
         seen.update(pairs)
