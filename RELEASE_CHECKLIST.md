@@ -27,3 +27,5 @@ The initial schedule has 156 unique pairs and repeats thereafter. It is intentio
 
 ## Opponent coverage blocker
 - [ ] Review the source-to-import and final graph wrestler coverage logs from the historical build. Investigate Nick and Matt Jackson, FTR, and the Usos for identity fragmentation, incomplete participant groups, rejected match formats and any discrepancy between qualifying and final graph opponents. Do not treat co-participation as opposition or publish an unsupported coverage claim.
+
+- [ ] Compare the outcome-recovery build's raw label histogram, recovered match/new pair totals, Nick/Matt opponent lists and rejection examples against the prior audit. Spot-check recovered tag bouts against original results; do not release if they create teammate or excluded-format connections. If outcome labels are absent or unreliable, investigate a source with explicit sides instead.
