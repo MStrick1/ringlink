@@ -1,0 +1,26 @@
+# RingLink v0.5.0 release checklist
+
+Development only. Do not merge to main until the release owner has reviewed the checks below.
+
+## Automated checks
+- [ ] Run `npm test` and `npm run test:import`.
+- [ ] Inspect Netlify development build logs for "RingLink daily challenge audit". Confirm the intended full historical archive (not starter data), 156/156 playable, and a valid shortest-path distribution.
+- [ ] For the final release build, set `RINGLINK_REQUIRE_DAILY_COVERAGE=1` in the appropriate Netlify build environment. The build refuses to publish if any scheduled matchup is unavailable. Do not reorder the existing schedule to resolve failures; investigate aliases or data coverage first.
+- [ ] Confirm build v0.5.0 and changelog render; no archive format or cache key changes unless data actually changes.
+
+## Live browser checks (development URL)
+- [ ] Cold load and reload on mobile and desktop; archive cache works, finder is usable, no unintended random generation on initial load.
+- [ ] Narrow viewport (320–430px): tabs, long wrestler names, keyboard/autocomplete, profile dialogs, history and game controls fit without horizontal scrolling.
+- [ ] Finder: manually search, random pair hides route until reveal, profile button opens the right wrestler; swap and share links work.
+- [ ] Daily: test today and a past date; solve, use hint/undo, reload, switch modes, reopen a completed result. Verify no duplicate statistics and correct UTC rollover.
+- [ ] Random: all tiers/minimum settings, retry on search miss, failed game shows shortest solution without changing its loss, reveal vs. solve distinct, saved preferences.
+- [ ] Shared links open the intended matchup/date/profile on a fresh browser; clipboard fallback works.
+- [ ] Explorer: search aliases, navigate opponents and back, reopen without stale profile, view source links, use anchored challenge and finder prefill.
+- [ ] Netlify Forms: submit a clearly labeled test report and verify receipt in dashboard; verify footer attribution and changelog.
+- [ ] Review upstream dataset terms and permissions for the intended public use. Attribution alone does not establish reuse rights.
+
+## Release
+- [ ] Resolve all blockers or explicitly accept documented limitations.
+- [ ] Merge release PR from development to main once approved, then verify production version, historical archive, sharing and forms. Avoid separate production deploys for each feature.
+
+The initial schedule has 156 unique pairs and repeats thereafter. It is intentionally immutable across archive corrections. Full historical coverage and live browser results must be verified from the actual deployment; starter fixtures do not establish production readiness.
