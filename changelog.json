@@ -30,6 +30,10 @@
       {
         "type": "Added",
         "text": "View the version number and public changelog; historical data sources are credited in the footer."
+      },
+      {
+        "type": "Added",
+        "text": "Explore wrestler profiles, known aliases, documented opponents and match references; share a profile or start a challenge with a selected wrestler."
       }
     ]
   },
