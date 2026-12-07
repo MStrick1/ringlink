@@ -34,6 +34,10 @@
       {
         "type": "Added",
         "text": "Explore wrestler profiles, known aliases, documented opponents and match references; share a profile or start a challenge with a selected wrestler."
+      },
+      {
+        "type": "Improved",
+        "text": "Keep public release notes up to date by documenting every pull request as part of the development process."
       }
     ]
   },
