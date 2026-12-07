@@ -5,6 +5,7 @@ from pathlib import Path
 from wrestler_identities import reconcile
 from coverage_audit import CoverageAudit
 from recover_sides import recover
+from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -54,9 +55,22 @@ def convert(d, diagnostics=None):
         if outcome:
             outcomes[mid][wid] = outcome
     print("RingLink source participant result labels:", json.dumps(dict(outcome_counts), sort_keys=True), flush=True)
-    identity,names,aliases,audit = reconcile(records,aliases_by_id,parts.values())
+    composites = {i:r for i,r in records.items() if is_list(r["ring_name"])}
+    individuals = {i:r for i,r in records.items() if i not in composites}
+    # Composite rows are never identity candidates or aliases of one person.
+    individual_aliases = {i:[a for a in values if not is_list(a)]
+                          for i,values in aliases_by_id.items() if i in individuals}
+    identity,names,aliases,audit = reconcile(individuals,individual_aliases,parts.values())
     report.update(audit)
-    coverage = CoverageAudit(records, aliases_by_id, identity, names) if diagnostics is not None else None
+    groups, unresolved_groups = resolve_lists(composites, individuals, identity, names, aliases)
+    report.update({"compositeSourceRows":len(composites), "compositeResolvedRows":len(groups),
+                   "compositeUnresolvedRows":len(unresolved_groups)})
+    print("RingLink composite wrestler cleanup:", json.dumps({
+        "resolved": len(groups), "unresolved": len(unresolved_groups),
+        "resolvedExamples": [{"name":composites[i]["ring_name"],"members":[names[j] for j in members]}
+                             for i,members in list(groups.items())[:12]],
+        "unresolvedExamples":list(unresolved_groups.values())[:30]}, ensure_ascii=False), flush=True)
+    coverage = CoverageAudit(individuals, individual_aliases, identity, names) if diagnostics is not None else None
     seen, used, witnesses = set(), set(), []
     for m in rows(d,"matches"):
         report["sourceMatches"] += 1
@@ -65,9 +79,11 @@ def convert(d, diagnostics=None):
         ps = parts.pop(mid, [])
         raw = ps
         raw_outcomes = outcomes.pop(mid, {})
+        has_group = any(i in composites for i,_,_ in raw)
+        audit_raw, audit_outcomes = raw, raw_outcomes
         def observe(decision, pairs=(), retained=False):
             if coverage is not None:
-                coverage.observe(mid, k, stip, raw, decision, pairs, retained, raw_outcomes)
+                coverage.observe(mid, k, stip, audit_raw, decision, pairs, retained, audit_outcomes)
         if EXCLUDED.search(k+" "+stip) or any(p[2] for p in ps):
             report["excludedBattleRoyalOrGauntlet"] += 1
             observe("excludedBattleRoyalOrGauntlet")
@@ -76,11 +92,22 @@ def convert(d, diagnostics=None):
             report["unknownMatchType"] += 1
             observe("unknownMatchType")
             continue
-        if any(p[0] not in identity for p in ps):
-            report["invalidParticipants"] += 1
-            observe("invalidParticipants")
-            continue
-        ps = [(identity[i],team,entry) for i,team,entry in ps]
+        if has_group:
+            report["compositeMatchGroups"] += 1
+            expanded = expand(raw, raw_outcomes, identity, groups)
+            if expanded is None:
+                report["compositeRejectedMatches"] += 1
+                observe("compositeUnresolvedOrConflict")
+                continue
+            ps, canonical_outcomes = expanded
+            audit_raw, audit_outcomes = ps, canonical_outcomes
+        else:
+            if any(p[0] not in identity for p in ps):
+                report["invalidParticipants"] += 1
+                observe("invalidParticipants")
+                continue
+            ps = [(identity[i],team,entry) for i,team,entry in ps]
+            canonical_outcomes = {identity[i]: v for i, v in raw_outcomes.items() if i in identity}
         ids = [p[0] for p in ps]
         if len(ids)<2 or len(ids)!=len(set(ids)) or any(i not in names for i in ids):
             report["invalidParticipants"] += 1
@@ -90,9 +117,14 @@ def convert(d, diagnostics=None):
         recovered = False
         # Use participant results only when team IDs are wholly absent and the
         # match format and balanced outcome groups support exactly two sides.
-        canonical_outcomes = {identity[i]: v for i, v in raw_outcomes.items() if i in identity}
+        # Source rows that are two explicit lists preserve their member grouping.
+        list_sides = listed_sides(raw, groups, k, stip) if has_group else None
         recovered_sides = recover(k, stip, ps, canonical_outcomes)
-        if recovered_sides:
+        if list_sides:
+            teams = {str(i): side for i, side in enumerate(list_sides)}
+            if k == "singles":
+                k = "tag team"
+        elif recovered_sides:
             teams = {str(i): side for i, side in enumerate(recovered_sides)}
             recovered = True
             if k == "singles":
@@ -107,6 +139,9 @@ def convert(d, diagnostics=None):
             observe("ambiguousTeams")
             continue
         sides = list(teams.values())
+        # A mislabeled singles bout can explicitly contain two multi-person sides.
+        if has_group and k == "singles" and len(sides) == 2 and len(ids) > 2:
+            k = "tag team" if all(len(s)>=2 for s in sides) else "handicap"
         if (len(sides)<2 or (k=="singles" and (len(ids)!=2 or len(sides)!=2))
             or (k=="tag team" and any(len(s)<2 for s in sides))
             or (k in {"triple threat","three way"} and (len(sides)!=3 or len(ids)!=3))
@@ -122,6 +157,9 @@ def convert(d, diagnostics=None):
         event,date,promo,eid = e
         pairs = {tuple(sorted((a,b))) for j,side in enumerate(sides) for other in sides[j+1:] for a in side for b in other}
         report["qualifyingMatches"] += 1
+        if has_group:
+            report["compositeQualifiedMatches"] += 1
+            report["compositeNewPairs"] += len(pairs-seen)
         if recovered:
             report["outcomeRecoveredMatches"] += 1
             report["outcomeRecoveredNewPairs"] += len(pairs-seen)

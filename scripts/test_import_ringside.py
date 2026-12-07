@@ -200,3 +200,66 @@ class ImportTests(unittest.TestCase):
             self.assertIn("Matthew Jackson",a["aliases"]["Matt Jackson"])
             self.assertEqual(diag["Nick Jackson"][0]["qualifiedOpponents"],4)
             self.assertEqual(diag["Nick Jackson"][0]["decisions"]["qualifiedOutcomeRecovered"],2)
+
+
+    def test_composite_rows_expand_to_individual_opponents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                fields=sorted(TABLES[table] | ({"result"} if table=="match_participants" else set()))
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=fields)
+                    out.writeheader()
+                    out.writerows(entries)
+            names=["Nick Jackson","Matt Jackson","Adam Page","Katsuyori Shibata","Powerhouse Hobbs",
+                   "Claudio Castagnoli","Jon Moxley","Nick Jackson, Matt Jackson",
+                   "Adam Page, Katsuyori Shibata, Powerhouse Hobbs","Claudio Castagnoli, Jon Moxley",
+                   "Nick Jackson, Unknown Member","Dr. Britt Baker, D.M.D.","Opponent",
+                   "Nick Jackson, Matt Jackson, Adam Page"]
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(names,1)])
+            write("wrestler_aliases",[{"wrestler_id":"1","alias":"Nick Jackson, Matt Jackson"}])
+            write("promotions",[{"id":"1","abbreviation":"TEST"}])
+            write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
+            kinds=["singles","tag_team","tag_team","singles","singles","royal_rumble","tag_team"]
+            write("matches",[{"id":str(i),"event_id":"1","match_type":k,"stipulation":""} for i,k in enumerate(kinds,1)])
+            bouts=[[(8,"1"),(10,"2")],[(14,""),(9,"")],[(8,"1"),(1,"2"),(10,"2")],
+                   [(11,"1"),(13,"2")],[(12,"1"),(13,"2")],[(8,"1"),(10,"2")],
+                   [(8,"1"),(1,"1"),(10,"2")]]
+            # Second bout intentionally repeats Adam Page across sides: reject it.
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":t,"entry_order":""}
+                  for i,g in enumerate(bouts,1) for w,t in g])
+            a=convert(d); r=a["meta"]["importReport"]
+            self.assertEqual(r["compositeSourceRows"],5)
+            self.assertEqual(r["compositeResolvedRows"],4)
+            self.assertEqual(r["compositeUnresolvedRows"],1)
+            self.assertEqual(r["compositeRejectedMatches"],3)
+            self.assertEqual(r["compositeQualifiedMatches"],2)
+            self.assertEqual(r["opponentPairs"],5)
+            self.assertEqual(a["matches"][0]["sides"],[["Nick Jackson","Matt Jackson"],["Claudio Castagnoli","Jon Moxley"]])
+            self.assertEqual(a["matches"][0]["kind"],"tag team")
+            self.assertIn("Britt Baker",a["matches"][1]["sides"][0])
+            self.assertNotIn("Nick Jackson, Matt Jackson",a["aliases"].get("Nick Jackson",[]))
+            roster={n for m in a["matches"] for side in m["sides"] for n in side}
+            self.assertFalse(any("," in n for n in roster))
+
+    def test_composite_resolver_respects_aliases_and_punctuation(self):
+        from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
+        self.assertFalse(is_list("Dr. Britt Baker, D.M.D."))
+        self.assertFalse(is_list("Dory Funk, Jr."))
+        self.assertTrue(is_list("Adam Page, Katsuyori Shibata, Powerhouse Hobbs"))
+        records={"a":{"ring_name":"Nick Jackson"},"b":{"ring_name":"Matt Jackson"},
+                 "c":{"ring_name":"A"},"d":{"ring_name":"B"}}
+        identity={i:i for i in records}
+        labels={i:r["ring_name"] for i,r in records.items()}
+        groups,unresolved=resolve_lists({"x":{"ring_name":"Nicholas Jackson, Matt Jackson"},
+                    "y":{"ring_name":"A, B"},"z":{"ring_name":"A, Nobody"}},records,identity,labels,
+                    {"Nick Jackson":["Nicholas Jackson"]})
+        self.assertEqual(groups,{"x":("a","b"),"y":("c","d")})
+        self.assertIn("z",unresolved)
+        raw=[("x","",""),("y","","")]
+        self.assertEqual(listed_sides(raw,groups,"singles",""),[["a","b"],["c","d"]])
+        self.assertIsNone(listed_sides(raw,groups,"other",""))
+        self.assertIsNone(listed_sides(raw,groups,"tag team","battle royal"))
+        participants,results=expand(raw,{"x":"win","y":"loss"},identity,groups)
+        self.assertEqual(results,{"a":"win","b":"win","c":"loss","d":"loss"})
+        self.assertIsNone(expand([("x","1",""),("a","2","")],{},identity,groups))
