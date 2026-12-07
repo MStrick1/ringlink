@@ -22,6 +22,40 @@ const GamePairs=(()=>{
   }
   return fallback;
  }
- return {names,pool,choose};
+ // These are editorial endpoint selections, not measured popularity rankings.
+ const casualNames=['Hulk Hogan','Ric Flair','Randy Savage','Andre the Giant','Roddy Piper','Bret Hart','Shawn Michaels','The Undertaker','Kane','Steve Austin','The Rock','Mick Foley','Triple H','Ultimate Warrior','Dusty Rhodes','Razor Ramon','Kevin Nash','Sting','Goldberg','Booker T','Big Show','Rob Van Dam','Jeff Hardy','Edge','Chris Jericho','Eddie Guerrero','Rey Mysterio','Kurt Angle','Brock Lesnar','John Cena','Randy Orton','Batista','The Miz','CM Punk','Daniel Bryan','AJ Styles','Roman Reigns','Seth Rollins','Dean Ambrose','Cody Rhodes','Drew McIntyre','Kevin Owens','Kofi Kingston','Finn Balor','Shinsuke Nakamura','Gunther','Jey Uso','LA Knight','Kenny Omega','Kazuchika Okada','MJF','Trish Stratus','Lita','Chyna','Mickie James','AJ Lee','Paige','Charlotte Flair','Becky Lynch','Sasha Banks','Bayley','Asuka','Rhea Ripley','Bianca Belair','Alexa Bliss','Liv Morgan','Iyo Sky','Toni Storm','Britt Baker'];
+ const hardcoreNames=['Terry Funk','Harley Race','Bruno Sammartino','Bob Backlund','Dynamite Kid','Vader','Raven','Sabu','Tommy Dreamer','The Sandman','Taz','Christopher Daniels','Kazarian','Abyss','James Storm','Eric Young','Finlay','Tajiri','Jamie Noble','Al Snow','Steve Blackman','KENTA','Minoru Suzuki','Jushin Thunder Liger','The Great Muta','Antonio Inoki','Giant Baba','Mitsuharu Misawa','Kenta Kobashi','Toshiaki Kawada','Yuji Nagata','Hirooki Goto','Tomohiro Ishii','Hiromu Takahashi','Zack Sabre Jr.','Kota Ibushi','Eddie Kingston','Mark Briscoe','Jay Briscoe','Penta','Rey Fenix','Rush','Bandido','El Hijo del Vikingo','Konosuke Takeshita','Nick Wayne','Darby Allin','Jack Perry','Swerve Strickland','Claudio Castagnoli','Taya Valkyrie','Awesome Kong','Masha Slamovich','Giulia','Mayu Iwatani','Mina Shirakawa','Syuri','Meiko Satomura','Bull Nakano','Aja Kong','Chigusa Nagayo','Jazz','Gail Kim','Hikaru Shida','Thunder Rosa','Deonna Purrazzo','Athena','Jordynne Grace'];
+ const specialtyGroups=[['Nick Gage'],['Matt Tremont'],['John Zandig','Zandig'],['Necro Butcher'],['Masada','MASADA'],['Jun Kasai'],['Ryuji Ito'],['Abdullah Kobayashi'],['Takashi Sasaki'],['Yuko Miyamoto'],['Isami Kodaka'],['Drew Parker'],['Alex Colon'],['Danny Havoc'],['Jimmy Lloyd'],['Joey Janela'],['Effy','EFFY'],['Allie Katch','Allie Kat'],['SLADE','Slade'],['SHLAK','Shlak'],['Rina Yamashita'],['Homicide'],['Low Ki','Senshi'],['Amazing Red'],['Super Dragon'],['Excalibur'],['Chris Hero','Kassius Ohno'],['B-Boy'],['Sonjay Dutt'],['Austin Aries'],['Jimmy Jacobs'],['BJ Whitmer'],['Davey Richards'],['Eddie Edwards'],['Nigel McGuinness','Desmond Wolfe'],['Doug Williams','Douglas Williams'],['Alex Shelley'],['Chris Sabin'],['Mike Bailey','Speedball Mike Bailey'],['Josh Alexander'],['Jonathan Gresham'],['AR Fox','A.R. Fox'],['Lio Rush'],['ACH'],['Calvin Tankman'],['Jacob Fatu'],['Alec Price'],['Jordan Oliver'],['Gringo Loco'],['Black Taurus','The Beast Mortos'],['Aero Star','Aerostar'],['Drago'],['Blue Demon Jr.'],['El Santo','Santo'],['Blue Panther'],['Atlantis'],['Volador Jr.'],['Mistico','Místico'],['Negro Casas'],['Ultimo Guerrero','Último Guerrero'],['La Parka','L.A. Park','LA Park'],['Fuerza Guerrera'],['El Hijo del Santo'],['Mil Mascaras','Mil Máscaras'],['Gran Hamada'],['Ultimo Dragon','Último Dragón'],['Dragon Kid'],['CIMA','Cima'],['Shingo Takagi'],['YAMATO','Yamato'],['Masaaki Mochizuki'],['Katsuyori Shibata'],['Katsuhiko Nakajima'],['Go Shiozaki'],['Naomichi Marufuji'],['Kenoh'],['Takashi Sugiura'],['Daisuke Sekimoto'],['Yuji Okabayashi'],['Suwama'],['Kento Miyahara'],['Jun Akiyama'],['Akira Taue'],['Satoshi Kojima'],['Hiroyoshi Tenzan'],['Togi Makabe'],['Hiroshi Hase'],['Kensuke Sasaki'],['Shinjiro Otani','Shinjiro Ohtani'],['Masato Tanaka'],['Hayabusa'],['Atsushi Onita'],['Manami Toyota'],['Akira Hokuto'],['Kyoko Inoue'],['Dynamite Kansai'],['Mayumi Ozaki'],['Toshiyo Yamada'],['Takako Inoue'],['Jaguar Yokota'],['Mima Shimoda'],['Etsuko Mita'],['Emi Sakura'],['Riho'],['Yuka Sakazaki'],['Miyu Yamashita'],['Maki Itoh'],['Utami Hayashishita'],['Starlight Kid'],['AZM'],['Tam Nakano'],['Saya Kamitani'],['Sareee','Sarray'],['Chihiro Hashimoto'],['Sendai Sachiko'],['Mercedes Martinez'],['Sara Del Rey'],['Daizee Haze'],['Cheerleader Melissa'],['LuFisto'],['Nicole Matthews'],['Madison Eagles'],['Allysin Kay','Sienna'],['Samantha Heights'],['Billie Starkz'],['Killer Kelly'],['Trish Adora'],['Alex Windsor'],['Zoe Lucas'],['Session Moth Martina'],['Jetta'],['Big Daddy'],['Giant Haystacks'],['Johnny Saint'],['Billy Robinson'],['Karl Gotch'],['Lou Thesz'],['Verne Gagne'],['Nick Bockwinkel'],['The Sheik','Original Sheik'],['Abdullah the Butcher'],['Bruiser Brody'],['Stan Hansen'],['Dick the Bruiser'],['The Crusher'],['Bobo Brazil'],['Pat Patterson'],['Ray Stevens'],['Dory Funk Jr.'],['Jack Brisco'],['Jerry Brisco'],['Gene Kiniski'],['Wahoo McDaniel'],['Jerry Lawler'],['Bill Dundee'],['Tojo Yamamoto'],['Dutch Mantell','Dirty Dutch Mantell']];
+ const tiers={casual:names.filter(g=>casualNames.includes(g[0])),fan:names,hardcore:[...names.filter(g=>hardcoreNames.includes(g[0])),...specialtyGroups]};
+ const labels={casual:'Casual',fan:'Wrestling Fan',hardcore:'Hardcore',anything:'Anything Goes'};
+ const preferenceKey='ringlink-random-settings-v1';
+ function settings(value){
+  return {tier:typeof value?.tier==='string'&&Object.hasOwn(labels,value.tier)?value.tier:'fan',minimum:[1,2,3,4].includes(value?.minimum)?value.minimum:2};
+ }
+ function loadSettings(storage){
+  try{return settings(JSON.parse(storage?.getItem(preferenceKey)||'null'));}catch(e){return settings(null);}
+ }
+ function saveSettings(storage,value){
+  const normalized=settings(value);try{storage?.setItem(preferenceKey,JSON.stringify(normalized));}catch(e){}return normalized;
+ }
+ function tierPool(graph,tier){
+  return tier==='anything'?graph.roster:pool(graph,tiers[tier]||tiers.fan);
+ }
+ // Search a bounded randomized set of starting wrestlers. Never relax the minimum
+ // or change endpoint tiers; a miss is not proof that no matching pair exists.
+ function chooseConfigured(graph,roster,minimum,rng=Math.random,maxStarts=24){
+  if(![1,2,3,4].includes(minimum))return null;
+  const shuffled=[...new Set(roster)];
+  if(shuffled.length<2)return null;
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  const allowed=new Set(shuffled);
+  for(const a of shuffled.slice(0,maxStarts)){
+   const distances=graph.distancesFrom(a,6),choices=[];
+   for(const [b,d] of distances)if(d>=minimum&&d<=6&&allowed.has(b))choices.push(b);
+   if(choices.length)return [a,choices[Math.floor(rng()*choices.length)]];
+  }
+  return null;
+ }
+ return {names,pool,choose,tiers,labels,settings,loadSettings,saveSettings,tierPool,chooseConfigured};
 })();
 if(typeof module!=='undefined')module.exports=GamePairs;
