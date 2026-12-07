@@ -93,3 +93,7 @@ Use Explore wrestlers in the connection finder or the Profile button beside find
 ### Release readiness
 
 Every build prints a daily challenge audit for the exact loaded archive. Set `RINGLINK_REQUIRE_DAILY_COVERAGE=1` for a strict coverage gate. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) before merging development to main. The mobile layout groups gameplay controls, and failed challenges can display the shortest solution without changing recorded losses.
+
+### Simplified release interface
+
+Finder and game use a compact header, understated navigation, and a single prominent primary action. Game options contain record, daily history, sharing, new challenge and reveal controls; completed games hide the guess form and prioritize copying results. Match evidence is collapsed by default, with the promotion, date and retained record count visible; expanding loads ten references at a time with the existing correction links. Rules and archive import are under the footer's How it works & archive information section. Attribution remains visible. No gameplay rules or archive format changes.
