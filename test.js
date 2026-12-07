@@ -324,3 +324,23 @@ test('random generation is deferred until first entry into game view and does no
  const n=new Function(fixture+html.slice(start,end)+";tab(false);if(calls!==0)throw Error('finder generated game');tab(true);tab(false);tab(true);return calls;")();
  assert.equal(n,1);
 });
+
+
+test('decluttered game actions follow current state and retain secondary features',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function syncGameActions()'),end=html.indexOf('function resetFailedRoute()',start);
+ const run=new Function('archiveOrigin','target','finished',"const els=Object.fromEntries(['gameForm','challengeShare','shareResult','shareChallenge','reveal'].map(n=>[n,{}]));const $=id=>els[id];"+html.slice(start,end)+";syncGameActions();return Object.fromEntries(Object.entries(els).map(([k,v])=>[k,v.hidden]));");
+ assert.deepEqual(run('bundled','B',false),{gameForm:false,challengeShare:true,shareResult:true,shareChallenge:false,reveal:false});
+ assert.deepEqual(run('bundled','B',true),{gameForm:true,challengeShare:false,shareResult:false,shareChallenge:false,reveal:true});
+ assert.deepEqual(run('custom','B',true),{gameForm:true,challengeShare:true,shareResult:true,shareChallenge:true,reveal:true});
+ assert.deepEqual(run('bundled',null,true),{gameForm:true,challengeShare:true,shareResult:true,shareChallenge:true,reveal:true});
+ const menu=html.match(/<details class="game-more"[\s\S]*?<\/details>/)[0];
+ for(const id of ['openRecord','openHistory','newGame','shareChallenge','reveal'])assert.ok(menu.includes('id="'+id+'"'));
+});
+test('connection paths show compact evidence and retain match links on expansion',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function renderPath('),end=html.indexOf('function pair()',start);
+ const fixture="const make=(tag,txt,cls)=>({tag,txt,cls,children:[],open:false,append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},addEventListener(k,f){this[k]=f}});const graph={edges:()=>Array.from({length:12},()=>({promotion:'P',event:'E',date:'2001-01-01',kind:'Singles',sides:[['A'],['B']]}))};const profileNameButton=n=>make('button',n);const reportButton=()=>make('button','flag');const finished=false;let links=0;const appendMatchLinks=()=>links++;";
+ const result=new Function(fixture+html.slice(start,end)+";const root=make('div');renderPath(['A','B'],root,false);const d=root.children[1];if(d.tag!=='details'||d.open||links!==0)throw Error('not compact');d.open=true;d.toggle();if(links!==10)throw Error('missing evidence');const body=d.children[1];body.children.at(-1).remove=()=>body.children.pop();body.children.at(-1).onclick();if(links!==12)throw Error('missing remaining records');return root.children.length;")();
+ assert.equal(result,3);
+});

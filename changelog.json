@@ -50,6 +50,10 @@
       {
         "type": "Improved",
         "text": "Audit every daily matchup against the archive used for each build and flag unavailable challenges before release."
+      },
+      {
+        "type": "Improved",
+        "text": "Simplify the interface with a smaller header, quieter navigation, clearer primary actions, a compact game options menu and expandable match evidence. Hide inactive controls and move archive information into the footer without removing features."
       }
     ]
   },
