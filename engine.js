@@ -21,6 +21,29 @@ const RingLink = (()=>{
    return searchEntries.map(({n,keys})=>({n,rank:keys.some(k=>k===term)?0:keys.some(k=>k.startsWith(term))?1:keys.some(k=>k.includes(term))?2:3})).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank||a.n.localeCompare(b.n)).slice(0,limit).map(x=>x.n);
   }
   const edges=(a,b)=>adj.get(a)?.get(b)||[];
+  // Read-only profile views reuse the same validated opposing-side graph.
+  function profile(input){
+   if(typeof input!=='string')return null;
+   const name=resolve(input);if(!name)return null;
+   const neighbors=adj.get(name),matches=new Set();
+   for(const records of neighbors.values())for(const m of records)matches.add(m);
+   let firstYear=null,lastYear=null;
+   for(const m of matches){
+    const year=String(m.date).match(/^(\d{4})(?:$|[-/.])/);
+    if(!year)continue;
+    const y=Number(year[1]);if(y<1800||y>9999)continue;
+    firstYear=firstYear===null?y:Math.min(firstYear,y);
+    lastYear=lastYear===null?y:Math.max(lastYear,y);
+   }
+   return {name,aliases:[...new Set(aliases.get(name)||[])].filter(a=>a!==name).sort((a,b)=>a.localeCompare(b)),opponentCount:neighbors.size,recordCount:matches.size,firstYear,lastYear};
+  }
+  function opponents(input,query=''){
+   if(typeof input!=='string')return [];
+   const name=resolve(input);if(!name)return [];
+   const term=searchName(String(query||''));
+   return [...adj.get(name)].filter(([n])=>!term||[n,...(aliases.get(n)||[])].some(a=>searchName(a).includes(term)))
+    .map(([name,records])=>({name,recordCount:records.length})).sort((a,b)=>a.name.localeCompare(b.name));
+  }
   function path(a,b,blocked=[]){if(!adj.has(a)||!adj.has(b))return null;const avoid=new Set(blocked);avoid.delete(a);if(avoid.has(b))return null;const q=[a],prev=new Map([[a,null]]);for(let i=0;i<q.length;i++){const x=q[i];if(x===b){let chain=[];for(let y=b;y!==null;y=prev.get(y))chain.push(y);return chain.reverse();}for(const y of adj.get(x).keys())if(!prev.has(y)&&!avoid.has(y)){prev.set(y,x);q.push(y);}}return null;}
   function distancesFrom(a,maxDepth=6){
    const distances=new Map();if(!adj.has(a))return distances;
@@ -28,7 +51,7 @@ const RingLink = (()=>{
    for(let i=0;i<q.length;i++){const x=q[i],d=distances.get(x);if(d>=maxDepth)continue;for(const y of adj.get(x).keys())if(!distances.has(y)){distances.set(y,d+1);q.push(y);}}
    return distances;
   }
-  return {roster,resolve,search,edges,path,distancesFrom,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
+  return {roster,resolve,search,edges,profile,opponents,path,distancesFrom,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
  }
  return {build,normalize};
 })();

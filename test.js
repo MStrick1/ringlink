@@ -269,3 +269,32 @@ test('static footer contains exactly one changelog injection point',()=>{
  assert.equal(html.match(/<!--CHANGELOG-->/g).length,1);
  assert.match(html,/<footer[\s\S]*?<!--CHANGELOG--><\/footer>/);
 });
+
+
+test('wrestler profiles count unique opponents and retained records without counting teammates or excluded matches',()=>{
+ const g=build({matches:[{...m,date:'2001-01-01',sides:[['A','Teammate'],['B','C']]},{...m,date:'2005-06-02',sides:[['A'],['B']]},{...m,date:'2007-01-01',kind:'Royal Rumble',sides:[['A'],['Z']]}],aliases:{A:['Old A','Old A'],B:['Other B']}});
+ assert.deepEqual(g.profile('Old A'),{name:'A',aliases:['Old A'],opponentCount:2,recordCount:2,firstYear:2001,lastYear:2005});
+ assert.deepEqual(g.opponents('A'),[{name:'B',recordCount:2},{name:'C',recordCount:1}]);
+ assert.deepEqual(g.opponents('A','Other B'),[{name:'B',recordCount:2}]);
+ assert.equal(g.edges('A','Teammate').length,0);
+ assert.equal(g.profile('Missing'),null);
+ assert.deepEqual(g.opponents('Missing'),[]);
+ assert.equal(g.profile(null),null);
+});
+test('profiles preserve disambiguated identities and handle unknown date formats',()=>{
+ const g=build({matches:[{...m,date:'unknown',sides:[['Same [Ringside 1]'],['B']]},{...m,date:'2010-01-01',sides:[['Same [Ringside 2]'],['C']]}],aliases:{'Same [Ringside 1]':['Same'],'Same [Ringside 2]':['Same']}});
+ assert.equal(g.profile('Same'),null);
+ assert.equal(g.profile('Same [Ringside 1]').firstYear,null);
+ assert.equal(g.profile('Same [Ringside 2]').firstYear,2010);
+ assert.deepEqual(g.opponents('B','Same'),[{name:'Same [Ringside 1]',recordCount:1}]);
+});
+test('profile access is blocked inside unfinished game view but available in finder or after finish',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function profileAllowed()'),end=html.indexOf('function profileNameButton',start);
+ const allowed=new Function('$','finished','target',html.slice(start,end)+';return profileAllowed()');
+ const view=hidden=>()=>({classList:{contains:()=>hidden}});
+ assert.equal(allowed(view(false),false,'B'),false);
+ assert.equal(allowed(view(false),true,'B'),true);
+ assert.equal(allowed(view(true),false,'B'),true);
+ assert.equal(allowed(view(false),false,null),true);
+});
