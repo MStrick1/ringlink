@@ -298,3 +298,29 @@ test('profile access is blocked inside unfinished game view but available in fin
  assert.equal(allowed(view(true),false,'B'),true);
  assert.equal(allowed(view(false),false,null),true);
 });
+
+
+const {auditDaily,requireCoverage}=require('./release-audit');
+test('release audit verifies every scheduled starter matchup and reports unavailable pairs without changing schedule',()=>{
+ const g=build(require('./data.json')),r=auditDaily(g);
+ assert.equal(r.total,Challenges.schedule.length);assert.equal(r.playable,r.total);
+ assert.equal(r.distribution.reduce((a,b)=>a+b,0),r.total);
+ assert.doesNotThrow(()=>requireCoverage(r));
+ const miss=auditDaily(g,[Challenges.schedule[0],['No such wrestler','Ric Flair']]);
+ assert.equal(miss.playable,1);assert.deepEqual(miss.unavailable,[{number:2,pair:['No such wrestler','Ric Flair']}]);
+ assert.throws(()=>requireCoverage(miss),/coverage incomplete/);
+});
+test('post-failure solution does not replace the recorded attempt or outcome',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf("$('showFailedRoute').onclick="),end=html.indexOf('function challengeLink(',start);
+ const fixture="const els={showFailedRoute:{hidden:false},failedRouteResult:{hidden:true}};const $=id=>els[id];let gameOutcome='failed',gamePath=['A','B','C','D','E','F','G'],target='Z';const graph={path:()=>['A','X','Z']};const renderPath=(p,el)=>el.route=p;";
+ const result=new Function(fixture+html.slice(start,end)+";els.showFailedRoute.onclick();return {outcome:gameOutcome,chain:gamePath,route:els.failedRouteResult.route,hidden:els.failedRouteResult.hidden};")();
+ assert.deepEqual(result,{outcome:'failed',chain:['A','B','C','D','E','F','G'],route:['A','X','Z'],hidden:false});
+});
+test('random generation is deferred until first entry into game view and does not reset on tab switches',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function tab(game)'),end=html.indexOf("$('finderTab').onclick",start);
+ const fixture="const $=()=>({classList:{toggle(){}}});const closeAllAutocomplete=()=>{};const graph={};let gameInitialized=false,calls=0;const newGame=()=>{calls++;gameInitialized=true;};";
+ const n=new Function(fixture+html.slice(start,end)+";tab(false);if(calls!==0)throw Error('finder generated game');tab(true);tab(false);tab(true);return calls;")();
+ assert.equal(n,1);
+});

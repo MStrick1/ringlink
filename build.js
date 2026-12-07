@@ -10,7 +10,13 @@ const releaseNotes=renderChangelog(JSON.parse(read('changelog.json')),packageVer
 const original=JSON.parse(read(archive));
 const packed=pack(original);
 assert.deepEqual(unpack(packed),original,'Archive packing must preserve all match records and aliases');
-if(!build(original).valid)throw Error('Archive has no valid matches');
+const graph=build(original);
+if(!graph.valid)throw Error('Archive has no valid matches');
+const {auditDaily,requireCoverage}=require('./release-audit');
+const dailyCoverage=auditDaily(graph);
+console.log('RingLink daily challenge audit:',JSON.stringify({archive,roster:graph.roster.length,...dailyCoverage},null,2));
+if(dailyCoverage.unavailable.length)console.warn('Daily challenge coverage incomplete; review the audit before production release.');
+if(process.env.RINGLINK_REQUIRE_DAILY_COVERAGE==='1')requireCoverage(dailyCoverage);
 const compact=Buffer.from(JSON.stringify(packed));
 const compressed=zlib.gzipSync(compact,{level:9});
 const hash=crypto.createHash('sha256').update(compact).digest('hex');

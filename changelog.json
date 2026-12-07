@@ -38,6 +38,18 @@
       {
         "type": "Improved",
         "text": "Keep public release notes up to date by documenting every pull request as part of the development process."
+      },
+      {
+        "type": "Improved",
+        "text": "Improve mobile game controls, focus visibility and long-name layout; defer random challenge generation until game mode is opened."
+      },
+      {
+        "type": "Fixed",
+        "text": "View the shortest solution after a failed attempt without changing its recorded result; clear stale wrestler profiles on reopening and clarify chosen-wrestler challenge settings."
+      },
+      {
+        "type": "Improved",
+        "text": "Audit every daily matchup against the archive used for each build and flag unavailable challenges before release."
       }
     ]
   },
