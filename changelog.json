@@ -62,6 +62,10 @@
       {
         "type": "Fixed",
         "text": "Unify the Young Bucks' verified alternate ring names and recover clearly supported tag-team opponents from complete, balanced win/loss results when team numbers are missing. Keep ambiguous and excluded bouts out of the game."
+      },
+      {
+        "type": "Fixed",
+        "text": "Split malformed combined wrestler entries into individually resolved team members, preserve their opposing-side match connections and exclude unresolved groups instead of showing fake wrestlers."
       }
     ]
   },
