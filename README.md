@@ -89,3 +89,7 @@ For each release, update the version in `package.json` and add the matching newe
 ### Wrestler explorer
 
 Use Explore wrestlers in the connection finder or the Profile button beside finder suggestions. Names in finder results and finished game chains open a profile with unique opposing-side opponents, deduplicated retained match records, recorded year span and known aliases. These describe the loaded archive, not a complete career history. Opponents are searchable by name and alias, paginated in groups of 20, with match references loaded into the UI on expansion (10 retained records at a time). The same graph and correction form are used; no new archive or server requests. Profile links use the current site's origin and exact canonical label and are shareable for the bundled archive. A profile can populate the finder or start a random challenge with the selected wrestler fixed as the starting endpoint; the target follows saved tier/minimum settings. Profiles are disabled in the active game view until completion; deliberately switching to the finder still permits research, as before. No claim of cheat-proof gameplay. 
+
+### Release readiness
+
+Every build prints a daily challenge audit for the exact loaded archive. Set `RINGLINK_REQUIRE_DAILY_COVERAGE=1` for a strict coverage gate. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) before merging development to main. The mobile layout groups gameplay controls, and failed challenges can display the shortest solution without changing recorded losses.
