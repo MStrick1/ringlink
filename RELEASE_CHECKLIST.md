@@ -24,3 +24,6 @@ Development only. Do not merge to main until the release owner has reviewed the 
 - [ ] Merge release PR from development to main once approved, then verify production version, historical archive, sharing and forms. Avoid separate production deploys for each feature.
 
 The initial schedule has 156 unique pairs and repeats thereafter. It is intentionally immutable across archive corrections. Full historical coverage and live browser results must be verified from the actual deployment; starter fixtures do not establish production readiness.
+
+## Opponent coverage blocker
+- [ ] Review the source-to-import and final graph wrestler coverage logs from the historical build. Investigate Nick and Matt Jackson, FTR, and the Usos for identity fragmentation, incomplete participant groups, rejected match formats and any discrepancy between qualifying and final graph opponents. Do not treat co-participation as opposition or publish an unsupported coverage claim.
