@@ -15,6 +15,9 @@ CANONICAL_NAMES = [
     ("Angélico", ["Angelico"]),
     ("Britt Baker", ["Britt Baker", "Dr. Britt Baker", "Dr. Britt Baker, D.M.D.", "Britt Baker D.M.D."]),
     ("Anna Jay", ["Anna Jay", "Anna Jay A.S."]),
+    # Verified aliases: https://www.cagematch.net/?id=28&nr=1030
+    ("Nick Jackson", ["Nick Jackson", "Nicholas Jackson", "Jeremy Buck"]),
+    ("Matt Jackson", ["Matt Jackson", "Matthew Jackson", "Max Buck"]),
 ]
 CHAMPION = re.compile(r"\s*\((?:c|champion)\)\s*$", re.I)
 

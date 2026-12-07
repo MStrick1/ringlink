@@ -1,0 +1,116 @@
+[
+  {
+    "version": "0.5.0",
+    "title": "Daily challenges and player progression",
+    "changes": [
+      {
+        "type": "Added",
+        "text": "Play the same daily matchup as everyone else, with saved progress and a playable archive of previous challenges."
+      },
+      {
+        "type": "Added",
+        "text": "Share spoiler-free results using connection-chain symbols, or send a custom matchup directly to a friend."
+      },
+      {
+        "type": "Added",
+        "text": "Track daily and random records, win rates, perfect solves, streaks and successful connection distributions."
+      },
+      {
+        "type": "Added",
+        "text": "Customize random challenges with Casual, Wrestling Fan, Hardcore or Anything Goes endpoints and a minimum connection distance."
+      },
+      {
+        "type": "Added",
+        "text": "Report duplicate wrestlers, missing matches and other database issues directly from the game."
+      },
+      {
+        "type": "Improved",
+        "text": "Track hint-assisted connections through undo and reload; keep daily and random records separate."
+      },
+      {
+        "type": "Added",
+        "text": "View the version number and public changelog; historical data sources are credited in the footer."
+      },
+      {
+        "type": "Added",
+        "text": "Explore wrestler profiles, known aliases, documented opponents and match references; share a profile or start a challenge with a selected wrestler."
+      },
+      {
+        "type": "Improved",
+        "text": "Keep public release notes up to date by documenting every pull request as part of the development process."
+      },
+      {
+        "type": "Improved",
+        "text": "Improve mobile game controls, focus visibility and long-name layout; defer random challenge generation until game mode is opened."
+      },
+      {
+        "type": "Fixed",
+        "text": "View the shortest solution after a failed attempt without changing its recorded result; clear stale wrestler profiles on reopening and clarify chosen-wrestler challenge settings."
+      },
+      {
+        "type": "Improved",
+        "text": "Audit every daily matchup against the archive used for each build and flag unavailable challenges before release."
+      },
+      {
+        "type": "Improved",
+        "text": "Simplify the interface with a smaller header, quieter navigation, clearer primary actions, a compact game options menu and expandable match evidence. Hide inactive controls and move archive information into the footer without removing features."
+      },
+      {
+        "type": "Improved",
+        "text": "Add source-to-import and final graph coverage diagnostics for tag-team wrestlers to investigate missing opponents before release."
+      },
+      {
+        "type": "Fixed",
+        "text": "Unify the Young Bucks' verified alternate ring names and recover clearly supported tag-team opponents from complete, balanced win/loss results when team numbers are missing. Keep ambiguous and excluded bouts out of the game."
+      },
+      {
+        "type": "Fixed",
+        "text": "Split malformed combined wrestler entries into individually resolved team members, preserve their opposing-side match connections and exclude unresolved groups instead of showing fake wrestlers."
+      }
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "title": "Faster loading and better connections",
+    "changes": [
+      {
+        "type": "Improved",
+        "text": "Compress and cache the historical archive on your device so repeat visits avoid downloading it again when possible."
+      },
+      {
+        "type": "Improved",
+        "text": "Consolidate duplicate wrestler identities, clean up championship suffixes and improve alias search."
+      },
+      {
+        "type": "Added",
+        "text": "Generate spoiler-free random pairs in the finder and recognizable matchups in game mode."
+      },
+      {
+        "type": "Added",
+        "text": "Request a hint for the next wrestler on a valid remaining route."
+      },
+      {
+        "type": "Improved",
+        "text": "Close autocomplete more easily on phones and link to more targeted match references."
+      }
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "title": "Historical wrestling archive",
+    "changes": [
+      {
+        "type": "Added",
+        "text": "Expand the connection graph with historical match data from Ringside Analytics."
+      },
+      {
+        "type": "Improved",
+        "text": "Use documented opposing sides, resolve aliases and exclude battle royals, Rumbles and ambiguous matches."
+      },
+      {
+        "type": "Improved",
+        "text": "Simplify the homepage and make the six-degrees game easier to understand."
+      }
+    ]
+  }
+]

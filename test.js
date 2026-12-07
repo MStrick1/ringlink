@@ -55,3 +55,292 @@ test('autocomplete ignores artificial source ID suffixes but keeps disambiguatio
  assert.equal(g.search('Same Name').length,2);
  assert.equal(g.resolve('Same Name [Ringside 4737]'),'Same Name [Ringside 4737]');
 });
+
+const DatabaseReports=require('./database-reports');
+test('duplicate report preserves exact source identities and cannot merge a wrestler with themself',()=>{
+ const g=build({matches:[{...m,sides:[['AJ Styles [Ringside 498]'],['Opponent']]},{...m,sides:[['AJ Styles [Ringside 7618]'],['Opponent']]}],aliases:{'AJ Styles [Ringside 498]':['Alias']}});
+ const fields={issue_type:'duplicate',wrestler:'Alias',merge_with:'AJ Styles [Ringside 7618]',details:''};
+ const p=DatabaseReports.prepare(fields,g,{origin:'bundled',version:'archive/hash.bin',location:'autocomplete:from'});
+ assert.equal(p.wrestler,'AJ Styles [Ringside 498]');
+ assert.equal(p.wrestler_source_id,'498');assert.equal(p.merge_source_id,'7618');
+ assert.equal(p.archive_version,'archive/hash.bin');
+ assert.throws(()=>DatabaseReports.prepare({...fields,merge_with:'Alias'},g),/different/);
+ assert.throws(()=>DatabaseReports.prepare({...fields,merge_with:'Missing'},g),/existing/);
+ assert.equal(g.roster.length,3);
+});
+test('match and missing-match reports carry context without requiring existing names',()=>{
+ const p=DatabaseReports.prepare({issue_type:'incorrect-match',wrestler:'A',details:'Wrong opponent'},null,{match:{...m,id:'ringside-7',sides:[['A'],['B']]},from:'A',to:'B'});
+ assert.equal(p.match_id,'ringside-7');assert.equal(JSON.parse(p.match_context).to,'B');
+ assert.throws(()=>DatabaseReports.prepare({issue_type:'missing-match',details:''},null),/describe/);
+ assert.equal(DatabaseReports.prepare({issue_type:'missing-match',wrestler:'Not in archive',details:'Match on 2020-01-01'},null).wrestler,'Not in archive');
+});
+test('Netlify form is statically detectable and declares every submitted field',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const form=html.match(/<form id="reportForm"[\s\S]*?<\/form>/)[0];
+ assert.match(form,/data-netlify="true"/);assert.match(form,/name="database-report"/);
+ const payload=DatabaseReports.prepare({issue_type:'other',details:'Example'},null);
+ for(const name of Object.keys(payload))assert.ok(form.includes('name="'+name+'"'),name);
+});
+
+const Challenges=require('./challenges');
+test('fixed daily schedule: UTC dates, distinct pairs, valid starter graph paths',()=>{
+ assert.equal(Challenges.today(new Date('2026-12-03T23:59:59Z')),'2026-12-03');
+ assert.equal(Challenges.today(new Date('2026-12-04T00:00:00Z')),'2026-12-04');
+ assert.equal(Challenges.daily('2026-12-03').number,1);
+ assert.equal(Challenges.daily('2026-12-04').number,2);
+ assert.equal(Challenges.daily('2026-02-30'),null);
+ assert.equal(Challenges.daily('2026-12-02'),null);
+ const g=build(require('./data.json')),seen=new Set();
+ for(const pair of Challenges.schedule){assert.ok(Challenges.resolve(g,pair));const k=pair.slice().sort().join('|');assert.ok(!seen.has(k));seen.add(k);}
+ assert.notDeepEqual(Challenges.daily('2026-12-03').pair,Challenges.daily('2026-12-04').pair);
+});
+test('challenge validation rejects missing, identical and over-six endpoints',()=>{
+ const g=build({matches:Array.from({length:7},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]}))});
+ assert.equal(Challenges.resolve(g,['0','7']),null);
+ assert.equal(Challenges.resolve(g,['0','0']),null);
+ assert.equal(Challenges.resolve(g,['0','Missing']),null);
+ assert.equal(Challenges.resolve(g,['0','6']).best,6);
+});
+test('daily save validates chain and restores outcomes',()=>{
+ const g=build({matches:[{...m,sides:[['A'],['B']]},{...m,sides:[['B'],['C']]}]});
+ const state={chain:['A','B','C'],outcome:'solved',hints:1,best:2};
+ assert.deepEqual(Challenges.validSave(state,g,['A','C']),{...state,hintEdges:[],hintHistoryComplete:false});
+ assert.equal(Challenges.validSave({...state,chain:['A','C']},g,['A','C']),null);
+ assert.equal(Challenges.validSave({...state,outcome:'playing'},g,['A','C']),null);
+ assert.equal(Challenges.validSave({...state,hints:-1},g,['A','C']),null);
+});
+test('shared results are spoiler-free and distinguish reveals from solves',()=>{
+ const c={mode:'daily',number:1,pair:['A','C']},link='https://example.com/?mode=daily&day=2026-12-03';
+ const s=Challenges.resultText(c,{moves:2,outcome:'solved',hints:1,best:2},link);
+ assert.match(s,/Daily #001/);assert.match(s,/Solved in 2 connections/);assert.match(s,/Hints used: 1/);
+ assert.ok(s.endsWith(link));assert.ok(!s.includes('A → B → C'));
+ assert.match(Challenges.resultText(c,{moves:0,outcome:'revealed',hints:0,best:2},link),/Solution revealed after 0 connections/);
+});
+
+test('chain motif has exactly one symbol per move plus separate outcome',()=>{
+ assert.equal(Challenges.resultMotif({moves:3,outcome:'solved',best:3,hints:0}),'🔗—🔗—🔗  |  🏆');
+ assert.equal(Challenges.resultMotif({moves:4,outcome:'solved',best:3,hints:1,assisted:[false,true,false,false]}),'🔗—💡—🔗—🔗  |  🏁');
+ assert.equal(Challenges.resultMotif({moves:2,outcome:'solved',best:2,hints:1,assisted:[false,true]}),'🔗—💡  |  🏁');
+ assert.equal(Challenges.resultMotif({moves:3,outcome:'solved',best:2,hints:0}),'🔗—🔗—🔗  |  🏁');
+ assert.equal(Challenges.resultMotif({moves:6,outcome:'failed',best:3,hints:0}),'🔗—🔗—🔗—🔗—🔗—🔗  |  ❌');
+ assert.equal(Challenges.resultMotif({moves:0,outcome:'revealed',best:3,hints:0}),'🏳️');
+ assert.equal(Challenges.resultMotif({moves:2,outcome:'revealed',best:3,hints:1,assisted:[true,false]}),'💡—🔗  |  🏳️');
+});
+test('hint assistance is tied to exposed directed connections, not clicks or move positions',()=>{
+ let history=Challenges.rememberHint([],'A','B');
+ history=Challenges.rememberHint(history,'A','B'); // repeated request
+ assert.deepEqual(history,[['A','B']]);
+ assert.deepEqual(Challenges.hintedMoves(['A','D','B'],history),[false,false]); // different route
+ assert.deepEqual(Challenges.hintedMoves(['A','B','C'],history),[true,false]);
+ assert.deepEqual(Challenges.hintedMoves(['A'],history),[]); // undo
+ assert.deepEqual(Challenges.hintedMoves(['A','B'],history),[true]); // re-add
+ assert.deepEqual(Challenges.hintedMoves(['B','A'],history),[false]); // direction matters
+});
+test('saved daily hint history survives reload and legacy hints remain unknown',()=>{
+ const g=build({matches:[{...m,sides:[['A'],['B']]},{...m,sides:[['B'],['C']]}]});
+ const state={chain:['A','B','C'],outcome:'solved',hints:1,best:2,hintEdges:[['B','C']],hintHistoryComplete:true};
+ assert.deepEqual(Challenges.validSave(state,g,['A','C']),state);
+ const old=Challenges.validSave({chain:state.chain,outcome:state.outcome,hints:1,best:2},g,['A','C']);
+ assert.equal(old.hintHistoryComplete,false);
+ assert.equal(Challenges.resultMotif({moves:2,outcome:'solved',hints:1,best:2,hintHistoryComplete:false}),'❔—❔  |  🏁');
+ const clean=Challenges.validSave({chain:state.chain,outcome:'solved',hints:0,best:2},g,['A','C']);
+ assert.equal(clean.hintHistoryComplete,true);
+ const bad=Challenges.validSave({...state,hintEdges:[['A','C']]},g,['A','C']);
+ assert.equal(bad.hintHistoryComplete,false);assert.deepEqual(bad.hintEdges,[]);
+});
+
+
+const PlayerRecords=require('./player-records');
+function memoryStorage(){
+ const data=new Map();return {get length(){return data.size;},key:i=>[...data.keys()][i]??null,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
+}
+test('existing daily saves count once, incomplete and malformed saves do not count as completed',()=>{
+ const store=memoryStorage(),d=PlayerRecords.DAILY;
+ const save=(day,s)=>store.setItem(d+day,JSON.stringify(s));
+ save('2026-12-03',{chain:['A','B','C'],outcome:'solved',best:2,hints:0});
+ save('2026-12-04',{chain:['A'],outcome:'revealed',best:3,hints:0});
+ save('2026-12-05',{chain:['A','B'],outcome:'playing',best:2,hints:1});
+ save('2026-12-06',{chain:['A','B','C','D','E','F','G'],outcome:'failed',best:3,hints:0});
+ save('2026-12-08',{chain:['A','B'],outcome:'solved',best:1,hints:0});
+ store.setItem(d+'2026-12-07','bad json');
+ const records=PlayerRecords.read(store,'2026-12-07','2026-12-03');
+ assert.equal(records.daily.size,4);
+ assert.deepEqual(PlayerRecords.summarize(records.daily.values()),{played:3,wins:1,winRate:33,perfect:1,average:2,distribution:[0,1,0,0,0,0],failed:1,revealed:1});
+ assert.equal(PlayerRecords.status(records.daily.get('2026-12-05')).action,'Resume');
+ assert.equal(PlayerRecords.status(records.daily.get('2026-12-07')).action,'Play');
+});
+test('daily streaks handle gaps, current day grace, losses and catch-up',()=>{
+ const win={outcome:'solved'},loss={outcome:'failed'},d=new Map([['2026-12-03',win],['2026-12-04',win],['2026-12-06',win]]);
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-07'),{current:1,best:2});
+ d.set('2026-12-05',win);
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-07'),{current:4,best:4});
+ d.set('2026-12-07',loss);
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-07'),{current:0,best:4});
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-09'),{current:0,best:4});
+});
+test('random completion is idempotent and separate from daily records',()=>{
+ const store=memoryStorage(),win={outcome:'solved',moves:3,best:3,hints:1};
+ assert.equal(PlayerRecords.saveRandom(store,'a',win),true);
+ assert.equal(PlayerRecords.saveRandom(store,'a',win),true);
+ assert.equal(PlayerRecords.saveRandom(store,'b',{outcome:'playing',moves:2,best:3,hints:0}),false);
+ assert.equal(PlayerRecords.saveRandom(store,'c',{outcome:'revealed',moves:0,best:2,hints:0}),true);
+ const r=PlayerRecords.read(store,'2026-12-07','2026-12-03');
+ assert.equal(r.daily.size,0);assert.equal(r.random.length,2);
+ assert.equal(PlayerRecords.summarize(r.random).winRate,50);
+ assert.equal(PlayerRecords.summarize(r.random).perfect,0);
+ assert.equal(PlayerRecords.saveRandom(null,'d',win),false);
+});
+test('history pagination is newest first, bounded at epoch and never future',()=>{
+ const first=PlayerRecords.historyPage('2026-12-20','2026-12-03');
+ assert.equal(first.pages,2);assert.equal(first.days.length,14);assert.equal(first.days[0],'2026-12-20');
+ const last=PlayerRecords.historyPage('2026-12-20','2026-12-03',99);
+ assert.equal(last.page,1);assert.equal(last.days.at(-1),'2026-12-03');assert.equal(last.days.length,4);
+ assert.deepEqual(PlayerRecords.historyPage('2026-12-02','2026-12-03').days,[]);
+ assert.equal(PlayerRecords.shift('2027-01-01',-1),'2026-12-31');
+});
+
+
+test('random challenge settings validate and persist independently of daily saves',()=>{
+ const store=memoryStorage();
+ assert.deepEqual(GamePairs.settings(null),{tier:'fan',minimum:2});
+ assert.deepEqual(GamePairs.settings({tier:'__proto__',minimum:7}),{tier:'fan',minimum:2});
+ assert.deepEqual(GamePairs.saveSettings(store,{tier:'hardcore',minimum:4}),{tier:'hardcore',minimum:4});
+ assert.deepEqual(GamePairs.loadSettings(store),{tier:'hardcore',minimum:4});
+ assert.deepEqual(GamePairs.loadSettings(null),{tier:'fan',minimum:2});
+});
+test('curated pools use archive aliases and keep endpoint restrictions separate from allowed guesses',()=>{
+ const g=build({matches:[['Steve Austin','Intermediate'],['Intermediate','John Cena'],['Intermediate','Nick Gage'],['Intermediate','Terry Funk'],['Intermediate','Unknown Person']].map(s=>({...m,sides:s.map(n=>[n])})),aliases:{'Steve Austin':['Stone Cold Steve Austin']}});
+ assert.deepEqual(GamePairs.tierPool(g,'casual'),['Steve Austin','John Cena']);
+ assert.ok(GamePairs.tierPool(g,'fan').includes('Terry Funk'));
+ assert.ok(GamePairs.tierPool(g,'hardcore').includes('Nick Gage'));
+ assert.ok(!GamePairs.tierPool(g,'hardcore').includes('John Cena'));
+ assert.deepEqual(GamePairs.tierPool(g,'anything'),g.roster);
+ const pair=GamePairs.chooseConfigured(g,GamePairs.tierPool(g,'casual'),2,()=>0);
+ assert.ok(pair&&g.path(...pair).includes('Intermediate'));
+ assert.equal(GamePairs.chooseConfigured(g,GamePairs.tierPool(g,'casual'),3,()=>0),null);
+});
+test('configured generator honors exact lower bound and six-move maximum, even on failure',()=>{
+ const g=build({matches:Array.from({length:7},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]}))});
+ for(const minimum of [1,2,3,4]){
+  const pair=GamePairs.chooseConfigured(g,g.roster,minimum,()=>0);
+  const distance=g.path(...pair).length-1;
+  assert.ok(distance>=minimum&&distance<=6);
+ }
+ assert.equal(GamePairs.chooseConfigured(g,['0','1'],2,()=>0),null);
+ assert.equal(GamePairs.chooseConfigured(g,['0','7'],1,()=>0),null);
+ assert.equal(GamePairs.chooseConfigured(g,['0','4'],4,()=>0).length,2);
+ let searches=0;const fake={distancesFrom(){searches++;return new Map();}};
+ assert.equal(GamePairs.chooseConfigured(fake,g.roster,4,()=>0,3),null);
+ assert.equal(searches,3);
+});
+test('starter archive supports default and both curated specialty modes without changing daily schedule',()=>{
+ const g=build(require('./data.json'));
+ for(const tier of ['casual','fan','hardcore','anything']){
+  const roster=GamePairs.tierPool(g,tier);
+  assert.ok(roster.length>=2);
+  const pair=GamePairs.chooseConfigured(g,roster,2,()=>0,roster.length);
+  assert.ok(pair&&pair.every(n=>roster.includes(n)));
+  assert.ok(g.path(...pair).length>=3&&g.path(...pair).length<=7);
+ }
+ assert.equal(Challenges.daily('2026-12-03').number,1);
+});
+
+
+const ReleaseNotes=require('./release-notes');
+test('changelog version matches package and entries are newest first',()=>{
+ const notes=require('./changelog.json'),{version}=require('./package.json');
+ assert.doesNotThrow(()=>ReleaseNotes.validate(notes,version));
+ assert.throws(()=>ReleaseNotes.validate(notes,'9.9.9'),/match package/);
+ assert.throws(()=>ReleaseNotes.validate([notes[0],notes[0]],version),/unique and newest/);
+ assert.throws(()=>ReleaseNotes.validate([...notes].reverse(),version),/match package/);
+});
+test('changelog renders all milestones with escaped content and preview labels only on previews',()=>{
+ const fixture=[{version:'0.5.0',title:'Title <script>',changes:[{type:'Added',text:'A & B <img>'}]}];
+ const preview=ReleaseNotes.render(fixture,'0.5.0','branch-deploy');
+ assert.match(preview,/v0\.5\.0/);assert.match(preview,/Development preview/);
+ assert.match(preview,/&lt;script&gt;/);assert.match(preview,/A &amp; B &lt;img&gt;/);
+ assert.doesNotMatch(preview,/<script>|<img>/);
+ assert.doesNotMatch(ReleaseNotes.render(fixture,'0.5.0','production'),/Development preview/);
+ const html=ReleaseNotes.render(require('./changelog.json'),require('./package.json').version);
+ assert.match(html,/v0\.4\.0/);assert.match(html,/v0\.3\.0/);
+});
+test('static footer contains exactly one changelog injection point',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.equal(html.match(/<!--CHANGELOG-->/g).length,1);
+ assert.match(html,/<footer[\s\S]*?<!--CHANGELOG--><\/footer>/);
+});
+
+
+test('wrestler profiles count unique opponents and retained records without counting teammates or excluded matches',()=>{
+ const g=build({matches:[{...m,date:'2001-01-01',sides:[['A','Teammate'],['B','C']]},{...m,date:'2005-06-02',sides:[['A'],['B']]},{...m,date:'2007-01-01',kind:'Royal Rumble',sides:[['A'],['Z']]}],aliases:{A:['Old A','Old A'],B:['Other B']}});
+ assert.deepEqual(g.profile('Old A'),{name:'A',aliases:['Old A'],opponentCount:2,recordCount:2,firstYear:2001,lastYear:2005});
+ assert.deepEqual(g.opponents('A'),[{name:'B',recordCount:2},{name:'C',recordCount:1}]);
+ assert.deepEqual(g.opponents('A','Other B'),[{name:'B',recordCount:2}]);
+ assert.equal(g.edges('A','Teammate').length,0);
+ assert.equal(g.profile('Missing'),null);
+ assert.deepEqual(g.opponents('Missing'),[]);
+ assert.equal(g.profile(null),null);
+});
+test('profiles preserve disambiguated identities and handle unknown date formats',()=>{
+ const g=build({matches:[{...m,date:'unknown',sides:[['Same [Ringside 1]'],['B']]},{...m,date:'2010-01-01',sides:[['Same [Ringside 2]'],['C']]}],aliases:{'Same [Ringside 1]':['Same'],'Same [Ringside 2]':['Same']}});
+ assert.equal(g.profile('Same'),null);
+ assert.equal(g.profile('Same [Ringside 1]').firstYear,null);
+ assert.equal(g.profile('Same [Ringside 2]').firstYear,2010);
+ assert.deepEqual(g.opponents('B','Same'),[{name:'Same [Ringside 1]',recordCount:1}]);
+});
+test('profile access is blocked inside unfinished game view but available in finder or after finish',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function profileAllowed()'),end=html.indexOf('function profileNameButton',start);
+ const allowed=new Function('$','finished','target',html.slice(start,end)+';return profileAllowed()');
+ const view=hidden=>()=>({classList:{contains:()=>hidden}});
+ assert.equal(allowed(view(false),false,'B'),false);
+ assert.equal(allowed(view(false),true,'B'),true);
+ assert.equal(allowed(view(true),false,'B'),true);
+ assert.equal(allowed(view(false),false,null),true);
+});
+
+
+const {auditDaily,requireCoverage}=require('./release-audit');
+test('release audit verifies every scheduled starter matchup and reports unavailable pairs without changing schedule',()=>{
+ const g=build(require('./data.json')),r=auditDaily(g);
+ assert.equal(r.total,Challenges.schedule.length);assert.equal(r.playable,r.total);
+ assert.equal(r.distribution.reduce((a,b)=>a+b,0),r.total);
+ assert.doesNotThrow(()=>requireCoverage(r));
+ const miss=auditDaily(g,[Challenges.schedule[0],['No such wrestler','Ric Flair']]);
+ assert.equal(miss.playable,1);assert.deepEqual(miss.unavailable,[{number:2,pair:['No such wrestler','Ric Flair']}]);
+ assert.throws(()=>requireCoverage(miss),/coverage incomplete/);
+});
+test('post-failure solution does not replace the recorded attempt or outcome',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf("$('showFailedRoute').onclick="),end=html.indexOf('function challengeLink(',start);
+ const fixture="const els={showFailedRoute:{hidden:false},failedRouteResult:{hidden:true}};const $=id=>els[id];let gameOutcome='failed',gamePath=['A','B','C','D','E','F','G'],target='Z';const graph={path:()=>['A','X','Z']};const renderPath=(p,el)=>el.route=p;";
+ const result=new Function(fixture+html.slice(start,end)+";els.showFailedRoute.onclick();return {outcome:gameOutcome,chain:gamePath,route:els.failedRouteResult.route,hidden:els.failedRouteResult.hidden};")();
+ assert.deepEqual(result,{outcome:'failed',chain:['A','B','C','D','E','F','G'],route:['A','X','Z'],hidden:false});
+});
+test('random generation is deferred until first entry into game view and does not reset on tab switches',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function tab(game)'),end=html.indexOf("$('finderTab').onclick",start);
+ const fixture="const $=()=>({classList:{toggle(){}}});const closeAllAutocomplete=()=>{};const graph={};let gameInitialized=false,calls=0;const newGame=()=>{calls++;gameInitialized=true;};";
+ const n=new Function(fixture+html.slice(start,end)+";tab(false);if(calls!==0)throw Error('finder generated game');tab(true);tab(false);tab(true);return calls;")();
+ assert.equal(n,1);
+});
+
+
+test('decluttered game actions follow current state and retain secondary features',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function syncGameActions()'),end=html.indexOf('function resetFailedRoute()',start);
+ const run=new Function('archiveOrigin','target','finished',"const els=Object.fromEntries(['gameForm','challengeShare','shareResult','shareChallenge','reveal'].map(n=>[n,{}]));const $=id=>els[id];"+html.slice(start,end)+";syncGameActions();return Object.fromEntries(Object.entries(els).map(([k,v])=>[k,v.hidden]));");
+ assert.deepEqual(run('bundled','B',false),{gameForm:false,challengeShare:true,shareResult:true,shareChallenge:false,reveal:false});
+ assert.deepEqual(run('bundled','B',true),{gameForm:true,challengeShare:false,shareResult:false,shareChallenge:false,reveal:true});
+ assert.deepEqual(run('custom','B',true),{gameForm:true,challengeShare:true,shareResult:true,shareChallenge:true,reveal:true});
+ assert.deepEqual(run('bundled',null,true),{gameForm:true,challengeShare:true,shareResult:true,shareChallenge:true,reveal:true});
+ const menu=html.match(/<details class="game-more"[\s\S]*?<\/details>/)[0];
+ for(const id of ['openRecord','openHistory','newGame','shareChallenge','reveal'])assert.ok(menu.includes('id="'+id+'"'));
+});
+test('connection paths show compact evidence and retain match links on expansion',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function renderPath('),end=html.indexOf('function pair()',start);
+ const fixture="const make=(tag,txt,cls)=>({tag,txt,cls,children:[],open:false,append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},addEventListener(k,f){this[k]=f}});const graph={edges:()=>Array.from({length:12},()=>({promotion:'P',event:'E',date:'2001-01-01',kind:'Singles',sides:[['A'],['B']]}))};const profileNameButton=n=>make('button',n);const reportButton=()=>make('button','flag');const finished=false;let links=0;const appendMatchLinks=()=>links++;";
+ const result=new Function(fixture+html.slice(start,end)+";const root=make('div');renderPath(['A','B'],root,false);const d=root.children[1];if(d.tag!=='details'||d.open||links!==0)throw Error('not compact');d.open=true;d.toggle();if(links!==10)throw Error('missing evidence');const body=d.children[1];body.children.at(-1).remove=()=>body.children.pop();body.children.at(-1).onclick();if(links!==12)throw Error('missing remaining records');return root.children.length;")();
+ assert.equal(result,3);
+});

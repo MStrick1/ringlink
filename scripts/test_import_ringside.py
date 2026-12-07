@@ -125,3 +125,141 @@ class ImportTests(unittest.TestCase):
         self.assertIn("Dr. Britt Baker, D.M.D.",aliases["Britt Baker"])
         self.assertEqual(audit["identityKnownNameMerges"],8)
         self.assertEqual(audit["identityHistoryMerges"],2)
+
+
+    def test_wrestler_coverage_distinguishes_filtered_matches_and_witnesses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=sorted(TABLES[table]))
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Nick Jackson","Matt Jackson","A","B","C","D","Nick Massie"],1)])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":"1","abbreviation":"TEST"}])
+            write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
+            kinds=["tag_team","tag_team","tag_team","royal_rumble","unknown","singles"]
+            write("matches",[{"id":str(i),"event_id":"1","match_type":k,"stipulation":""} for i,k in enumerate(kinds,1)])
+            groups=[[(1,"1"),(2,"1"),(3,"2"),(4,"2")],[(1,"1"),(2,"1"),(3,"2"),(4,"2")],[(1,"1"),(2,"1"),(5,"2")],[(1,"1"),(6,"2")],[(1,"1"),(5,"2")],[(7,"1"),(6,"2")],[(1,"1")]]
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":t,"entry_order":""} for i,g in enumerate(groups,1) for w,t in g])
+            diag={}
+            archive=convert(d,diag)
+            self.assertEqual(archive,convert(d))
+            self.assertEqual(len(diag["Nick Jackson"]),2)
+            nick=next(x for x in diag["Nick Jackson"] if x["canonical"]=="Nick Jackson")
+            self.assertEqual(nick["sourceMatchGroups"],6)
+            self.assertEqual(nick["sourceCoParticipants"],5)
+            self.assertEqual(nick["explicitOpponentsBeforeFilters"],4)
+            self.assertEqual(nick["qualifiedOpponents"],2)
+            self.assertEqual(nick["qualifiedOpponentNames"],["A","B"])
+            self.assertEqual(nick["witnessMatches"],1)
+            self.assertEqual(nick["decisions"],{"qualified":2,"ambiguousTeams":1,"excludedBattleRoyalOrGauntlet":1,"unknownMatchType":1,"orphanParticipantGroup":1})
+            self.assertEqual(nick["examples"]["ambiguousTeams"][0]["matchId"],"3")
+
+
+    def test_recover_only_balanced_two_sided_outcomes(self):
+        from recover_sides import recover
+        ps=[(str(i),"","") for i in range(1,5)]
+        results={"1":"win","2":"win","3":"loss","4":"loss"}
+        self.assertEqual(recover("tag team","",ps,results),[["1","2"],["3","4"]])
+        self.assertEqual(recover("singles","",ps,results),[["1","2"],["3","4"]])
+        self.assertIsNone(recover("other","",ps,results))
+        self.assertIsNone(recover("tag team","battle royal",ps,results))
+        self.assertIsNone(recover("tag team","",ps,{"1":"win","2":"loss","3":"loss","4":"loss"}))
+        self.assertIsNone(recover("tag team","",ps,{"1":"win","2":"win","3":"loss"}))
+        self.assertIsNone(recover("tag team","",[("1","1",""),*ps[1:]],results))
+        self.assertIsNone(recover("tag team","",[("1","","1"),*ps[1:]],results))
+
+    def test_outcome_recovery_import_and_young_bucks_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                fields=sorted(TABLES[table] | ({"result"} if table=="match_participants" else set()))
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=fields)
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Nick Jackson","Matt Jackson","A","B","Nicholas Jackson","Matthew Jackson","C","D"],1)])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":"1","abbreviation":"TEST"}])
+            write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
+            kinds=["singles","tag_team","royal_rumble","other","tag_team"]
+            write("matches",[{"id":str(i),"event_id":"1","match_type":k,"stipulation":""} for i,k in enumerate(kinds,1)])
+            groups=[(1,2,3,4),(5,6,7,8),(1,2,3,4),(1,2,3,4),(1,2,3,4)]
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":"","entry_order":"","result":("win" if j<2 else "loss") if i!=5 else "draw"} for i,group in enumerate(groups,1) for j,w in enumerate(group)])
+            diag={}
+            a=convert(d,diag)
+            r=a["meta"]["importReport"]
+            self.assertEqual(r["qualifyingMatches"],2)
+            self.assertEqual(r["outcomeRecoveredMatches"],2)
+            self.assertEqual(r["opponentPairs"],8)
+            self.assertEqual(a["matches"][0]["kind"],"tag team")
+            self.assertEqual(a["matches"][0]["sides"],[["Nick Jackson","Matt Jackson"],["A","B"]])
+            self.assertIn("Nicholas Jackson",a["aliases"]["Nick Jackson"])
+            self.assertIn("Matthew Jackson",a["aliases"]["Matt Jackson"])
+            self.assertEqual(diag["Nick Jackson"][0]["qualifiedOpponents"],4)
+            self.assertEqual(diag["Nick Jackson"][0]["decisions"]["qualifiedOutcomeRecovered"],2)
+
+
+    def test_composite_rows_expand_to_individual_opponents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                fields=sorted(TABLES[table] | ({"result"} if table=="match_participants" else set()))
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=fields)
+                    out.writeheader()
+                    out.writerows(entries)
+            names=["Nick Jackson","Matt Jackson","Adam Page","Katsuyori Shibata","Powerhouse Hobbs",
+                   "Claudio Castagnoli","Jon Moxley","Nick Jackson, Matt Jackson",
+                   "Adam Page, Katsuyori Shibata, Powerhouse Hobbs","Claudio Castagnoli, Jon Moxley",
+                   "Nick Jackson, Unknown Member","Dr. Britt Baker, D.M.D.","Opponent",
+                   "Nick Jackson, Matt Jackson, Adam Page"]
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(names,1)])
+            write("wrestler_aliases",[{"wrestler_id":"1","alias":"Nick Jackson, Matt Jackson"}])
+            write("promotions",[{"id":"1","abbreviation":"TEST"}])
+            write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
+            kinds=["singles","tag_team","tag_team","singles","singles","royal_rumble","tag_team"]
+            write("matches",[{"id":str(i),"event_id":"1","match_type":k,"stipulation":""} for i,k in enumerate(kinds,1)])
+            bouts=[[(8,"1"),(10,"2")],[(14,""),(9,"")],[(8,"1"),(1,"2"),(10,"2")],
+                   [(11,"1"),(13,"2")],[(12,"1"),(13,"2")],[(8,"1"),(10,"2")],
+                   [(8,"1"),(1,"1"),(10,"2")]]
+            # Second bout intentionally repeats Adam Page across sides: reject it.
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":t,"entry_order":""}
+                  for i,g in enumerate(bouts,1) for w,t in g])
+            a=convert(d); r=a["meta"]["importReport"]
+            self.assertEqual(r["compositeSourceRows"],5)
+            self.assertEqual(r["compositeResolvedRows"],4)
+            self.assertEqual(r["compositeUnresolvedRows"],1)
+            self.assertEqual(r["compositeRejectedMatches"],3)
+            self.assertEqual(r["compositeQualifiedMatches"],2)
+            self.assertEqual(r["opponentPairs"],5)
+            self.assertEqual(a["matches"][0]["sides"],[["Nick Jackson","Matt Jackson"],["Claudio Castagnoli","Jon Moxley"]])
+            self.assertEqual(a["matches"][0]["kind"],"tag team")
+            self.assertIn("Britt Baker",a["matches"][1]["sides"][0])
+            self.assertNotIn("Nick Jackson, Matt Jackson",a["aliases"].get("Nick Jackson",[]))
+            roster={n for m in a["matches"] for side in m["sides"] for n in side}
+            self.assertFalse(any("," in n for n in roster))
+
+    def test_composite_resolver_respects_aliases_and_punctuation(self):
+        from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
+        self.assertFalse(is_list("Dr. Britt Baker, D.M.D."))
+        self.assertFalse(is_list("Dory Funk, Jr."))
+        self.assertTrue(is_list("Adam Page, Katsuyori Shibata, Powerhouse Hobbs"))
+        records={"a":{"ring_name":"Nick Jackson"},"b":{"ring_name":"Matt Jackson"},
+                 "c":{"ring_name":"A"},"d":{"ring_name":"B"}}
+        identity={i:i for i in records}
+        labels={i:r["ring_name"] for i,r in records.items()}
+        groups,unresolved=resolve_lists({"x":{"ring_name":"Nicholas Jackson, Matt Jackson"},
+                    "y":{"ring_name":"A, B"},"z":{"ring_name":"A, Nobody"}},records,identity,labels,
+                    {"Nick Jackson":["Nicholas Jackson"]})
+        self.assertEqual(groups,{"x":("a","b"),"y":("c","d")})
+        self.assertIn("z",unresolved)
+        raw=[("x","",""),("y","","")]
+        self.assertEqual(listed_sides(raw,groups,"singles",""),[["a","b"],["c","d"]])
+        self.assertIsNone(listed_sides(raw,groups,"other",""))
+        self.assertIsNone(listed_sides(raw,groups,"tag team","battle royal"))
+        participants,results=expand(raw,{"x":"win","y":"loss"},identity,groups)
+        self.assertEqual(results,{"a":"win","b":"win","c":"loss","d":"loss"})
+        self.assertIsNone(expand([("x","1",""),("a","2","")],{},identity,groups))
