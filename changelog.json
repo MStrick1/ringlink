@@ -54,6 +54,10 @@
       {
         "type": "Improved",
         "text": "Simplify the interface with a smaller header, quieter navigation, clearer primary actions, a compact game options menu and expandable match evidence. Hide inactive controls and move archive information into the footer without removing features."
+      },
+      {
+        "type": "Improved",
+        "text": "Add source-to-import and final graph coverage diagnostics for tag-team wrestlers to investigate missing opponents before release."
       }
     ]
   },
