@@ -148,3 +148,53 @@ test('saved daily hint history survives reload and legacy hints remain unknown',
  const bad=Challenges.validSave({...state,hintEdges:[['A','C']]},g,['A','C']);
  assert.equal(bad.hintHistoryComplete,false);assert.deepEqual(bad.hintEdges,[]);
 });
+
+
+const PlayerRecords=require('./player-records');
+function memoryStorage(){
+ const data=new Map();return {get length(){return data.size;},key:i=>[...data.keys()][i]??null,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
+}
+test('existing daily saves count once, incomplete and malformed saves do not count as completed',()=>{
+ const store=memoryStorage(),d=PlayerRecords.DAILY;
+ const save=(day,s)=>store.setItem(d+day,JSON.stringify(s));
+ save('2026-12-03',{chain:['A','B','C'],outcome:'solved',best:2,hints:0});
+ save('2026-12-04',{chain:['A'],outcome:'revealed',best:3,hints:0});
+ save('2026-12-05',{chain:['A','B'],outcome:'playing',best:2,hints:1});
+ save('2026-12-06',{chain:['A','B','C','D','E','F','G'],outcome:'failed',best:3,hints:0});
+ save('2026-12-08',{chain:['A','B'],outcome:'solved',best:1,hints:0});
+ store.setItem(d+'2026-12-07','bad json');
+ const records=PlayerRecords.read(store,'2026-12-07','2026-12-03');
+ assert.equal(records.daily.size,4);
+ assert.deepEqual(PlayerRecords.summarize(records.daily.values()),{played:3,wins:1,winRate:33,perfect:1,average:2,distribution:[0,1,0,0,0,0],failed:1,revealed:1});
+ assert.equal(PlayerRecords.status(records.daily.get('2026-12-05')).action,'Resume');
+ assert.equal(PlayerRecords.status(records.daily.get('2026-12-07')).action,'Play');
+});
+test('daily streaks handle gaps, current day grace, losses and catch-up',()=>{
+ const win={outcome:'solved'},loss={outcome:'failed'},d=new Map([['2026-12-03',win],['2026-12-04',win],['2026-12-06',win]]);
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-07'),{current:1,best:2});
+ d.set('2026-12-05',win);
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-07'),{current:4,best:4});
+ d.set('2026-12-07',loss);
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-07'),{current:0,best:4});
+ assert.deepEqual(PlayerRecords.streaks(d,'2026-12-09'),{current:0,best:4});
+});
+test('random completion is idempotent and separate from daily records',()=>{
+ const store=memoryStorage(),win={outcome:'solved',moves:3,best:3,hints:1};
+ assert.equal(PlayerRecords.saveRandom(store,'a',win),true);
+ assert.equal(PlayerRecords.saveRandom(store,'a',win),true);
+ assert.equal(PlayerRecords.saveRandom(store,'b',{outcome:'playing',moves:2,best:3,hints:0}),false);
+ assert.equal(PlayerRecords.saveRandom(store,'c',{outcome:'revealed',moves:0,best:2,hints:0}),true);
+ const r=PlayerRecords.read(store,'2026-12-07','2026-12-03');
+ assert.equal(r.daily.size,0);assert.equal(r.random.length,2);
+ assert.equal(PlayerRecords.summarize(r.random).winRate,50);
+ assert.equal(PlayerRecords.summarize(r.random).perfect,0);
+ assert.equal(PlayerRecords.saveRandom(null,'d',win),false);
+});
+test('history pagination is newest first, bounded at epoch and never future',()=>{
+ const first=PlayerRecords.historyPage('2026-12-20','2026-12-03');
+ assert.equal(first.pages,2);assert.equal(first.days.length,14);assert.equal(first.days[0],'2026-12-20');
+ const last=PlayerRecords.historyPage('2026-12-20','2026-12-03',99);
+ assert.equal(last.page,1);assert.equal(last.days.at(-1),'2026-12-03');assert.equal(last.days.length,4);
+ assert.deepEqual(PlayerRecords.historyPage('2026-12-02','2026-12-03').days,[]);
+ assert.equal(PlayerRecords.shift('2027-01-01',-1),'2026-12-31');
+});
