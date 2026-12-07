@@ -58,6 +58,10 @@
       {
         "type": "Improved",
         "text": "Add source-to-import and final graph coverage diagnostics for tag-team wrestlers to investigate missing opponents before release."
+      },
+      {
+        "type": "Fixed",
+        "text": "Unify the Young Bucks' verified alternate ring names and recover clearly supported tag-team opponents from complete, balanced win/loss results when team numbers are missing. Keep ambiguous and excluded bouts out of the game."
       }
     ]
   },

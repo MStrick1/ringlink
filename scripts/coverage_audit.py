@@ -38,7 +38,7 @@ class CoverageAudit:
                     "witnessMatches": 0,
                 }
 
-    def observe(self, mid, k, stip, raw, decision, pairs=(), retained=False):
+    def observe(self, mid, k, stip, raw, decision, pairs=(), retained=False, outcomes=None):
         roots = {self.identity[i] for i, _, _ in raw if i in self.identity}
         watched = roots & self.groups.keys()
         if not watched:
@@ -61,11 +61,11 @@ class CoverageAudit:
                 r["explicitOpponentsBeforeFilters"].update(explicit)
                 r["qualifiedOpponents"].update(qualified)
                 r["decisions"][decision] += 1
-                if decision != "qualified":
+                if decision not in {"qualified", "qualifiedOutcomeRecovered"}:
                     r["rejectedTypes"][k or "(empty)"] += 1
                     if len(r["examples"][decision]) < 3:
                         r["examples"][decision].append({"matchId": mid, "type": k, "stipulation": stip,
-                            "participants": [{"id": i, "team": t, "entry": e} for i,t,e in raw]})
+                            "participants": [{"id": i, "team": t, "entry": e, "result": (outcomes or {}).get(i, "")} for i,t,e in raw]})
                 if retained:
                     r["witnessMatches"] += 1
 

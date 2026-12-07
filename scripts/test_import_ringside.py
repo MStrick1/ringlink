@@ -135,7 +135,7 @@ class ImportTests(unittest.TestCase):
                     out=csv.DictWriter(f,fieldnames=sorted(TABLES[table]))
                     out.writeheader()
                     out.writerows(entries)
-            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Nick Jackson","Matt Jackson","A","B","C","D","Jeremy Buck"],1)])
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Nick Jackson","Matt Jackson","A","B","C","D","Nick Massie"],1)])
             write("wrestler_aliases",[])
             write("promotions",[{"id":"1","abbreviation":"TEST"}])
             write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
@@ -156,3 +156,47 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(nick["witnessMatches"],1)
             self.assertEqual(nick["decisions"],{"qualified":2,"ambiguousTeams":1,"excludedBattleRoyalOrGauntlet":1,"unknownMatchType":1,"orphanParticipantGroup":1})
             self.assertEqual(nick["examples"]["ambiguousTeams"][0]["matchId"],"3")
+
+
+    def test_recover_only_balanced_two_sided_outcomes(self):
+        from recover_sides import recover
+        ps=[(str(i),"","") for i in range(1,5)]
+        results={"1":"win","2":"win","3":"loss","4":"loss"}
+        self.assertEqual(recover("tag team","",ps,results),[["1","2"],["3","4"]])
+        self.assertEqual(recover("singles","",ps,results),[["1","2"],["3","4"]])
+        self.assertIsNone(recover("other","",ps,results))
+        self.assertIsNone(recover("tag team","battle royal",ps,results))
+        self.assertIsNone(recover("tag team","",ps,{"1":"win","2":"loss","3":"loss","4":"loss"}))
+        self.assertIsNone(recover("tag team","",ps,{"1":"win","2":"win","3":"loss"}))
+        self.assertIsNone(recover("tag team","",[("1","1",""),*ps[1:]],results))
+        self.assertIsNone(recover("tag team","",[("1","","1"),*ps[1:]],results))
+
+    def test_outcome_recovery_import_and_young_bucks_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                fields=sorted(TABLES[table] | ({"result"} if table=="match_participants" else set()))
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=fields)
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Nick Jackson","Matt Jackson","A","B","Nicholas Jackson","Matthew Jackson","C","D"],1)])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":"1","abbreviation":"TEST"}])
+            write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
+            kinds=["singles","tag_team","royal_rumble","other","tag_team"]
+            write("matches",[{"id":str(i),"event_id":"1","match_type":k,"stipulation":""} for i,k in enumerate(kinds,1)])
+            groups=[(1,2,3,4),(5,6,7,8),(1,2,3,4),(1,2,3,4),(1,2,3,4)]
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":"","entry_order":"","result":("win" if j<2 else "loss") if i!=5 else "draw"} for i,group in enumerate(groups,1) for j,w in enumerate(group)])
+            diag={}
+            a=convert(d,diag)
+            r=a["meta"]["importReport"]
+            self.assertEqual(r["qualifyingMatches"],2)
+            self.assertEqual(r["outcomeRecoveredMatches"],2)
+            self.assertEqual(r["opponentPairs"],8)
+            self.assertEqual(a["matches"][0]["kind"],"tag team")
+            self.assertEqual(a["matches"][0]["sides"],[["Nick Jackson","Matt Jackson"],["A","B"]])
+            self.assertIn("Nicholas Jackson",a["aliases"]["Nick Jackson"])
+            self.assertIn("Matthew Jackson",a["aliases"]["Matt Jackson"])
+            self.assertEqual(diag["Nick Jackson"][0]["qualifiedOpponents"],4)
+            self.assertEqual(diag["Nick Jackson"][0]["decisions"]["qualifiedOutcomeRecovered"],2)
