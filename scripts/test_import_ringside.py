@@ -125,3 +125,34 @@ class ImportTests(unittest.TestCase):
         self.assertIn("Dr. Britt Baker, D.M.D.",aliases["Britt Baker"])
         self.assertEqual(audit["identityKnownNameMerges"],8)
         self.assertEqual(audit["identityHistoryMerges"],2)
+
+
+    def test_wrestler_coverage_distinguishes_filtered_matches_and_witnesses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=sorted(TABLES[table]))
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Nick Jackson","Matt Jackson","A","B","C","D","Jeremy Buck"],1)])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":"1","abbreviation":"TEST"}])
+            write("events",[{"id":"1","name":"Event","date":"2020-01-01","promotion_id":"1","cagematch_id":"123"}])
+            kinds=["tag_team","tag_team","tag_team","royal_rumble","unknown","singles"]
+            write("matches",[{"id":str(i),"event_id":"1","match_type":k,"stipulation":""} for i,k in enumerate(kinds,1)])
+            groups=[[(1,"1"),(2,"1"),(3,"2"),(4,"2")],[(1,"1"),(2,"1"),(3,"2"),(4,"2")],[(1,"1"),(2,"1"),(5,"2")],[(1,"1"),(6,"2")],[(1,"1"),(5,"2")],[(7,"1"),(6,"2")],[(1,"1")]]
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":t,"entry_order":""} for i,g in enumerate(groups,1) for w,t in g])
+            diag={}
+            archive=convert(d,diag)
+            self.assertEqual(archive,convert(d))
+            self.assertEqual(len(diag["Nick Jackson"]),2)
+            nick=next(x for x in diag["Nick Jackson"] if x["canonical"]=="Nick Jackson")
+            self.assertEqual(nick["sourceMatchGroups"],6)
+            self.assertEqual(nick["sourceCoParticipants"],5)
+            self.assertEqual(nick["explicitOpponentsBeforeFilters"],4)
+            self.assertEqual(nick["qualifiedOpponents"],2)
+            self.assertEqual(nick["qualifiedOpponentNames"],["A","B"])
+            self.assertEqual(nick["witnessMatches"],1)
+            self.assertEqual(nick["decisions"],{"qualified":2,"ambiguousTeams":1,"excludedBattleRoyalOrGauntlet":1,"unknownMatchType":1,"orphanParticipantGroup":1})
+            self.assertEqual(nick["examples"]["ambiguousTeams"][0]["matchId"],"3")
