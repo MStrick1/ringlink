@@ -344,3 +344,35 @@ test('connection paths show compact evidence and retain match links on expansion
  const result=new Function(fixture+html.slice(start,end)+";const root=make('div');renderPath(['A','B'],root,false);const d=root.children[1];if(d.tag!=='details'||d.open||links!==0)throw Error('not compact');d.open=true;d.toggle();if(links!==10)throw Error('missing evidence');const body=d.children[1];body.children.at(-1).remove=()=>body.children.pop();body.children.at(-1).onclick();if(links!==12)throw Error('missing remaining records');return root.children.length;")();
  assert.equal(result,3);
 });
+
+
+const {compute:computeRankings}=require('./connection-rankings');
+test('exact rankings use unique opposing edges, largest component and competition ties',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['A','B'],['X','Y']].map((pair,i)=>({...m,id:String(i),sides:pair.map(x=>[x])}))});
+ const r=computeRankings(g);
+ assert.equal(r.rosterSize,6);assert.equal(r.largestSize,4);assert.equal(r.componentCount,2);
+ assert.deepEqual(r.direct.map(x=>[x.name,x.opponents,x.rank]),[['B',2,1],['C',2,1],['A',1,3],['D',1,3],['X',1,3],['Y',1,3]]);
+ assert.deepEqual(r.central.map(x=>[x.name,x.distanceSum,x.rank]),[['B',4,1],['C',4,1],['A',6,3],['D',6,3]]);
+ assert.deepEqual(r.diameter,{pair:['A','D'],distance:3});
+});
+test('rankings use unbounded distances, exclude teammates and battle royals',()=>{
+ const g=build({matches:[...Array.from({length:8},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]})),{...m,sides:[['T','U'],['0','1']]},{...m,kind:'Royal Rumble',sides:[['0'],['8']]}]});
+ const r=computeRankings(g);assert.equal(r.diameter.distance,8);assert.equal(g.neighbors('T').includes('U'),false);
+ assert.equal(r.direct.find(x=>x.name==='T').opponents,2);
+ assert.ok(r.central.every(x=>x.distanceSum===[...g.distancesFrom(x.name,Infinity).values()].reduce((a,b)=>a+b,0)));
+});
+test('rankings handle empty graphs and equal-size components',()=>{
+ const empty=computeRankings(build({matches:[]}));assert.equal(empty.diameter,null);assert.deepEqual(empty.central,[]);
+ const r=computeRankings(build({matches:[{...m,sides:[['C'],['D']]},{...m,sides:[['A'],['B']]}]}));
+ assert.deepEqual(r.central.map(x=>x.name),['A','B']);assert.deepEqual(r.diameter,{pair:['A','B'],distance:1});
+});
+test('ranking UI verifies archive identity and lazy loading',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function validRankings('),end=html.indexOf('async function loadRankings()',start);
+ const check=new Function('ARCHIVE','graph','r',html.slice(start,end)+';return !!validRankings(r)');
+ const r={version:1,archiveHash:'abc',rosterSize:2,edgeCount:1,largestSize:2,direct:[{},{}],central:[{},{}]};
+ assert.equal(check({hash:'abc'},{roster:{length:2},edgeCount:1},r),true);
+ assert.equal(check({hash:'xyz'},{roster:{length:2},edgeCount:1},r),false);
+ assert.match(html,/fetch\(new URL\(ARCHIVE\.rankings,document\.baseURI\)/);
+ assert.match(html,/id="openRankings"/);
+});
