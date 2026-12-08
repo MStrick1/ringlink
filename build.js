@@ -35,7 +35,7 @@ const rankingJSON=JSON.stringify({...rankings,archiveHash:hash});
 const rankingHash=crypto.createHash('sha256').update(rankingJSON).digest('hex');
 const rankingFile='archive/rankings-'+rankingHash+'.json';
 fs.writeFileSync(path.join(__dirname,'dist',rankingFile),rankingJSON);
-console.log('RingLink connection rankings:',JSON.stringify({roster:rankings.rosterSize,components:rankings.componentCount,largest:rankings.largestSize,diameter:rankings.diameter,topDirect:rankings.direct.slice(0,3),topCentral:rankings.central.slice(0,3),bytes:Buffer.byteLength(rankingJSON),milliseconds:Date.now()-startedRankings},null,2));
+console.log('RingLink connection rankings:',JSON.stringify({roster:rankings.rosterSize,components:rankings.componentCount,largest:rankings.largestSize,diameter:rankings.diameter,topDirect:rankings.direct.slice(0,3),topCentral:rankings.central.slice(0,3),network:rankings.network,records:{globalDiameter:rankings.records.globalDiameter,bridge:rankings.records.bridge,mutual:rankings.records.mutual},bytes:Buffer.byteLength(rankingJSON),milliseconds:Date.now()-startedRankings},null,2));
 const config={gzip:gzipFile,json:jsonFile,bytes:compressed.length,hash,rankings:rankingFile};
 const base=(process.env.RINGLINK_API_BASE||'').trim().replace(/\/$/,'');
 if(base&&!/^https?:\/\//i.test(base))throw Error('RINGLINK_API_BASE must be an HTTP(S) URL');
