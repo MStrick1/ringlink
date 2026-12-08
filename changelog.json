@@ -10,6 +10,10 @@
       {
         "type": "Added",
         "text": "Discover network-wide distance distributions, six-degree reach, disconnected groups, central wrestlers, shortest-path bridges and mutual-opponent records. Explore individual wrestler reach, distance distributions and connectivity rankings from profiles; full rankings remain available as a drill-down."
+      },
+      {
+        "type": "Improved",
+        "text": "Polish the statistics and wrestler explorer for smaller screens, with persistent close controls, clearer record pair separators, a rankings shortcut, compact metric labels and less prominent secondary actions."
       }
     ]
   },
