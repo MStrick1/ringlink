@@ -1,11 +1,15 @@
 [
   {
     "version": "0.6.0",
-    "title": "Connection rankings",
+    "title": "Wrestling connection statistics",
     "changes": [
       {
         "type": "Added",
         "text": "Explore archive-wide unique opponent rankings, shortest average separation in the largest connected group, and its longest shortest connection. Search by wrestler or alias and open profiles directly from the rankings."
+      },
+      {
+        "type": "Added",
+        "text": "Discover network-wide distance distributions, six-degree reach, disconnected groups, central wrestlers, shortest-path bridges and mutual-opponent records. Explore individual wrestler reach, distance distributions and connectivity rankings from profiles; full rankings remain available as a drill-down."
       }
     ]
   },
