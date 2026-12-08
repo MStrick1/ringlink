@@ -370,9 +370,49 @@ test('ranking UI verifies archive identity and lazy loading',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
  const start=html.indexOf('function validRankings('),end=html.indexOf('async function loadRankings()',start);
  const check=new Function('ARCHIVE','graph','r',html.slice(start,end)+';return !!validRankings(r)');
- const r={version:1,archiveHash:'abc',rosterSize:2,edgeCount:1,largestSize:2,direct:[{},{}],central:[{},{}]};
+ const r={version:2,archiveHash:'abc',rosterSize:2,edgeCount:1,largestSize:2,direct:[{},{}],central:[{},{}],profiles:[{},{}],network:{distribution:[1,0,0,0,0,0,0]},records:{}};
  assert.equal(check({hash:'abc'},{roster:{length:2},edgeCount:1},r),true);
  assert.equal(check({hash:'xyz'},{roster:{length:2},edgeCount:1},r),false);
  assert.match(html,/fetch\(new URL\(ARCHIVE\.rankings,document\.baseURI\)/);
  assert.match(html,/id="openRankings"/);
+});
+
+
+test('network stats count unordered pairs across components and include unreachable pairs',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['X','Y']].map(pair=>({...m,sides:pair.map(x=>[x])}))});
+ const r=computeRankings(g);
+ assert.deepEqual(r.network,{totalPairs:15,reachablePairs:7,unreachablePairs:8,withinSix:7,totalDistance:11,distribution:[4,2,1,0,0,0,0],componentSizes:[4,2]});
+ assert.deepEqual(r.records.globalDiameter,{pair:['A','D'],distance:3});
+ assert.deepEqual(r.records.mostIsolated.map(x=>x.name),['A','D']);
+ assert.deepEqual(r.profiles.find(p=>p.name==='A'),{name:'A',componentSize:4,distanceSum:6,maxDistance:3,distribution:[1,1,1,0,0,0,0],directRank:3,centralRank:3});
+ assert.equal(r.profiles.find(p=>p.name==='X').centralRank,null);
+ assert.equal(r.records.bridge.name,'B');assert.equal(r.records.bridge.raw,2);
+ assert.ok(Math.abs(r.records.bridge.score-2/3)<1e-12);
+ assert.deepEqual(r.records.mutual,{pair:['A','C'],count:1});
+});
+test('bridge splits credit among equally short paths, mutual opponents count distinct neighbors',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['D','A'],['A','B']].map(pair=>({...m,sides:pair.map(x=>[x])}))});
+ const r=computeRankings(g);
+ assert.equal(r.records.bridge.raw,0.5);assert.equal(r.records.bridge.name,'A');
+ assert.deepEqual(r.records.mutual,{pair:['A','C'],count:2});
+ assert.deepEqual(r.network.distribution,[4,2,0,0,0,0,0]);
+});
+test('distance distributions agree with independent BFS, including seven-plus distances',()=>{
+ const g=build({matches:[...Array.from({length:8},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]})),{...m,sides:[['X'],['Y']]}]});
+ const r=computeRankings(g),bins=Array(7).fill(0);let sum=0;
+ for(const [i,name] of g.roster.entries()){
+  const distances=g.distancesFrom(name,Infinity),p=r.profiles.find(p=>p.name===name);
+  assert.equal(p.componentSize,distances.size);
+  assert.equal(p.distanceSum,[...distances.values()].reduce((a,b)=>a+b,0));
+  for(const [other,d] of distances)if(g.roster.indexOf(other)>i){bins[Math.min(d,7)-1]++;sum+=d;}
+ }
+ assert.deepEqual(r.network.distribution,bins);assert.equal(r.network.totalDistance,sum);assert.equal(r.network.withinSix,34);
+ assert.equal(r.records.globalDiameter.distance,8);
+});
+test('statistics dashboard keeps rankings secondary and profiles load on expansion',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.match(html,/id="rankingDrilldown"><summary>Explore full rankings/);
+ assert.match(html,/id="profileNetwork" hidden/);
+ assert.match(html,/profileNetwork'\)\.addEventListener\('toggle'/);
+ assert.match(html,/if\(name!==selectedProfile\|\|archiveOrigin!==/);
 });
