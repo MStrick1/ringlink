@@ -263,3 +263,56 @@ class ImportTests(unittest.TestCase):
         participants,results=expand(raw,{"x":"win","y":"loss"},identity,groups)
         self.assertEqual(results,{"a":"win","b":"win","c":"loss","d":"loss"})
         self.assertIsNone(expand([("x","1",""),("a","2","")],{},identity,groups))
+
+
+    def test_source_alias_identity_evidence_and_conflicts(self):
+        from wrestler_identities import reconcile
+        records={
+            "1":{"ring_name":"Old Character"},"2":{"ring_name":"New Character"},
+            "3":{"ring_name":"Former Hero","real_name":"Real Person"},
+            "4":{"ring_name":"Current Hero","real_name":"Real Person"},
+            "5":{"ring_name":"Shared Mask"},"6":{"ring_name":"Other Mask"},
+            "7":{"ring_name":"Third Mask"},
+            "8":{"ring_name":"Past Name","birth_date":"1980-01-01"},
+            "9":{"ring_name":"Present Name","birth_date":"1990-01-01"},
+            "10":{"ring_name":"Tag Gimmick"},"11":{"ring_name":"Later Gimmick"},
+            "12":{"ring_name":"Teammate"},"13":{"ring_name":"Opponent A"},
+            "14":{"ring_name":"Opponent B"},"15":{"ring_name":"Opponent C"},
+            "16":{"ring_name":"Before Gimmick"},"17":{"ring_name":"After Gimmick"},
+            "18":{"ring_name":"One Way Old"},"19":{"ring_name":"One Way New"},
+        }
+        aliases={"1":["New Character"],"2":["Old Character"],"3":["Current Hero"],
+                 "5":["Other Mask"],"6":["Shared Mask"],"7":["Other Mask"],
+                 "8":["Present Name"],"9":["Past Name"],"10":["Later Gimmick"],
+                 "16":["After Gimmick"],"17":["Before Gimmick"],"18":["One Way New"]}
+        sides=[[["10","12"],["13","14","15"]],[["11","12"],["13","14","15"]]]
+        raw=[[(i,str(t),"") for t,side in enumerate(s) for i in side] for s in sides]
+        raw.append([("16","1",""),("17","2","")])
+        details={}
+        mapping,labels,all_aliases,audit=reconcile(records,aliases,raw,verified_sides=sides,details=details)
+        for a,b in [("1","2"),("3","4"),("10","11")]:
+            self.assertEqual(mapping[a],mapping[b])
+        for a,b in [("5","6"),("6","7"),("8","9"),("16","17"),("18","19")]:
+            self.assertNotEqual(mapping[a],mapping[b])
+        self.assertIn("New Character",all_aliases[labels[mapping["1"]]])
+        self.assertEqual(audit["identityReciprocalAliasMerges"],1)
+        self.assertEqual(audit["identityAliasRealNameMerges"],1)
+        self.assertEqual(audit["identityHistoryMerges"],1)
+        self.assertTrue(details["conflicts"])
+        self.assertTrue(details["review"])
+
+    def test_corroboration_uses_only_eligible_opposing_sides(self):
+        from import_ringside import corroborating_sides
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            with (d/"matches.csv").open("w",newline="",encoding="utf-8") as f:
+                writer=csv.DictWriter(f,fieldnames=sorted(TABLES["matches"]))
+                writer.writeheader()
+                writer.writerows([{"id":str(i),"event_id":"1","match_type":k,"stipulation":""}
+                    for i,k in enumerate(["tag_team","singles","royal_rumble","other","tag_team"],1)])
+            ps=[(str(i),"","") for i in range(1,5)]
+            parts={str(i):ps for i in range(1,6)}
+            parts["1"]=[("1","1",""),("2","1",""),("3","2",""),("4","2","")]
+            outcomes={"2":{"1":"win","2":"win","3":"loss","4":"loss"}}
+            result=list(corroborating_sides(d,parts,outcomes,{str(i):{} for i in range(1,5)}))
+            self.assertEqual(result,[[["1","2"],["3","4"]],[["1","2"],["3","4"]]])

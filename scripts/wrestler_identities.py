@@ -35,7 +35,7 @@ def clean_name(name):
 def key(s):
     return "".join(c for c in unicodedata.normalize("NFKD", s).casefold() if c.isalnum())
 
-def reconcile(records, aliases_by_id, participant_groups):
+def reconcile(records, aliases_by_id, participant_groups, verified_sides=None, details=None):
     """Return source-ID -> representative ID, display labels, aliases, and audit counters."""
     names = {i: clean_name(r["ring_name"]) or r["ring_name"] for i,r in records.items()}
     parent = {i:i for i in names}
@@ -47,22 +47,60 @@ def reconcile(records, aliases_by_id, participant_groups):
         for i in ids:
             cooccur[i].update(ids-{i})
         # Corroboration only: small, non-entry-order bouts with distinct sides.
-        if len(ps)==2 and len(ids)==2 and not any(p[2] for p in ps):
+        if verified_sides is None and len(ps)==2 and len(ids)==2 and not any(p[2] for p in ps):
             a,b=ps
             if (not a[1] and not b[1]) or (a[1] and b[1] and a[1]!=b[1]):
                 opponents[a[0]].add(b[0]); opponents[b[0]].add(a[0])
+    if verified_sides is not None:
+        for sides in verified_sides:
+            for j, side in enumerate(sides):
+                for other in sides[j+1:]:
+                    for a in side:
+                        for b in other:
+                            if a in parent and b in parent and a != b:
+                                opponents[a].add(b)
+                                opponents[b].add(a)
     audit = Counter()
+    audit["sourceAliasRows"] = sum(len(v) for v in aliases_by_id.values())
+    def note(bucket,a,b,reason):
+        if details is not None:
+            details.setdefault(bucket, []).append({"left":sorted(members[a]),"right":sorted(members[b]),
+                "leftNames":sorted({names[i] for i in members[a]}),
+                "rightNames":sorted({names[i] for i in members[b]}),"reason":reason})
     def root(i):
         while parent[i] != i:
             i = parent[i]
         return i
+    def profile(i):
+        v=records[i].get("cagematch_id","")
+        return str(int(v)) if v.isdigit() and int(v)>0 else ""
+    def real_name(i):
+        v=key(records[i].get("real_name",""))
+        return v if len(v)>=5 and v not in {"unknown","notknown","unavailable","private","anonymous","notavailable","notspecified","notprovided","undisclosed"} else ""
+    def birth(i):
+        v=records[i].get("birth_date","")
+        return v if re.fullmatch(r"\d{4}-\d{2}-\d{2}",v) and not v.startswith("0000") else ""
+    def values(group,fn):
+        return {v for i in members[group] if (v:=fn(i))}
+    def compatible(a,b):
+        for fn in (profile,real_name,birth):
+            x,y=values(a,fn),values(b,fn)
+            if x and y and x!=y:
+                return False
+        return True
     def merge(a,b,reason):
         a,b = root(a),root(b)
         if a == b:
             return True
         if any(cooccur[i] & members[b] for i in members[a]):
             audit["identityMergeConflicts"] += 1
+            note("conflicts",a,b,"co-participants")
             return False
+        if not compatible(a,b):
+            audit["identityMetadataConflicts"] += 1
+            note("conflicts",a,b,"conflicting profile, real name or birth date")
+            return False
+        note("merges",a,b,reason)
         # Stable representative independent of set iteration.
         a,b = sorted((a,b))
         parent[b] = a
@@ -101,55 +139,6 @@ def reconcile(records, aliases_by_id, participant_groups):
         ids=sorted(ids)
         for i in ids[1:]:
             merge(ids[0],i,"identityKnownNameMerges")
-    # For other potential duplicates, require corroboration. Source aliases
-    # are candidates, not proof: the same alias can belong to multiple people.
-    def profile(i):
-        v=records[i].get("cagematch_id","")
-        return str(int(v)) if v.isdigit() and int(v)>0 else ""
-    def real_name(i):
-        v=key(records[i].get("real_name",""))
-        return v if len(v)>=5 and v not in {"unknown","notknown","unavailable","private","anonymous","notavailable","notspecified"} else ""
-    def values(group,fn):
-        return {v for i in members[group] if (v:=fn(i))}
-    def compatible(a,b):
-        for fn in (profile,real_name):
-            x,y=values(a,fn),values(b,fn)
-            if x and y and x!=y:
-                return False
-        return True
-    def shared_opponents(a,b):
-        x={root(j) for i in members[a] for j in opponents[i]}
-        y={root(j) for i in members[b] for j in opponents[i]}
-        return len((x&y)-{a,b})
-    by_ring=defaultdict(list)
-    for i,n in names.items():
-        by_ring[key(n)].append(i)
-    candidates={}
-    def propose(i,j,threshold):
-        if i==j:
-            return
-        pair=tuple(sorted((i,j)))
-        candidates[pair]=min(candidates.get(pair,threshold),threshold)
-    for ids in by_ring.values():
-        for pos,i in enumerate(ids):
-            for j in ids[pos+1:]:
-                propose(i,j,3)
-    for i in names:
-        for alias in aliases_by_id.get(i,[]):
-            k=key(clean_name(alias))
-            # Avoid linking short/generic aliases or self-name-only claims.
-            if len(k)<5 or k==key(names[i]):
-                continue
-            for j in by_ring.get(k,[]):
-                propose(i,j,3)
-    # Re-evaluate candidates after earlier merges, but do not merge solely
-    # on name equality or transitive alias overlap.
-    for (i,j),threshold in sorted(candidates.items()):
-        a,b=root(i),root(j)
-        if a==b:
-            continue
-        if compatible(a,b) and shared_opponents(a,b)>=threshold:
-            merge(a,b,"identityHistoryMerges")
     # A champion marker is match status, not a gimmick. Attach it only when
     # the underlying unmarked name has one unambiguous identity.
     by_base=defaultdict(list)
@@ -163,6 +152,65 @@ def reconcile(records, aliases_by_id, participant_groups):
                 if CHAMPION.search(records[i]["ring_name"]):
                     if compatible(root(target),root(i)):
                         merge(target,i,"identityChampionMerges")
+    # For other potential duplicates, require corroboration.
+    def shared_opponents(a,b):
+        x={root(j) for i in members[a] for j in opponents[i]}
+        y={root(j) for i in members[b] for j in opponents[i]}
+        return len((x&y)-{a,b})
+    by_ring=defaultdict(list)
+    for i,n in names.items():
+        by_ring[key(n)].append(i)
+    # Explicit alias rows are directional evidence, not equivalence classes.
+    alias_keys={i:{key(clean_name(v)) for v in aliases_by_id.get(i,[]) if len(key(clean_name(v)))>=5}
+                for i in names}
+    claims=defaultdict(set)
+    for i,keys in alias_keys.items():
+        for k in keys:
+            claims[k].add(i)
+    candidates=set()
+    for ids in by_ring.values():
+        for pos,i in enumerate(ids):
+            for j in ids[pos+1:]:
+                candidates.add(tuple(sorted((i,j))))
+    for i,keys in alias_keys.items():
+        for k in keys:
+            for j in by_ring.get(k,[]):
+                if i!=j:
+                    candidates.add(tuple(sorted((i,j))))
+    audit["identityCandidates"]=len(candidates)
+    def group_keys(g):
+        return {key(names[i]) for i in members[g]}
+    def group_aliases(g):
+        return {k for i in members[g] for k in alias_keys[i]}
+    def unique_claim(k,owner,target):
+        # Ignore self-claims, but reject a third party using or claiming the name.
+        return {root(i) for i in by_ring.get(k,())}=={target} and {root(i) for i in claims.get(k,())}<={owner,target}
+    # Evaluate strongest source evidence before history-based candidates.
+    for i,j in sorted(candidates):
+        a,b=root(i),root(j)
+        if a==b:
+            continue
+        ak,bk=group_keys(a),group_keys(b)
+        forward=group_aliases(a)&(bk-ak)
+        reverse=group_aliases(b)&(ak-bk)
+        f=any(unique_claim(k,a,b) for k in forward)
+        r=any(unique_claim(k,b,a) for k in reverse)
+        same_real=bool(values(a,real_name)&values(b,real_name))
+        if f and r:
+            merge(a,b,"identityReciprocalAliasMerges")
+        elif (f or r) and same_real:
+            merge(a,b,"identityAliasRealNameMerges")
+    for i,j in sorted(candidates):
+        a,b=root(i),root(j)
+        if a==b:
+            continue
+        if shared_opponents(a,b)>=3:
+            merge(a,b,"identityHistoryMerges")
+    for i,j in sorted(candidates):
+        a,b=root(i),root(j)
+        if a!=b:
+            audit["identityUnresolvedCandidates"]+=1
+            note("review",a,b,"insufficient or conflicting evidence")
     mapping={i:root(i) for i in names}
     groups=defaultdict(list)
     for i,r in mapping.items():

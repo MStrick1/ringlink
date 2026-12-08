@@ -34,6 +34,37 @@ def rows(d, table):
         for row in r:
             yield {k: (v or "").strip() for k,v in row.items() if k is not None}
 
+def corroborating_sides(d, parts, outcomes, individuals):
+    """Only validated individual-side evidence, before identity reconciliation."""
+    for m in rows(d,"matches"):
+        mid=m["id"]
+        ps=parts.get(mid, ())
+        k,stip=kind(m["match_type"]),kind(m["stipulation"])
+        if k not in ALLOWED or EXCLUDED.search(k+" "+stip) or any(p[2] for p in ps):
+            continue
+        ids=[p[0] for p in ps]
+        if len(ids)<2 or len(ids)!=len(set(ids)) or any(i not in individuals for i in ids):
+            continue
+        sides=recover(k,stip,ps,outcomes.get(mid,{}))
+        if sides:
+            if k=="singles":
+                k="tag team"
+        elif k=="singles" and len(ids)==2 and all(not p[1] for p in ps):
+            sides=[[ids[0]],[ids[1]]]
+        elif all(re.fullmatch(r"\d+",p[1]) for p in ps):
+            teams=defaultdict(list)
+            for i,t,_ in ps:
+                teams[int(t)].append(i)
+            sides=list(teams.values())
+        else:
+            continue
+        if (len(sides)<2 or (k=="singles" and (len(ids)!=2 or len(sides)!=2))
+            or (k=="tag team" and any(len(s)<2 for s in sides))
+            or (k in {"triple threat","three way"} and (len(sides)!=3 or len(ids)!=3))
+            or (k in {"fatal four way","four way"} and (len(sides)!=4 or len(ids)!=4))):
+            continue
+        yield sides
+
 def convert(d, diagnostics=None):
     d = Path(d)
     report = Counter()
@@ -60,8 +91,14 @@ def convert(d, diagnostics=None):
     # Composite rows are never identity candidates or aliases of one person.
     individual_aliases = {i:[a for a in values if not is_list(a)]
                           for i,values in aliases_by_id.items() if i in individuals}
-    identity,names,aliases,audit = reconcile(individuals,individual_aliases,parts.values())
+    identity_details = {} if diagnostics is not None else None
+    identity,names,aliases,audit = reconcile(individuals,individual_aliases,parts.values(),
+        verified_sides=corroborating_sides(d,parts,outcomes,individuals),details=identity_details)
     report.update(audit)
+    if identity_details is not None:
+        print("RingLink alias identity audit:", json.dumps({"counts":dict(audit),
+            **{bucket:{"total":len(entries),"examples":entries[:50]} for bucket,entries in identity_details.items()}},
+            ensure_ascii=False), flush=True)
     groups, unresolved_groups = resolve_lists(composites, individuals, identity, names, aliases)
     report.update({"compositeSourceRows":len(composites), "compositeResolvedRows":len(groups),
                    "compositeUnresolvedRows":len(unresolved_groups)})
