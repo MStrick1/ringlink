@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.6.0",
+    "title": "Connection rankings",
+    "changes": [
+      {
+        "type": "Added",
+        "text": "Explore archive-wide unique opponent rankings, shortest average separation in the largest connected group, and its longest shortest connection. Search by wrestler or alias and open profiles directly from the rankings."
+      }
+    ]
+  },
+  {
     "version": "0.5.0",
     "title": "Daily challenges and player progression",
     "changes": [
