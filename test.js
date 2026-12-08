@@ -416,3 +416,22 @@ test('statistics dashboard keeps rankings secondary and profiles load on expansi
  assert.match(html,/profileNetwork'\)\.addEventListener\('toggle'/);
  assert.match(html,/if\(name!==selectedProfile\|\|archiveOrigin!==/);
 });
+
+
+test('statistics record pairs contain distinct clickable names and semantic separators',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function recordNames('),end=html.indexOf('function renderNetwork(',start);
+ const run=new Function('names','separator',"const make=(tag,text,cls)=>({tag,text,cls,children:[],append(...nodes){this.children.push(...nodes);}});const networkProfileButton=name=>make('button',name);"+html.slice(start,end)+";return recordNames(names,separator).children.map(n=>[n.tag,n.text]);");
+ assert.deepEqual(run(['Aerial Monroe','Bobby Hunt'],'→'),[['button','Aerial Monroe'],['span','→'],['button','Bobby Hunt']]);
+ assert.deepEqual(run(['Jeff Hardy','Matt Hardy'],'&'),[['button','Jeff Hardy'],['span','&'],['button','Matt Hardy']]);
+ assert.deepEqual(run(['Matt Hardy']),[['button','Matt Hardy']]);
+ assert.ok(html.includes("diameter.pair,'→'"));assert.ok(html.includes("mutual.pair,'&'"));
+});
+test('statistics and explorer dialogs retain persistent close controls and rankings shortcut',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.match(html,/#rankingsDialog>\.record-heading,#profileDialog>\.record-heading\{position:sticky;top:0/);
+ assert.match(html,/id="jumpRankings"/);assert.match(html,/rankingDrilldown'\)\.open=true/);
+ assert.match(html,/rankingsDialog'\)\.scrollTop=0/);
+ assert.match(html,/profileDialog'\)\.scrollTop=0/);
+ assert.match(html,/id="profileSearchToggle" class="utility" hidden/);
+});
