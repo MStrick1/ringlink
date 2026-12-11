@@ -2,7 +2,7 @@
 const {normalize,validate}=require('./mystery-wrestler');
 const shared=/^(?:thebutcher|butcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico|reymysterio)$/;
 const allowed=n=>typeof n==='string'&&!!normalize(n)&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
-function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]}={}){
+function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={}}={}){
  const owners=new Map(),claims=new Map();
  function claim(map,name,owner){const k=normalize(name);if(!k)return;if(!map.has(k))map.set(k,new Set());map.get(k).add(owner);}
  for(const n of graph.roster){claim(owners,n,n);for(const a of graph.aliases.get(n)||[])claim(owners,a,n);}
@@ -25,7 +25,7 @@ function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]
   for(const n of graph.neighbors(name))for(const m of graph.edges(name,n))if(!excluded.has(String(m.id)))records.add(m);
   const matches=[...records].filter(m=>/^\d{4}(?:$|[-/.])/.test(m.date)&&!leaks(m.event)&&!leaks(m.promotion)&&!leaks(m.kind)).sort(stableMatch);
   if(!matches.length)continue;
-  const years=matches.map(m=>Number(m.date.slice(0,4))),min=Math.min(...years),max=Math.max(...years);
+  const years=matches.map(m=>Number(m.date.slice(0,4))),min=Math.min(...years);
   const promotions=[...new Set(matches.map(m=>m.promotion))].sort(order);
   // Prefer a match that narrows to a single performer, preferably singles.
   // The full opposing sides and teammates in the final clue identify one
@@ -36,12 +36,16 @@ function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]
   const own=witness.sides.find(s=>s.includes(name)),opponents=witness.sides.filter(s=>s!==own).flat(),teammates=own.filter(n=>n!==name);
   const alternative=matches.find(m=>m!==witness&&m.sides.filter(s=>!s.includes(name)).flat().some(n=>!leaks(n)&&!opponents.includes(n)));
   const other=alternative?.sides.filter(s=>!s.includes(name)).flat().find(n=>!leaks(n)&&!opponents.includes(n));
+  const debut=Object.hasOwn(debutYears,name)?debutYears[name]:null;
+  const first=Number.isInteger(debut)&&debut>=1800&&debut<=min
+   ?{label:'Career debut',text:'My listed in-ring debut year is '+debut+'.'}
+   :{label:'Match history',text:'I was already wrestling by '+witness.date.slice(0,4)+'.'};
   const clues=[
-   {label:'Recorded era',text:min===max?'There is a retained match record for me in '+min+'.':'My retained records span '+min+'–'+max+'.'},
-   {label:'Promotion',text:'My retained match records include '+promotions.slice(0,3).join(', ')+'.'},
-   {label:other?'Another opponent':'Match type',text:other?'I have faced '+other+'.':'I appeared in a '+witness.kind+' match.'},
+   first,
+   {label:'Promotion',text:'I have wrestled in '+promotions.slice(0,3).join(', ')+'.'},
+   {label:other?'Another opponent':'Match type',text:other?'I have faced '+other+'.':'I competed in this type of match: '+witness.kind+'.'},
    {label:'Event',text:'I wrestled at '+witness.event+' ('+witness.date.slice(0,4)+').'},
-   {label:'Match opponents',text:'At that event I faced '+opponents.join(', ')+(teammates.length?'; my teammates were '+teammates.join(', '):'')+'.'}
+   {label:'Match opponents',text:'At that event I faced '+opponents.join(', ')+(teammates.length?'; '+(teammates.length===1?'my teammate was ':'my teammates were ')+teammates.join(', '):'')+'.'}
   ];
   questions.push({id:namespace+'-'+normalize(name),name,aliases,clues,evidence:[record(witness),...(other?[record(alternative)]:[])]});
  }
