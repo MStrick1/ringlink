@@ -18,6 +18,8 @@ CANONICAL_NAMES = [
     # Verified aliases: https://www.cagematch.net/?id=28&nr=1030
     ("Nick Jackson", ["Nick Jackson", "Nicholas Jackson", "Jeremy Buck"]),
     ("Matt Jackson", ["Matt Jackson", "Matthew Jackson", "Max Buck"]),
+    ("Brutus Beefcake", ["Brutus Beefcake", 'Brutus "The Barber" Beefcake', "Ed Leslie"]),
+    ("The Butcher (Andy Williams)", ["The Butcher (Andy Williams)"]),
 ]
 CHAMPION = re.compile(r"\s*\((?:c|champion)\)\s*$", re.I)
 
@@ -83,7 +85,7 @@ def reconcile(records, aliases_by_id, participant_groups, verified_sides=None, d
     def values(group,fn):
         return {v for i in members[group] if (v:=fn(i))}
     def compatible(a,b):
-        for fn in (profile,real_name,birth):
+        for fn in (profile,real_name,birth,lambda i:records[i].get('identity_partition','')):
             x,y=values(a,fn),values(b,fn)
             if x and y and x!=y:
                 return False
