@@ -450,3 +450,26 @@ test('incorrectly merged wrestler report identifies existing combined profile an
  assert.match(html,/<option value="incorrectly-merged">Incorrectly merged wrestlers/);
  assert.match(html,/Which people were incorrectly combined/);
 });
+
+
+const PlotTwist=require('./plot-twist'),plotBank=require('./plot-twist-questions.json');
+test('Plot Twist uses reviewed questions, distinct choices and five unique rounds',()=>{
+ assert.equal(PlotTwist.validate(plotBank).length,8);
+ const original=JSON.stringify(plotBank),s=PlotTwist.start(plotBank,()=>0.37);
+ assert.equal(s.rounds.length,5);assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
+ assert.ok(s.rounds.every(q=>q.choices.length===4&&new Set(q.choices).size===4&&q.choices.includes(q.answer)));
+ assert.equal(JSON.stringify(plotBank),original);
+});
+test('Plot Twist score and spoiler-free result handle wrong answers and completion',()=>{
+ let s=PlotTwist.start(plotBank,()=>0.37);assert.equal(PlotTwist.result(s),null);
+ assert.equal(PlotTwist.answer(s,'not a choice'),s);
+ for(const [i,q] of s.rounds.entries())s=PlotTwist.answer(s,i===1?q.choices.find(a=>a!==q.answer):q.answer);
+ assert.equal(PlotTwist.score(s),4);assert.equal(PlotTwist.answer(s,'extra'),s);
+ assert.equal(PlotTwist.result(s),'RingLink · Plot Twist\n🟩⬛🟩🟩🟩\n4/5');
+ assert.ok(!s.rounds.some(q=>PlotTwist.result(s).includes(q.answer)));
+});
+test('Plot Twist rejects duplicate or invalid question data',()=>{
+ assert.throws(()=>PlotTwist.validate([...plotBank,plotBank[0]]),/Invalid reviewed question/);
+ assert.throws(()=>PlotTwist.validate(plotBank.slice(0,4)),/Not enough/);
+ assert.throws(()=>PlotTwist.validate([{...plotBank[0],choices:['a','b','c','d']},...plotBank.slice(1)]),/Invalid reviewed question/);
+});
