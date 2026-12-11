@@ -5,16 +5,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Tag team match."
+        "text": "I competed in this type of match: Tag team."
       },
       {
         "label": "Event",
@@ -22,7 +22,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Kevin Owens, Sami Zayn; my teammates were Jimmy Uso."
+        "text": "At that event I faced Kevin Owens, Sami Zayn; my teammate was Jimmy Uso."
       }
     ],
     "evidence": [
@@ -55,16 +55,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2020."
+        "label": "Career debut",
+        "text": "I made my in-ring debut in 2008."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I wrestled in Ring of Honor before joining AEW."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Tag team match."
+        "text": "I competed in this type of match: Tag team."
       },
       {
         "label": "Event",
@@ -72,7 +72,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Matt Jackson, Nick Jackson; my teammates were Kenny Omega."
+        "text": "At that event I faced Matt Jackson, Nick Jackson; my teammate was Kenny Omega."
       }
     ],
     "evidence": [
@@ -94,6 +94,16 @@
           ]
         ]
       }
+    ],
+    "references": [
+      {
+        "label": "Career profile and debut",
+        "url": "https://www.cagematch.net/?id=2&nr=11161"
+      },
+      {
+        "label": "Ring of Honor and NJPW career history",
+        "url": "https://www.si.com/wrestling/2019/08/31/aew-hangman-adam-page-facts-bio"
+      }
     ]
   },
   {
@@ -105,16 +115,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 1992."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -150,16 +160,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Six-person tag match."
+        "text": "I competed in this type of match: Six-person tag."
       },
       {
         "label": "Event",
@@ -199,16 +209,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2017."
+        "label": "Match history",
+        "text": "I was already wrestling by 2017."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -244,16 +254,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Six-person tag match."
+        "text": "I competed in this type of match: Six-person tag."
       },
       {
         "label": "Event",
@@ -296,12 +306,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2022–2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2022."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW, DEFY."
+        "text": "I have wrestled in AEW, DEFY."
       },
       {
         "label": "Another opponent",
@@ -362,12 +372,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 1992–2002."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -425,16 +435,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 1992."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -472,12 +482,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2003–2012."
+        "label": "Match history",
+        "text": "I was already wrestling by 2003."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -535,16 +545,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 1992."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -580,16 +590,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Six-person tag match."
+        "text": "I competed in this type of match: Six-person tag."
       },
       {
         "label": "Event",
@@ -629,12 +639,12 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2012–2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2012."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -692,12 +702,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2021–2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2021."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -757,12 +767,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 1992–2012."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -821,12 +831,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2002–2012."
+        "label": "Match history",
+        "text": "I was already wrestling by 2002."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -882,16 +892,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Six-person tag match."
+        "text": "I competed in this type of match: Six-person tag."
       },
       {
         "label": "Event",
@@ -931,12 +941,12 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2022–2024."
+        "label": "Match history",
+        "text": "I was already wrestling by 2022."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW, DEFY."
+        "text": "I have wrestled in AEW, DEFY."
       },
       {
         "label": "Another opponent",
@@ -996,12 +1006,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2020–2024."
+        "label": "Match history",
+        "text": "I was already wrestling by 2020."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I have wrestled in AEW."
       },
       {
         "label": "Another opponent",
@@ -1013,7 +1023,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Kenny Omega, Hangman Adam Page; my teammates were Matt Jackson."
+        "text": "At that event I faced Kenny Omega, Hangman Adam Page; my teammate was Matt Jackson."
       }
     ],
     "evidence": [
@@ -1061,16 +1071,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 1992."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1108,12 +1118,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2021–2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2021."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -1174,16 +1184,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2012."
+        "label": "Match history",
+        "text": "I was already wrestling by 2012."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Hell in a Cell match."
+        "text": "I competed in this type of match: Hell in a Cell."
       },
       {
         "label": "Event",
@@ -1219,16 +1229,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2012."
+        "label": "Match history",
+        "text": "I was already wrestling by 2012."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1264,16 +1274,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1312,16 +1322,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2010."
+        "label": "Match history",
+        "text": "I was already wrestling by 2010."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1359,16 +1369,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2020."
+        "label": "Match history",
+        "text": "I was already wrestling by 2020."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I have wrestled in AEW."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Tag team match."
+        "text": "I competed in this type of match: Tag team."
       },
       {
         "label": "Event",
@@ -1376,7 +1386,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Matt Jackson, Nick Jackson; my teammates were Hangman Adam Page."
+        "text": "At that event I faced Matt Jackson, Nick Jackson; my teammate was Hangman Adam Page."
       }
     ],
     "evidence": [
@@ -1406,12 +1416,12 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2024."
+        "label": "Match history",
+        "text": "I was already wrestling by 2024."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I have wrestled in AEW."
       },
       {
         "label": "Another opponent",
@@ -1423,7 +1433,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Ricky Starks, Big Bill; my teammates were Darby Allin."
+        "text": "At that event I faced Ricky Starks, Big Bill; my teammate was Darby Allin."
       }
     ],
     "evidence": [
@@ -1473,16 +1483,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Six-person tag match."
+        "text": "I competed in this type of match: Six-person tag."
       },
       {
         "label": "Event",
@@ -1522,16 +1532,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1567,12 +1577,12 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2023–2024."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I have wrestled in AEW."
       },
       {
         "label": "Another opponent",
@@ -1633,16 +1643,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1680,16 +1690,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -1727,12 +1737,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2004–2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2004."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW, WWE."
+        "text": "I have wrestled in AEW, WWE."
       },
       {
         "label": "Another opponent",
@@ -1788,12 +1798,12 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 1992–2008."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -1849,16 +1859,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Tag team match."
+        "text": "I competed in this type of match: Tag team."
       },
       {
         "label": "Event",
@@ -1866,7 +1876,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Kevin Owens, Sami Zayn; my teammates were Jey Uso."
+        "text": "At that event I faced Kevin Owens, Sami Zayn; my teammate was Jey Uso."
       }
     ],
     "evidence": [
@@ -1898,16 +1908,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2024."
+        "label": "Match history",
+        "text": "I was already wrestling by 2024."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I have wrestled in AEW."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Coffin match match."
+        "text": "I competed in this type of match: Coffin match."
       },
       {
         "label": "Event",
@@ -1945,12 +1955,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2003–2010."
+        "label": "Match history",
+        "text": "I was already wrestling by 2003."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Another opponent",
@@ -2008,12 +2018,12 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "My retained records span 2020–2024."
+        "label": "Match history",
+        "text": "I was already wrestling by 2020."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include AEW."
+        "text": "I have wrestled in AEW."
       },
       {
         "label": "Another opponent",
@@ -2025,7 +2035,7 @@
       },
       {
         "label": "Match opponents",
-        "text": "At that event I faced Kenny Omega, Hangman Adam Page; my teammates were Nick Jackson."
+        "text": "At that event I faced Kenny Omega, Hangman Adam Page; my teammate was Nick Jackson."
       }
     ],
     "evidence": [
@@ -2073,16 +2083,16 @@
     "aliases": [],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 2023."
+        "label": "Match history",
+        "text": "I was already wrestling by 2023."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
@@ -2120,16 +2130,16 @@
     ],
     "clues": [
       {
-        "label": "Recorded era",
-        "text": "There is a retained match record for me in 1992."
+        "label": "Match history",
+        "text": "I was already wrestling by 1992."
       },
       {
         "label": "Promotion",
-        "text": "My retained match records include WWE."
+        "text": "I have wrestled in WWE."
       },
       {
         "label": "Match type",
-        "text": "I appeared in a Singles match."
+        "text": "I competed in this type of match: Singles."
       },
       {
         "label": "Event",
