@@ -18,6 +18,10 @@
       {
         "type": "Improved",
         "text": "Consolidate more alternate wrestler identities using reciprocal source aliases, matching real names and validated opposing-side match history. Keep conflicting identities separate and log merge evidence and unresolved candidates."
+      },
+      {
+        "type": "Fixed",
+        "text": "Separate WCW's Butcher (Brutus Beefcake) from AEW's Butcher (Andy Williams) using reviewed promotion and date evidence, including combined team entries. Quarantine unresolved uses of the shared name to prevent false connections."
       }
     ]
   },
