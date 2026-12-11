@@ -54,6 +54,10 @@
       {
         "type": "Fixed",
         "text": "Correct explicitly branded television events assigned to the wrong promotion before building the graph and trivia data. Restore Shinsuke Nakamura’s verified NJPW, NOAH and CMLL career history and debut year, and flag disputed AEW appearances for review."
+      },
+      {
+        "type": "Improved",
+        "text": "Mystery Wrestler event clues identify the actual promotion or brand, including generic TV tapings, without duplicating existing event branding."
       }
     ]
   },

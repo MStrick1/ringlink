@@ -1,6 +1,6 @@
 /* Build source-grounded progressive clues; no claims of career completeness. */
 const {normalize,validate}=require('./mystery-wrestler');
-const {apply}=require('./mystery-career-clues');
+const {apply,eventClue}=require('./mystery-career-clues');
 const shared=/^(?:thebutcher|butcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico|reymysterio)$/;
 const allowed=n=>typeof n==='string'&&!!normalize(n)&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
 function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={},careers={}}={}){
@@ -45,7 +45,7 @@ function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]
    first,
    {label:'Promotion',text:'I have wrestled in '+promotions.slice(0,3).join(', ')+'.'},
    {label:other?'Another opponent':'Match type',text:other?'I have faced '+other+'.':'I competed in this type of match: '+witness.kind+'.'},
-   {label:'Event',text:'I wrestled at '+witness.event+' ('+witness.date.slice(0,4)+').'},
+   eventClue(witness),
    {label:'Match opponents',text:'At that event I faced '+opponents.join(', ')+(teammates.length?'; '+(teammates.length===1?'my teammate was ':'my teammates were ')+teammates.join(', '):'')+'.'}
   ];
   questions.push(apply({id:namespace+'-'+normalize(name),name,aliases,clues,evidence:[record(witness),...(other?[record(alternative)]:[])]},Object.hasOwn(careers,name)?careers[name]:{},matches));
