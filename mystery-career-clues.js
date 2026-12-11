@@ -50,6 +50,19 @@ function special(value){
  return stipulations.find(([,re])=>re.test(v))?.[0]||null;
 }
 const supplements={
+ shinsukenakamura:{
+  promotions:['WWE','NJPW','NOAH','CMLL'],
+  debut:2002,
+  // The reported AEW reference was a mislabeled WWE TV event. Withhold
+  // any remaining unreviewed AEW claims for this identity pending evidence.
+  disputedPromotions:['AEW'],
+  references:[
+   {label:'WWE: NJPW career beginning in 2002',url:'https://www.wwe.com/shows/wwenxt/article/shinsuke-nakamura-signs-wwe-nxt'},
+   {label:'NOAH: Great Muta match (2023)',url:'https://www.cagematch.net/?id=111&nr=65866'},
+   {label:'CMLL: June 2013 match results',url:'https://luchadb.com/events/201306cmll.php'},
+   {label:'WWE: April 17, 2026 SmackDown results',url:'https://www.wwe.com/shows/smackdown/2026-04-17'}
+  ]
+ },
  hangmanadampage:{
   promotions:['AEW','ROH','NJPW','PWG','EVOLVE'],
   stipulation:'Texas Death Match',
@@ -65,11 +78,13 @@ function supplement(q){return [q.name,...q.aliases].map(normalize).map(k=>supple
 function apply(q,career={},witnesses=q.evidence){
  const s=supplement(q),refs=[...(q.references||[]),...(s.references||[])],leaks=v=>[q.name,...q.aliases].map(normalize).some(k=>k.length>=4&&normalize(v).includes(k));
  const raw=[...witnesses.map(m=>m.promotion),...(career.promotions||[]),...(s.promotions||[])];
- const p=promotions(raw).filter(n=>!leaks(n));
- const candidates=[...witnesses,...(career.stipulations||[])].map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label));
+ const disputed=new Set(s.disputedPromotions||[]);
+ const p=promotions(raw).filter(n=>!leaks(n)&&!disputed.has(n));
+ const candidates=[...witnesses,...(career.stipulations||[])].map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
  candidates.sort((a,b)=>stipulations.findIndex(x=>x[0]===a.label)-stipulations.findIndex(x=>x[0]===b.label)||String(a.match.date).localeCompare(String(b.match.date)));
  const chosen=s.stipulation?{label:s.stipulation}:candidates[0];
  const clues=q.clues.map(c=>({...c}));
+ if(s.debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+s.debut+'.'};
  if(p.length)clues[1]={label:'Promotions',text:'I have wrestled for '+p.join(', ')+'.'};
  if(chosen){
   clues[2]={label:'Match stipulation',text:'I have competed in a '+chosen.label+'.'};
