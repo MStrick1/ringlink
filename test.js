@@ -556,3 +556,20 @@ test('Mystery Wrestler fixed bank contains no exact answer in its clue text',()=
   for(const name of [q.name,...q.aliases]){const key=MysteryWrestler.normalize(name);if(key.length>=4)assert.ok(!text.includes(key),'Answer leaked: '+q.id);}
  }
 });
+
+
+test('Mystery Wrestler never presents witness years as a career span or debut',()=>{
+ const g=build({matches:[{...m,id:'1',date:'2020-02-29',sides:[['Alpha'],['Beta']]},{...m,id:'2',date:'2024-01-01',sides:[['Alpha'],['Gamma']]}]});
+ const groups=[['Alpha'],['Beta'],['Gamma']];
+ const get=years=>buildMysteryBank(g,groups,{debutYears:years}).find(q=>q.name==='Alpha').clues[0];
+ assert.deepEqual(get({Alpha:2008}),{label:'Career debut',text:'My listed in-ring debut year is 2008.'});
+ assert.deepEqual(get({}),{label:'Match history',text:'I was already wrestling by 2020.'});
+ assert.deepEqual(get({Alpha:2025}),get({}));
+ assert.deepEqual(get({Alpha:'2008'}),get({}));
+ for(const q of mysteryDaily){assert.ok(q.clues.every(c=>c.label!=='Recorded era'&&!/retained records span|retained match record for me/i.test(c.text)));}
+ const page=mysteryDaily.find(q=>q.id==='daily-v1-hangmanadampage');
+ assert.equal(page.clues[0].text,'I made my in-ring debut in 2008.');
+ assert.match(page.clues[1].text,/Ring of Honor/);
+ assert.equal(page.references.length,2);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-11','2026-12-11').puzzle.id,page.id);
+});
