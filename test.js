@@ -597,3 +597,14 @@ test('Mystery Wrestler enriches fixed and random clues from career-only appearan
  assert.equal(old.clues[2].label,'Match date');
  const fixed=MysteryCareerClues.enrichDaily([old],g,careers)[0];assert.equal(fixed.id,old.id);assert.deepEqual(fixed.aliases,old.aliases);assert.deepEqual(fixed.clues[2],q.clues[2]);
 });
+
+
+test('Mystery Wrestler Nakamura uses reviewed career history rather than disputed AEW metadata',()=>{
+ const g=build({matches:[{...m,id:'1',date:'2016-04-02',promotion:'NXT',sides:[['Shinsuke Nakamura'],['Tye Dillinger']]}]});
+ const careers={'Shinsuke Nakamura':{promotions:['WWE','AEW'],promotionReferences:[{...m,event:'WWE Friday Night SmackDown #1391',promotion:'AEW',date:'2026-04-17'}]}};
+ const q=buildMysteryBank(g,[['Shinsuke Nakamura'],['Tye Dillinger']],{careers}).find(q=>q.name==='Shinsuke Nakamura');
+ assert.equal(q.clues[0].text,'I made my in-ring debut in 2002.');
+ assert.equal(q.clues[1].text,'I have wrestled for WWE, NJPW, NOAH, CMLL.');
+ assert.ok(!q.references.some(r=>r.label.startsWith('AEW ·')));
+ assert.ok(q.references.some(r=>r.url==='https://www.wwe.com/shows/smackdown/2026-04-17'));
+});
