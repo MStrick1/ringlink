@@ -608,3 +608,21 @@ test('Mystery Wrestler Nakamura uses reviewed career history rather than dispute
  assert.ok(!q.references.some(r=>r.label.startsWith('AEW ·')));
  assert.ok(q.references.some(r=>r.url==='https://www.wwe.com/shows/smackdown/2026-04-17'));
 });
+
+
+test('Mystery Wrestler event clues include the actual promotion or brand, without duplicate prefixes',()=>{
+ const clue=(promotion,event)=>MysteryCareerClues.eventClue({promotion,event,date:'2017-06-23'}).text;
+ assert.equal(clue('NXT','TV Taping #254'),'I wrestled at NXT TV Taping #254 (2017).');
+ assert.equal(clue('AEW','Revolution'),'I wrestled at AEW Revolution (2017).');
+ assert.equal(clue('AEW','AEW Dynamite #10'),'I wrestled at AEW Dynamite #10 (2017).');
+ assert.equal(clue('NXT','WWE NXT #254'),'I wrestled at WWE NXT #254 (2017).');
+ assert.equal(clue('DEFY','DEFY 50'),'I wrestled at DEFY 50 (2017).');
+ assert.equal(clue('NJPW','New Japan Pro Wrestling G1 Climax'),'I wrestled at New Japan Pro Wrestling G1 Climax (2017).');
+ assert.equal(clue('ROH','ROHhouse show'),'I wrestled at ROH ROHhouse show (2017).');
+ assert.equal(clue('AEW / NJPW','Forbidden Door'),'I wrestled at AEW / NJPW Forbidden Door (2017).');
+ const g=build({matches:[{...m,id:'1',date:'2017-06-23',promotion:'NXT',event:'TV Taping #254',sides:[['Bobby Fish'],['Aleister Black']]}]});
+ const q=buildMysteryBank(g,[['Bobby Fish'],['Aleister Black']]).find(q=>q.name==='Bobby Fish');
+ assert.equal(q.clues[3].text,'I wrestled at NXT TV Taping #254 (2017).');
+ assert.equal(MysteryCareerClues.enrichDaily([q],g)[0].clues[3].text,q.clues[3].text);
+ for(const fixed of mysteryDaily)assert.deepEqual(fixed.clues[3],MysteryCareerClues.eventClue(fixed.evidence[0]));
+});
