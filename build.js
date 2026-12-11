@@ -52,7 +52,7 @@ const mysteryDaily=require('./mystery-wrestler-daily.json');
 const MysteryWrestler=require('./mystery-wrestler');
 MysteryWrestler.validate(mysteryDaily);
 assert.equal(mysteryDaily.length,40,'Preserve the v1 daily schedule; do not reorder or append');
-const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('./game-pairs').names);
+const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('./game-pairs').names,{debutYears:original.meta?.mysteryDebutYears||{}});
 const safeJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const mysteryPage=read('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
 fs.writeFileSync(path.join(__dirname,'dist/mystery-wrestler.html'),mysteryPage);

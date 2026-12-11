@@ -17,6 +17,7 @@ const MysteryWrestler=(()=>{
    for(const m of q.evidence){
     if(!m||!m.event||!m.promotion||!m.date||!m.kind||!/^https?:\/\//i.test(m.url)||!Array.isArray(m.sides)||!m.sides.every(s=>Array.isArray(s)&&s.every(n=>typeof n==='string'))||m.sides.length<2||m.sides.flat().filter(n=>n===q.name).length!==1)throw Error('Invalid mystery evidence: '+q.id);
    }
+   if(q.references!==undefined&&(!Array.isArray(q.references)||q.references.some(r=>!r||typeof r.label!=='string'||!r.label||typeof r.url!=='string'||!/^https:\/\//i.test(r.url))))throw Error('Invalid mystery career reference: '+q.id);
    ids.add(q.id);
   }
   return bank;
