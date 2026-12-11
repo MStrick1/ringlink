@@ -399,3 +399,14 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(rows[2]["evidence"],["composite member"])
         self.assertTrue(report["tigermask"]["requiresOccurrenceReview"])
         self.assertEqual(canonical_review(report,{"1":"1"},{"1":"Tiger Mask"})["tigermask"][0]["canonical"],"Tiger Mask")
+
+
+    def test_mystery_debut_years_are_explicit_and_consistent(self):
+        from import_ringside import mystery_debut_years
+        records={"1":{"debut_date":"2008-05-24"},"2":{"debut_year":"2008"},
+                 "3":{"debut_date":"2025-01-01"},"4":{"debut_date":"1998"},
+                 "5":{"debut_year":"2000"},"6":{},"7":{"debut_date":"unknown"}}
+        identity={"1":"1","2":"1","3":"3","4":"4","5":"4","6":"6","7":"7"}
+        names={"1":"A","3":"B","4":"C","6":"D","7":"E"}
+        earliest={i:2020 for i in names}
+        self.assertEqual(mystery_debut_years(records,identity,names,set(names),earliest),{"A":2008})
