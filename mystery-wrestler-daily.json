@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "daily-v1-jeyuso",
+    "name": "Jey Uso",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Tag team match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Kevin Owens, Sami Zayn; my teammates were Jimmy Uso."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "17",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Tag team",
+        "url": "https://www.wwe.com/shows/wrestlemania/the-usos-vs-kevin-owens-sami-zayn-results",
+        "sides": [
+          [
+            "Kevin Owens",
+            "Sami Zayn"
+          ],
+          [
+            "Jimmy Uso",
+            "Jey Uso"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-hangmanadampage",
+    "name": "Hangman Adam Page",
+    "aliases": [
+      "Adam Page",
+      "Hangman Page"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2020."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Tag team match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Revolution (2020)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Matt Jackson, Nick Jackson; my teammates were Kenny Omega."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "25",
+        "event": "Revolution",
+        "date": "2020-02-29",
+        "promotion": "AEW",
+        "kind": "Tag team",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-results",
+        "sides": [
+          [
+            "Kenny Omega",
+            "Hangman Adam Page"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-sidjustice",
+    "name": "Sid Justice",
+    "aliases": [
+      "Sid Vicious",
+      "Sycho Sid"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 1992."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Hulk Hogan."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "1",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "Hulk Hogan"
+          ],
+          [
+            "Sid Justice"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-trishstratus",
+    "name": "Trish Stratus",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Six-person tag match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Bayley, Dakota Kai, IYO SKY; my teammates were Lita, Becky Lynch."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "21",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Six-person tag",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Trish Stratus",
+            "Lita",
+            "Becky Lynch"
+          ],
+          [
+            "Bayley",
+            "Dakota Kai",
+            "IYO SKY"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-ajstyles",
+    "name": "AJ Styles",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2017."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Royal Rumble (2017)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced John Cena."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "15",
+        "event": "Royal Rumble",
+        "date": "2017-01-29",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/royalrumble/2017/article/royal-rumble-2017-results",
+        "sides": [
+          [
+            "AJ Styles"
+          ],
+          [
+            "John Cena"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-beckylynch",
+    "name": "Becky Lynch",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Six-person tag match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Bayley, Dakota Kai, IYO SKY; my teammates were Trish Stratus, Lita."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "21",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Six-person tag",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Trish Stratus",
+            "Lita",
+            "Becky Lynch"
+          ],
+          [
+            "Bayley",
+            "Dakota Kai",
+            "IYO SKY"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-swervestrickland",
+    "name": "Swerve Strickland",
+    "aliases": [
+      "Isaiah Scott",
+      "Shane Strickland"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2022–2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW, DEFY."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Darby Allin."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at DEFY 50 (2022)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Nick Wayne."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "34",
+        "event": "DEFY 50",
+        "date": "2022-02-26",
+        "promotion": "DEFY",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-preview-for-may-22-2024",
+        "sides": [
+          [
+            "Swerve Strickland"
+          ],
+          [
+            "Nick Wayne"
+          ]
+        ]
+      },
+      {
+        "id": "33",
+        "event": "Dynamite: Fyter Fest",
+        "date": "2023-08-23",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-fyter-fest-2023-results",
+        "sides": [
+          [
+            "Swerve Strickland",
+            "AR Fox"
+          ],
+          [
+            "Darby Allin",
+            "Nick Wayne"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-hulkhogan",
+    "name": "Hulk Hogan",
+    "aliases": [
+      "Hollywood Hogan",
+      "Hollywood Hulk Hogan"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 1992–2002."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced The Rock."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Sid Justice."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "1",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "Hulk Hogan"
+          ],
+          [
+            "Sid Justice"
+          ]
+        ]
+      },
+      {
+        "id": "5",
+        "event": "WrestleMania 18",
+        "date": "2002-03-17",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/18/results",
+        "sides": [
+          [
+            "The Rock"
+          ],
+          [
+            "Hulk Hogan"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-jakeroberts",
+    "name": "Jake Roberts",
+    "aliases": [
+      "Jake The Snake Roberts"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 1992."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced The Undertaker."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "4",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "The Undertaker"
+          ],
+          [
+            "Jake Roberts"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-chrisjericho",
+    "name": "Chris Jericho",
+    "aliases": [
+      "Y2J"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2003–2012."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Christian Cage."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 19 (2003)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Shawn Michaels."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "6",
+        "event": "WrestleMania 19",
+        "date": "2003-03-30",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/19/results",
+        "sides": [
+          [
+            "Shawn Michaels"
+          ],
+          [
+            "Chris Jericho"
+          ]
+        ]
+      },
+      {
+        "id": "7",
+        "event": "WrestleMania 20",
+        "date": "2004-03-14",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/20/results",
+        "sides": [
+          [
+            "Christian Cage"
+          ],
+          [
+            "Chris Jericho"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-randysavage",
+    "name": "Randy Savage",
+    "aliases": [
+      "Macho Man Randy Savage"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 1992."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Ric Flair."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "2",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "Ric Flair"
+          ],
+          [
+            "Randy Savage"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-lita",
+    "name": "Lita",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Six-person tag match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Bayley, Dakota Kai, IYO SKY; my teammates were Trish Stratus, Becky Lynch."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "21",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Six-person tag",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Trish Stratus",
+            "Lita",
+            "Becky Lynch"
+          ],
+          [
+            "Bayley",
+            "Dakota Kai",
+            "IYO SKY"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-johncena",
+    "name": "John Cena",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2012–2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced AJ Styles."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 28 (2012)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced The Rock."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "12",
+        "event": "WrestleMania 28",
+        "date": "2012-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+        "sides": [
+          [
+            "The Rock"
+          ],
+          [
+            "John Cena"
+          ]
+        ]
+      },
+      {
+        "id": "15",
+        "event": "Royal Rumble",
+        "date": "2017-01-29",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/royalrumble/2017/article/royal-rumble-2017-results",
+        "sides": [
+          [
+            "AJ Styles"
+          ],
+          [
+            "John Cena"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-kevinowens",
+    "name": "Kevin Owens",
+    "aliases": [
+      "Kevin Steen"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2021–2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Jimmy Uso."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 37 (2021)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Sami Zayn."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "16",
+        "event": "WrestleMania 37",
+        "date": "2021-04-11",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-37-night-2/kevin-owens-vs-sami-zayn-results",
+        "sides": [
+          [
+            "Kevin Owens"
+          ],
+          [
+            "Sami Zayn"
+          ]
+        ]
+      },
+      {
+        "id": "17",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Tag team",
+        "url": "https://www.wwe.com/shows/wrestlemania/the-usos-vs-kevin-owens-sami-zayn-results",
+        "sides": [
+          [
+            "Kevin Owens",
+            "Sami Zayn"
+          ],
+          [
+            "Jimmy Uso",
+            "Jey Uso"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-theundertaker",
+    "name": "The Undertaker",
+    "aliases": [
+      "Undertaker"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 1992–2012."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Shawn Michaels."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Jake Roberts."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "4",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "The Undertaker"
+          ],
+          [
+            "Jake Roberts"
+          ]
+        ]
+      },
+      {
+        "id": "9",
+        "event": "WrestleMania 25",
+        "date": "2009-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/25/results",
+        "sides": [
+          [
+            "The Undertaker"
+          ],
+          [
+            "Shawn Michaels"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-therock",
+    "name": "The Rock",
+    "aliases": [
+      "Dwayne Johnson",
+      "Rock"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2002–2012."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced John Cena."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 18 (2002)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Hulk Hogan."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "5",
+        "event": "WrestleMania 18",
+        "date": "2002-03-17",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/18/results",
+        "sides": [
+          [
+            "The Rock"
+          ],
+          [
+            "Hulk Hogan"
+          ]
+        ]
+      },
+      {
+        "id": "12",
+        "event": "WrestleMania 28",
+        "date": "2012-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+        "sides": [
+          [
+            "The Rock"
+          ],
+          [
+            "John Cena"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-bayley",
+    "name": "Bayley",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Six-person tag match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Trish Stratus, Lita, Becky Lynch; my teammates were Dakota Kai, IYO SKY."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "21",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Six-person tag",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Trish Stratus",
+            "Lita",
+            "Becky Lynch"
+          ],
+          [
+            "Bayley",
+            "Dakota Kai",
+            "IYO SKY"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-nickwayne",
+    "name": "Nick Wayne",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2022–2024."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW, DEFY."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced AR Fox."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at DEFY 50 (2022)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Swerve Strickland."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "34",
+        "event": "DEFY 50",
+        "date": "2022-02-26",
+        "promotion": "DEFY",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-preview-for-may-22-2024",
+        "sides": [
+          [
+            "Swerve Strickland"
+          ],
+          [
+            "Nick Wayne"
+          ]
+        ]
+      },
+      {
+        "id": "33",
+        "event": "Dynamite: Fyter Fest",
+        "date": "2023-08-23",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-fyter-fest-2023-results",
+        "sides": [
+          [
+            "Swerve Strickland",
+            "AR Fox"
+          ],
+          [
+            "Darby Allin",
+            "Nick Wayne"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-nickjackson",
+    "name": "Nick Jackson",
+    "aliases": [
+      "Nicholas Jackson"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2020–2024."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Darby Allin."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Revolution (2020)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Kenny Omega, Hangman Adam Page; my teammates were Matt Jackson."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "25",
+        "event": "Revolution",
+        "date": "2020-02-29",
+        "promotion": "AEW",
+        "kind": "Tag team",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-results",
+        "sides": [
+          [
+            "Kenny Omega",
+            "Hangman Adam Page"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      },
+      {
+        "id": "24",
+        "event": "Revolution",
+        "date": "2024-03-03",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-2024-results",
+        "sides": [
+          [
+            "Darby Allin",
+            "Sting"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-brethart",
+    "name": "Bret Hart",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 1992."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Roddy Piper."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "3",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "Bret Hart"
+          ],
+          [
+            "Roddy Piper"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-samizayn",
+    "name": "Sami Zayn",
+    "aliases": [
+      "El Generico"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2021–2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Jimmy Uso."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 37 (2021)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Kevin Owens."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "16",
+        "event": "WrestleMania 37",
+        "date": "2021-04-11",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-37-night-2/kevin-owens-vs-sami-zayn-results",
+        "sides": [
+          [
+            "Kevin Owens"
+          ],
+          [
+            "Sami Zayn"
+          ]
+        ]
+      },
+      {
+        "id": "17",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Tag team",
+        "url": "https://www.wwe.com/shows/wrestlemania/the-usos-vs-kevin-owens-sami-zayn-results",
+        "sides": [
+          [
+            "Kevin Owens",
+            "Sami Zayn"
+          ],
+          [
+            "Jimmy Uso",
+            "Jey Uso"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-tripleh",
+    "name": "Triple H",
+    "aliases": [
+      "HHH",
+      "Hunter Hearst Helmsley"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2012."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Hell in a Cell match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 28 (2012)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced The Undertaker."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "13",
+        "event": "WrestleMania 28",
+        "date": "2012-04-01",
+        "promotion": "WWE",
+        "kind": "Hell in a Cell",
+        "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+        "sides": [
+          [
+            "The Undertaker"
+          ],
+          [
+            "Triple H"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-cmpunk",
+    "name": "CM Punk",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2012."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 28 (2012)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Chris Jericho."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "14",
+        "event": "WrestleMania 28",
+        "date": "2012-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/28/wrestlemania-28-results",
+        "sides": [
+          [
+            "CM Punk"
+          ],
+          [
+            "Chris Jericho"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-rhearipley",
+    "name": "Rhea Ripley",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Charlotte Flair."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "20",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Rhea Ripley"
+          ],
+          [
+            "Charlotte Flair"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-adamcopeland",
+    "name": "Adam Copeland",
+    "aliases": [
+      "Cope",
+      "Edge"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2010."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 26 (2010)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Chris Jericho."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "10",
+        "event": "WrestleMania 26",
+        "date": "2010-03-28",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/26/matches/wrestlemaniaresults",
+        "sides": [
+          [
+            "Chris Jericho"
+          ],
+          [
+            "Adam Copeland"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-kennyomega",
+    "name": "Kenny Omega",
+    "aliases": [
+      "Omega"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2020."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Tag team match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Revolution (2020)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Matt Jackson, Nick Jackson; my teammates were Hangman Adam Page."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "25",
+        "event": "Revolution",
+        "date": "2020-02-29",
+        "promotion": "AEW",
+        "kind": "Tag team",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-results",
+        "sides": [
+          [
+            "Kenny Omega",
+            "Hangman Adam Page"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-sting",
+    "name": "Sting",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2024."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Matt Jackson."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Dynamite (2024)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Ricky Starks, Big Bill; my teammates were Darby Allin."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "26",
+        "event": "Dynamite",
+        "date": "2024-02-07",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/aew-world-tag-team-championship-history",
+        "sides": [
+          [
+            "Sting",
+            "Darby Allin"
+          ],
+          [
+            "Ricky Starks",
+            "Big Bill"
+          ]
+        ]
+      },
+      {
+        "id": "24",
+        "event": "Revolution",
+        "date": "2024-03-03",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-2024-results",
+        "sides": [
+          [
+            "Darby Allin",
+            "Sting"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-iyosky",
+    "name": "IYO SKY",
+    "aliases": [
+      "Io Shirai"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Six-person tag match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Trish Stratus, Lita, Becky Lynch; my teammates were Bayley, Dakota Kai."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "21",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Six-person tag",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Trish Stratus",
+            "Lita",
+            "Becky Lynch"
+          ],
+          [
+            "Bayley",
+            "Dakota Kai",
+            "IYO SKY"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-dominikmysterio",
+    "name": "Dominik Mysterio",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Rey Mysterio."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "19",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Rey Mysterio"
+          ],
+          [
+            "Dominik Mysterio"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-darbyallin",
+    "name": "Darby Allin",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2023–2024."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Swerve Strickland."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Dynamite (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Nick Wayne."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "32",
+        "event": "Dynamite",
+        "date": "2023-09-06",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-september-6-2023",
+        "sides": [
+          [
+            "Nick Wayne"
+          ],
+          [
+            "Darby Allin"
+          ]
+        ]
+      },
+      {
+        "id": "33",
+        "event": "Dynamite: Fyter Fest",
+        "date": "2023-08-23",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-fyter-fest-2023-results",
+        "sides": [
+          [
+            "Swerve Strickland",
+            "AR Fox"
+          ],
+          [
+            "Darby Allin",
+            "Nick Wayne"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-sethrollins",
+    "name": "Seth Rollins",
+    "aliases": [
+      "Seth Freakin Rollins",
+      "Tyler Black"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Logan Paul."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "22",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Seth Rollins"
+          ],
+          [
+            "Logan Paul"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-charlotteflair",
+    "name": "Charlotte Flair",
+    "aliases": [
+      "Charlotte"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Rhea Ripley."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "20",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "Rhea Ripley"
+          ],
+          [
+            "Charlotte Flair"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-christiancage",
+    "name": "Christian Cage",
+    "aliases": [
+      "Christian"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2004–2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW, WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Darby Allin."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 20 (2004)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Chris Jericho."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "7",
+        "event": "WrestleMania 20",
+        "date": "2004-03-14",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/20/results",
+        "sides": [
+          [
+            "Christian Cage"
+          ],
+          [
+            "Chris Jericho"
+          ]
+        ]
+      },
+      {
+        "id": "23",
+        "event": "WrestleDream",
+        "date": "2023-10-01",
+        "promotion": "AEW",
+        "kind": "Two out of three falls",
+        "url": "https://www.allelitewrestling.com/post/aew-wrestledream-results",
+        "sides": [
+          [
+            "Darby Allin"
+          ],
+          [
+            "Christian Cage"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-ricflair",
+    "name": "Ric Flair",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 1992–2008."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Shawn Michaels."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Randy Savage."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "2",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "Ric Flair"
+          ],
+          [
+            "Randy Savage"
+          ]
+        ]
+      },
+      {
+        "id": "8",
+        "event": "WrestleMania 24",
+        "date": "2008-03-30",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/24/results",
+        "sides": [
+          [
+            "Shawn Michaels"
+          ],
+          [
+            "Ric Flair"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-jimmyuso",
+    "name": "Jimmy Uso",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Tag team match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Kevin Owens, Sami Zayn; my teammates were Jey Uso."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "17",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Tag team",
+        "url": "https://www.wwe.com/shows/wrestlemania/the-usos-vs-kevin-owens-sami-zayn-results",
+        "sides": [
+          [
+            "Kevin Owens",
+            "Sami Zayn"
+          ],
+          [
+            "Jimmy Uso",
+            "Jey Uso"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-jackperry",
+    "name": "Jack Perry",
+    "aliases": [
+      "Jungle Boy"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2024."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Coffin match match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at All In London (2024)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Darby Allin."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "30",
+        "event": "All In London",
+        "date": "2024-08-25",
+        "promotion": "AEW",
+        "kind": "Coffin match",
+        "url": "https://www.allelitewrestling.com/news/aew-all-in-london-2024-results",
+        "sides": [
+          [
+            "Jack Perry"
+          ],
+          [
+            "Darby Allin"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-shawnmichaels",
+    "name": "Shawn Michaels",
+    "aliases": [
+      "HBK"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2003–2010."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Ric Flair."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 19 (2003)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Chris Jericho."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "6",
+        "event": "WrestleMania 19",
+        "date": "2003-03-30",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/19/results",
+        "sides": [
+          [
+            "Shawn Michaels"
+          ],
+          [
+            "Chris Jericho"
+          ]
+        ]
+      },
+      {
+        "id": "8",
+        "event": "WrestleMania 24",
+        "date": "2008-03-30",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/24/results",
+        "sides": [
+          [
+            "Shawn Michaels"
+          ],
+          [
+            "Ric Flair"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-mattjackson",
+    "name": "Matt Jackson",
+    "aliases": [
+      "Matthew Jackson"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "My retained records span 2020–2024."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include AEW."
+      },
+      {
+        "label": "Another opponent",
+        "text": "I have faced Darby Allin."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at Revolution (2020)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Kenny Omega, Hangman Adam Page; my teammates were Nick Jackson."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "25",
+        "event": "Revolution",
+        "date": "2020-02-29",
+        "promotion": "AEW",
+        "kind": "Tag team",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-results",
+        "sides": [
+          [
+            "Kenny Omega",
+            "Hangman Adam Page"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      },
+      {
+        "id": "24",
+        "event": "Revolution",
+        "date": "2024-03-03",
+        "promotion": "AEW",
+        "kind": "Tornado tag",
+        "url": "https://www.allelitewrestling.com/post/aew-revolution-2024-results",
+        "sides": [
+          [
+            "Darby Allin",
+            "Sting"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-austintheory",
+    "name": "Austin Theory",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 2023."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 39 (2023)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced John Cena."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "18",
+        "event": "WrestleMania 39",
+        "date": "2023-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/39",
+        "sides": [
+          [
+            "John Cena"
+          ],
+          [
+            "Austin Theory"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-v1-roddypiper",
+    "name": "Roddy Piper",
+    "aliases": [
+      "Rowdy Roddy Piper"
+    ],
+    "clues": [
+      {
+        "label": "Recorded era",
+        "text": "There is a retained match record for me in 1992."
+      },
+      {
+        "label": "Promotion",
+        "text": "My retained match records include WWE."
+      },
+      {
+        "label": "Match type",
+        "text": "I appeared in a Singles match."
+      },
+      {
+        "label": "Event",
+        "text": "I wrestled at WrestleMania 8 (1992)."
+      },
+      {
+        "label": "Match opponents",
+        "text": "At that event I faced Bret Hart."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "3",
+        "event": "WrestleMania 8",
+        "date": "1992-04-05",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/8/results",
+        "sides": [
+          [
+            "Bret Hart"
+          ],
+          [
+            "Roddy Piper"
+          ]
+        ]
+      }
+    ]
+  }
+]
