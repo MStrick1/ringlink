@@ -30,6 +30,10 @@
       {
         "type": "Improved",
         "text": "Audit historically reused ring names and block weak automatic identity merges for known shared gimmicks; log source appearances, aliases and canonical assignments for review."
+      },
+      {
+        "type": "Added",
+        "text": "Play Plot Twist, a standalone five-question wrestling storyline quiz inspired by reviewed alignment records, with shuffled choices, event references and spoiler-free score sharing."
       }
     ]
   },

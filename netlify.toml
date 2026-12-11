@@ -23,3 +23,8 @@
   for = "/config.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/plot-twist.html"
+  [headers.values]
+    Cache-Control = "no-cache"
