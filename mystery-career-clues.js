@@ -74,6 +74,27 @@ const supplements={
   ]
  }
 };
+// Keep the event's actual brand (NXT, WWF, etc.), rather than the
+// normalized career-promotion label. Recognize existing leading branding
+// at a word boundary so, for example, DEFY 50 doesn't become DEFY DEFY 50.
+function eventClue(match){
+ const promotion=String(match.promotion||'').trim(),event=String(match.event||'').trim();
+ const tokens=value=>String(value).normalize('NFKD').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+ const prefix=(a,b)=>a.length>0&&a.every((v,i)=>v===b[i]);
+ const titleTokens=tokens(event);
+ const brandTokens=tokens(promotion),brands=[brandTokens];
+ if(normalize(promotion)==='nxt')brands.push(tokens('WWE NXT'));
+ // Only accept alternate spellings from the same promotion family.
+ // Do not collapse NXT into WWE for an individual event.
+ const group=majorGroups.find(g=>g.some(n=>normalize(n)===normalize(promotion)));
+ if(group&&group[0]!=='WWE')for(const n of group)brands.push(tokens(n));
+ if(group?.[0]==='WWE'&&normalize(promotion)!=='nxt'){
+  for(const n of group.filter(n=>normalize(n)!=='nxt'))brands.push(tokens(n));
+  brands.push(tokens('WWE NXT'));
+ }
+ const title=promotion&&!brands.some(b=>prefix(b,titleTokens))?promotion+' '+event:event;
+ return {label:'Event',text:'I wrestled at '+title+' ('+String(match.date).slice(0,4)+').'};
+}
 function supplement(q){return [q.name,...q.aliases].map(normalize).map(k=>supplements[k]).find(Boolean)||{};}
 function apply(q,career={},witnesses=q.evidence){
  const s=supplement(q),refs=[...(q.references||[]),...(s.references||[])],leaks=v=>[q.name,...q.aliases].map(normalize).some(k=>k.length>=4&&normalize(v).includes(k));
@@ -84,6 +105,7 @@ function apply(q,career={},witnesses=q.evidence){
  candidates.sort((a,b)=>stipulations.findIndex(x=>x[0]===a.label)-stipulations.findIndex(x=>x[0]===b.label)||String(a.match.date).localeCompare(String(b.match.date)));
  const chosen=s.stipulation?{label:s.stipulation}:candidates[0];
  const clues=q.clues.map(c=>({...c}));
+ clues[3]=eventClue(q.evidence[0]);
  if(s.debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+s.debut+'.'};
  if(p.length)clues[1]={label:'Promotions',text:'I have wrestled for '+p.join(', ')+'.'};
  if(chosen){
@@ -106,4 +128,4 @@ function enrichDaily(bank,graph,careers={}){
   return apply(q,name&&Object.hasOwn(careers,name)?careers[name]:{});
  });
 }
-module.exports={promotions,special,apply,enrichDaily};
+module.exports={promotions,special,eventClue,apply,enrichDaily};
