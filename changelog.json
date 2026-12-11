@@ -50,6 +50,10 @@
       {
         "type": "Improved",
         "text": "Mystery Wrestler promotion clues now include all recognized major promotions in available career appearances, and match stipulation clues use distinctive formats only. Routine match types are replaced with other clues; Hangman’s NJPW, PWG and Texas Death Match history is included."
+      },
+      {
+        "type": "Fixed",
+        "text": "Correct explicitly branded television events assigned to the wrong promotion before building the graph and trivia data. Restore Shinsuke Nakamura’s verified NJPW, NOAH and CMLL career history and debut year, and flag disputed AEW appearances for review."
       }
     ]
   },
