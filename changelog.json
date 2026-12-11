@@ -38,6 +38,10 @@
       {
         "type": "Added",
         "text": "Play Never Say Never, a randomized matchup quiz using documented opposing-side matches and plausible pairs not found in the archive. Reveal historical match evidence and share spoiler-free scores."
+      },
+      {
+        "type": "Added",
+        "text": "Play Mystery Wrestler with five progressive career clues, alias-aware guesses, fixed daily puzzles and playable past dates, independently saved daily progress, random puzzles and spoiler-free results."
       }
     ]
   },

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mystery Wrestler — RingLink</title><style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--line:#353840;--text:#f5f2eb;--muted:#a9abb2;--accent:#f4c653;--green:#81d6a1;--red:#ffa3a3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif}main{max-width:620px;margin:auto;padding:22px 16px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.logo{font-size:27px;font-weight:1000;letter-spacing:-1.5px;font-style:italic;color:var(--text);text-decoration:none}.logo span{color:var(--accent)}a{color:var(--accent);text-underline-offset:3px}.back{font-size:14px;color:var(--muted)}h1{font-size:clamp(38px,9vw,55px);letter-spacing:-2px;line-height:1.05;margin:26px 0 6px}p{line-height:1.5;margin:8px 0;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.progress{display:flex;gap:6px;margin:10px 0 20px}.progress span{height:5px;flex:1;background:var(--line);border-radius:8px}.progress .correct{background:var(--green)}.progress .wrong{background:#cf7777}.progress .current{background:var(--accent)}.eyebrow{font-size:12px;color:var(--accent);font-weight:750;letter-spacing:.6px}.clue{font-size:clamp(19px,4.8vw,25px);line-height:1.4;font-weight:650;margin:12px 0 20px;color:var(--text)}.choices{display:grid;gap:8px}button{font:inherit;color:var(--text);background:#25272d;border:1px solid var(--line);border-radius:8px;padding:13px 14px;min-height:48px;font-weight:650;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:not(:disabled):hover{border-color:var(--accent)}.choices button{text-align:left;width:100%;overflow-wrap:anywhere}.choices button:disabled{cursor:default}.choices button.correct{border-color:var(--green);color:var(--green)}.choices button.wrong{border-color:var(--red);color:var(--red)}.primary{background:var(--accent);color:#141414;border-color:var(--accent);width:100%}.feedback{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.feedback strong{font-size:19px}.feedback p{margin:6px 0 12px}.feedback a{font-size:14px;display:inline-block;padding:6px 0 12px}.result-score{font-size:60px;line-height:1.1;font-weight:850;color:var(--accent);letter-spacing:-2px}.result-actions{display:grid;gap:8px;margin-top:18px}.note{font-size:13px}.status:empty,[hidden]{display:none!important}.status{font-size:14px}footer{border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}@media(max-width:420px){main{padding:16px 12px 32px}.panel{padding:16px}h1{margin-top:20px}}
+
+.pair{display:grid;gap:4px;text-align:center;padding:12px 0 20px}.pair strong{font-size:clamp(25px,6vw,36px);overflow-wrap:anywhere;line-height:1.2}.pair span{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:2px}.choices{grid-template-columns:1fr 1fr}.choices button{text-align:center}.match-evidence{font-size:14px;overflow-wrap:anywhere;margin:12px 0}.match-evidence strong{font-size:15px}.match-evidence a{margin-right:12px}.other{margin-top:12px}.scope{font-size:13px;color:var(--muted);margin-bottom:10px}
+
+.modes{display:flex;gap:8px;margin:18px 0 0}.modes button{flex:1;background:transparent;color:var(--muted)}.modes button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#f4c6530d}.panel{margin-top:12px}.clues{list-style:none;margin:16px 0;padding:0}.clues li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}.clues li:first-child{border-top:0}.clue-number{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.clue-label{color:var(--accent);font-size:12px;font-weight:700;margin-bottom:4px}.clue-text{line-height:1.45;overflow-wrap:anywhere}.clues .locked{color:var(--muted);font-size:14px}.clues .locked .clue-label{color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin:8px 0}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--text);background:#111216;font:inherit;min-height:48px}input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.guess-actions{display:flex;gap:8px;margin-top:8px}.guess-actions .primary{flex:1;width:auto}.guess-actions button:not(.primary){background:transparent;color:var(--muted)}.guesses{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.guess-chip{padding:6px 9px;border:1px solid var(--line);border-radius:6px;font-size:13px;overflow-wrap:anywhere}.guess-chip.wrong{color:var(--red)}.guess-chip.correct{color:var(--green)}.result-name{font-size:clamp(26px,7vw,36px);line-height:1.15;letter-spacing:-.6px;margin:8px 0;overflow-wrap:anywhere}.evidence{border-top:1px solid var(--line);padding:10px 0;font-size:14px;overflow-wrap:anywhere}.evidence a{display:inline-block;margin-right:14px;padding:6px 0}.daily-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.daily-nav a,.daily-nav button{font-size:13px;padding:8px 0;color:var(--muted);background:transparent;border:0;min-height:44px}.daily-nav button:disabled{opacity:.4}.note{margin:12px 0}.status.error{color:var(--red)}.result-actions{margin-top:12px}.meta{flex-wrap:wrap}button:disabled{cursor:default;opacity:.6}
+</style></head><body><main><header><a class="logo" href="/">RING<span>LINK</span></a><a class="back" href="/">← Connection game</a></header><h1>Mystery Wrestler</h1><p>Five clues. Five chances. Who’s behind the curtain?</p>
+<div class="modes" aria-label="Game mode"><button id="dailyMode" type="button" aria-pressed="true">Daily challenge</button><button id="randomMode" type="button" aria-pressed="false">Random</button></div>
+<section id="game" class="panel" aria-label="Mystery Wrestler game"><div class="meta"><span id="challengeLabel"></span><span id="attempts"></span></div><div id="progress" class="progress" aria-hidden="true"></div><h2 id="prompt" tabindex="-1">Who am I?</h2><ol id="clues" class="clues"></ol><div id="guesses" class="guesses" aria-label="Previous guesses"></div>
+<form id="guessForm"><label for="guess">Your guess</label><input id="guess" type="text" list="wrestlerNames" autocomplete="off" maxlength="160" required placeholder="Enter wrestler or ring name"><datalist id="wrestlerNames"></datalist><div class="guess-actions"><button class="primary" type="submit">Lock in guess</button><button id="skip" type="button">Skip clue</button></div></form><p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="result" class="feedback" hidden><div id="verdict" class="eyebrow"></div><h2 id="answerName" class="result-name" tabindex="-1"></h2><p id="answerAliases"></p><div id="evidence"></div><div class="result-actions"><button id="copy" class="primary" type="button">Copy spoiler-free result</button><button id="again" type="button">Play a random puzzle</button><p id="copyStatus" class="status" role="status"></p><textarea id="copyFallback" hidden readonly rows="4" style="width:100%;font:inherit"></textarea></div></div>
+<div id="dailyNav" class="daily-nav"><button id="previousDay" type="button">← Previous day</button><button id="today" type="button">Today</button><button id="nextDay" type="button">Next day →</button></div></section>
+<section id="unavailable" class="panel" hidden><h2>Challenge unavailable</h2><p id="unavailableReason"></p><button id="returnToday" class="primary" type="button">Return to today's challenge</button></section>
+<details class="note"><summary>How to play</summary><p>Start with one clue. Each incorrect guess or skip uses one of your five attempts and unlocks the next clue. Alternate ring names are accepted when supported by the puzzle's identity records. Daily puzzles reset at midnight UTC and progress is saved on this browser; random puzzles are independent. The initial daily schedule repeats after its fixed set of puzzles.</p><p>Clues describe retained match records, not a complete career history. Some archive records may be incomplete or incorrect.</p></details><footer><p>Based on <a href="https://huggingface.co/datasets/datamatters24/ringside-analytics">Ringside Analytics</a> and RingLink's starter match archive, drawing on <a href="https://www.cagematch.net/">Cagematch</a>, ProFightDB and linked event results.</p><p><a href="/plot-twist.html">Plot Twist</a> · <a href="/never-say-never.html">Never Say Never</a></p></footer></main>
+<script>/*MYSTERY_CORE*/</script><script>/*MATCH_LINKS*/</script><script>const DAILY=/*MYSTERY_DAILY*/;const RANDOM=/*MYSTERY_RANDOM*/;</script><script>
+const M=MysteryWrestler,$=id=>document.getElementById(id);let state=null,lastRandom=null,randomState=null;
+function storage(){try{return localStorage;}catch(e){return null;}}
+const guesses=new Set([...DAILY,...RANDOM].flatMap(q=>[q.name,...q.aliases]));
+for(const n of [...guesses].sort((a,b)=>a.localeCompare(b))){const o=document.createElement('option');o.value=n;$('wrestlerNames').append(o);}
+function setMode(mode){
+ $('dailyMode').setAttribute('aria-pressed',String(mode==='daily'));$('randomMode').setAttribute('aria-pressed',String(mode==='random'));
+}
+function updateURL(challenge){const u=new URL(location.href);if(challenge.mode==='daily'){u.searchParams.set('day',challenge.day);u.searchParams.delete('mode');}else{u.searchParams.delete('day');u.searchParams.set('mode','random');}history.replaceState(null,'',u);}
+function open(challenge,reason='That date is outside the available daily schedule.',requestedMode='daily'){
+ if(!challenge){state=null;$('game').hidden=true;$('unavailable').hidden=false;$('unavailableReason').textContent=reason;setMode(requestedMode);return;}
+ state=M.restore(storage(),challenge);if(challenge.mode==='random'&&randomState?.challenge===challenge)state=randomState;
+ setMode(challenge.mode);updateURL(challenge);$('unavailable').hidden=true;$('game').hidden=false;$('guess').value='';$('copyStatus').textContent='';$('copyFallback').hidden=true;render(); 
+}
+function openDay(day){open(M.daily(DAILY,day));}
+function openRandom(fresh=false){
+ if(!fresh&&randomState){open(randomState.challenge);return;}
+ const daily=M.daily(DAILY,M.today());const excludes=[daily?.puzzle,lastRandom].filter(Boolean);
+ let c=M.random(RANDOM,excludes);if(!c)c=M.random(RANDOM,daily?[daily.puzzle]:[]);
+ if(!c){open(null,'This archive does not have another eligible mystery wrestler. Try the daily challenge.','random');return;}
+ lastRandom=c.puzzle;randomState=M.initial(c);open(c);
+}
+function showStatus(text,error=false){$('status').textContent=text;$('status').className='status'+(error?' error':'');}
+function render(){
+ const c=state.challenge,p=c.puzzle,done=state.outcome!=='playing';
+ $('challengeLabel').textContent=c.mode==='daily'?'Daily #'+String(c.number).padStart(3,'0')+' · '+c.day:'Random puzzle';
+ $('attempts').textContent=state.moves.length+'/'+M.attemptLimit+' attempts used';
+ const progress=$('progress');progress.replaceChildren();for(let i=0;i<M.attemptLimit;i++){const bar=document.createElement('span');if(i<state.moves.length)bar.className=state.moves[i]===null?'':M.isCorrect(p,state.moves[i])?'correct':'wrong';else if(!done&&i===state.moves.length)bar.className='current';progress.append(bar);}
+ const root=$('clues');root.replaceChildren();p.clues.forEach((clue,i)=>{
+  const li=document.createElement('li'),number=document.createElement('span'),body=document.createElement('div'),label=document.createElement('div'),value=document.createElement('div');
+  number.className='clue-number';number.textContent=String(i+1).padStart(2,'0');label.className='clue-label';value.className='clue-text';
+  if(done||i<=state.moves.length){label.textContent=clue.label;value.textContent=clue.text;}else{li.className='locked';label.textContent='Hidden clue';value.textContent='Unlocked after another attempt.';}
+  body.append(label,value);li.append(number,body);root.append(li);
+ });
+ const history=$('guesses');history.replaceChildren();for(const guess of state.moves){const chip=document.createElement('span');chip.className='guess-chip '+(guess===null?'':M.isCorrect(p,guess)?'correct':'wrong');chip.textContent=guess===null?'Skipped':guess+(M.isCorrect(p,guess)?' ✓':' ×');history.append(chip);}
+ $('guessForm').hidden=done;$('result').hidden=!done;$('dailyNav').hidden=c.mode!=='daily';
+ if(c.mode==='daily'){$('previousDay').disabled=M.dayNumber(c.day)===0;$('nextDay').disabled=c.day>=M.today();$('today').disabled=c.day===M.today();}
+ showStatus(done?'':state.moves.length?'A new clue is available.':'');
+ if(done)renderResult();
+}
+function renderResult(){
+ const c=state.challenge,p=c.puzzle;
+ $('verdict').textContent=state.outcome==='solved'?'Correct — '+state.moves.length+' of 5 attempts':'The answer was';
+ $('answerName').textContent=p.name;$('answerAliases').textContent=p.aliases.length?'Also accepted: '+p.aliases.join(', '):'';
+ $('again').textContent=c.mode==='daily'?'Play a random puzzle':'New random puzzle';
+ const root=$('evidence');root.replaceChildren();for(const m of p.evidence){
+  const row=document.createElement('div');row.className='evidence';const title=document.createElement('strong'),details=document.createElement('p');
+  title.textContent=m.promotion+' · '+m.event;details.textContent=m.date+' · '+m.kind+' · '+m.sides.map(s=>s.join(' & ')).join(' vs. ');row.append(title,details);
+  const other=m.sides.find(s=>!s.includes(p.name))?.[0];for(const link of MatchLinks.forMatch(m,p.name,other)){const a=document.createElement('a');a.href=link.url;a.textContent=link.label+' ↗';a.target='_blank';a.rel='noopener noreferrer';row.append(a);}root.append(row);
+ }
+}
+function attempt(guess){
+ if(!state||state.outcome!=='playing')return;
+ const next=M.move(state,guess);if(next===state){showStatus('Enter a different wrestler name.',true);return;}
+ state=next;M.save(storage(),state);if(state.challenge.mode==='random')randomState=state;$('guess').value='';render();
+ if(state.outcome!=='playing')$('answerName').focus();else $('guess').focus();
+}
+$('guessForm').onsubmit=e=>{e.preventDefault();attempt($('guess').value);};$('skip').onclick=()=>attempt(null);
+$('dailyMode').onclick=()=>openDay(M.today());$('randomMode').onclick=()=>openRandom();$('again').onclick=()=>openRandom(true);$('returnToday').onclick=()=>openDay(M.today());
+function shift(day,days){return new Date(Date.parse(day+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);}
+$('previousDay').onclick=()=>openDay(shift(state.challenge.day,-1));$('nextDay').onclick=()=>openDay(shift(state.challenge.day,1));$('today').onclick=()=>openDay(M.today());
+$('copy').onclick=async()=>{if(!state)return;const c=state.challenge,u=new URL('/mystery-wrestler.html',location.origin);if(c.mode==='daily')u.searchParams.set('day',c.day);else u.searchParams.set('mode','random');const value=M.share(state,u.href);if(!value)return;try{await navigator.clipboard.writeText(value);$('copyStatus').textContent='Result copied.';}catch(e){$('copyFallback').hidden=false;$('copyFallback').value=value;$('copyFallback').focus();$('copyFallback').select();$('copyStatus').textContent='Select and copy your result.';}};
+const params=new URLSearchParams(location.search);if(params.get('mode')==='random')openRandom(true);else openDay(params.get('day')||M.today());
+</script></body></html>

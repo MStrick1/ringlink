@@ -500,3 +500,59 @@ test('Never Say Never refuses false evidence and duplicate reversed pairs',()=>{
  assert.throws(()=>NeverSayNever.validate({questions:[{...q,match:{...m,sides:[['A','B'],['C']]}}]}),/opposing-side evidence/);
  assert.throws(()=>NeverSayNever.validate({questions:[q,{...q,pair:['B','A']}]}),/Duplicate matchup/);
 });
+
+
+const MysteryWrestler=require('./mystery-wrestler'),mysteryDaily=require('./mystery-wrestler-daily.json'),{buildBank:buildMysteryBank}=require('./mystery-wrestler-bank');
+test('Mystery Wrestler daily schedule is fixed, UTC dated and does not expose future puzzles',()=>{
+ assert.equal(MysteryWrestler.validate(mysteryDaily).length,40);
+ assert.equal(MysteryWrestler.today(new Date('2026-12-10T23:59:59Z')),'2026-12-10');
+ assert.equal(MysteryWrestler.today(new Date('2026-12-11T00:00:00Z')),'2026-12-11');
+ const day=MysteryWrestler.daily(mysteryDaily,'2026-12-10','2026-12-11');
+ assert.equal(day.number,1);assert.equal(day.puzzle.id,'daily-v1-jeyuso');
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-11','2026-12-11').number,2);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-12','2026-12-11'),null);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-09','2026-12-11'),null);
+ assert.equal(MysteryWrestler.dayNumber('2026-12-32'),null);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2027-01-19','2027-01-19').puzzle.id,day.puzzle.id);
+});
+test('Mystery Wrestler accepts aliases and ignores repeated or empty guesses; skips consume attempts',()=>{
+ const p=mysteryDaily.find(q=>q.aliases.length>0),c={mode:'daily',day:'2026-12-10',number:1,puzzle:p};
+ let s=MysteryWrestler.initial(c);
+ assert.equal(MysteryWrestler.move(s,' '),s);
+ s=MysteryWrestler.move(s,'Wrong Person');assert.equal(s.moves.length,1);
+ assert.equal(MysteryWrestler.move(s,'wrong-person'),s);
+ s=MysteryWrestler.move(s,null);assert.equal(s.moves.length,2);
+ s=MysteryWrestler.move(s,p.aliases[0].toUpperCase());assert.equal(s.outcome,'solved');
+ assert.equal(MysteryWrestler.move(s,null),s);
+ const share=MysteryWrestler.share(s,'https://example.com');assert.match(share,/⬛⬜🟩/);assert.match(share,/3\/5/);assert.ok(!share.includes(p.name));
+ let failed=MysteryWrestler.initial(c);for(let i=0;i<5;i++)failed=MysteryWrestler.move(failed,null);
+ assert.equal(failed.outcome,'failed');assert.match(MysteryWrestler.share(failed),/X\/5/);
+});
+test('Mystery Wrestler restores daily progress without letting random attempts overwrite it',()=>{
+ const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+ const c=MysteryWrestler.daily(mysteryDaily,'2026-12-10','2026-12-10');
+ const s=MysteryWrestler.move(MysteryWrestler.initial(c),null);MysteryWrestler.save(storage,s);
+ const random=MysteryWrestler.random(mysteryDaily,[c.puzzle],()=>0);
+ assert.ok(random&&random.puzzle.id!==c.puzzle.id);
+ MysteryWrestler.save(storage,MysteryWrestler.move(MysteryWrestler.initial(random),null));
+ assert.deepEqual(MysteryWrestler.restore(storage,c),s);
+ const win=MysteryWrestler.move(s,c.puzzle.name);MysteryWrestler.save(storage,win);
+ assert.equal(MysteryWrestler.restore(storage,c).outcome,'solved');
+ values.set(MysteryWrestler.key(c),JSON.stringify({id:c.puzzle.id,moves:[c.puzzle.name,null]}));
+ assert.equal(MysteryWrestler.restore(storage,c).moves.length,0);
+});
+test('Mystery Wrestler generated clues use opposing matches and refuse shared ambiguous aliases',()=>{
+ const fixture={matches:[{...m,id:'1',date:'2020-01-01',sides:[['Alpha','Beta'],['Gamma']]},{...m,id:'2',date:'2021-02-01',sides:[['Alpha'],['Delta']]}],aliases:{Alpha:['Shared Name','Old Alpha'],Beta:['Shared Name']}};
+ const g=build(fixture),bank=buildMysteryBank(g,[['Alpha','Old Alpha'],['Beta'],['Gamma'],['Delta']]);
+ const a=bank.find(q=>q.name==='Alpha');assert.ok(a);assert.ok(a.aliases.includes('Old Alpha'));assert.ok(!a.aliases.includes('Shared Name'));
+ assert.equal(a.clues.length,5);
+ for(const q of bank)for(const evidence of q.evidence)assert.ok(evidence.sides.some(side=>side.includes(q.name)));
+ assert.ok(bank.every(q=>!q.aliases.includes('Shared Name')));
+ assert.deepEqual(buildMysteryBank(g,[['Alpha','Old Alpha'],['Beta'],['Gamma'],['Delta']]),bank);
+});
+test('Mystery Wrestler fixed bank contains no exact answer in its clue text',()=>{
+ for(const q of mysteryDaily)for(const c of q.clues){
+  const text=MysteryWrestler.normalize(c.text);
+  for(const name of [q.name,...q.aliases]){const key=MysteryWrestler.normalize(name);if(key.length>=4)assert.ok(!text.includes(key),'Answer leaked: '+q.id);}
+ }
+});
