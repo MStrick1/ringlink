@@ -67,6 +67,23 @@ def corroborating_sides(d, parts, outcomes, individuals):
             continue
         yield sides
 
+def mystery_debut_years(individuals, identity, names, used, earliest):
+    """Explicit source debut metadata only; never infer debut from a witness.
+    Conflicting or impossible dates are omitted, not resolved by picking the earliest.
+    """
+    candidates=defaultdict(set)
+    for i,r in individuals.items():
+        root=identity.get(i)
+        if root not in used:
+            continue
+        for field in ("debut_date","debut_year","debut"):
+            value=r.get(field,"")
+            match=re.fullmatch(r"(\d{4})(?:-\d{2}(?:-\d{2})?)?",value)
+            if match and 1800<=int(match[1])<=2100:
+                candidates[root].add(int(match[1]))
+    return {names[i]:next(iter(years)) for i,years in sorted(candidates.items())
+            if len(years)==1 and i in earliest and next(iter(years))<=earliest[i]}
+
 def convert(d, diagnostics=None):
     d = Path(d)
     report = Counter()
@@ -119,6 +136,7 @@ def convert(d, diagnostics=None):
         "unresolvedExamples":list(unresolved_groups.values())[:30]}, ensure_ascii=False), flush=True)
     coverage = CoverageAudit(individuals, individual_aliases, identity, names) if diagnostics is not None else None
     seen, used, witnesses = set(), set(), []
+    earliest = {}
     for m in rows(d,"matches"):
         report["sourceMatches"] += 1
         mid = m["id"]
@@ -202,6 +220,10 @@ def convert(d, diagnostics=None):
             observe("missingEventMetadata")
             continue
         event,date,promo,eid = e
+        if re.match(r"^\d{4}(?:$|[-/.])",date):
+            year=int(date[:4])
+            for i in ids:
+                earliest[i]=min(earliest.get(i,year),year)
         pairs = {tuple(sorted((a,b))) for j,side in enumerate(sides) for other in sides[j+1:] for a in side for b in other}
         report["qualifyingMatches"] += 1
         if has_group:
@@ -222,7 +244,9 @@ def convert(d, diagnostics=None):
             coverage.observe(mid, "", "", raw, "orphanParticipantGroup")
         diagnostics.update(coverage.report())
     report.update({"witnessMatches":len(witnesses),"opponentPairs":len(seen),"wrestlers":len(used),"orphanParticipantGroups":len(parts)})
-    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True}}
+    debut_years=mystery_debut_years(individuals,identity,names,used,earliest)
+    report["mysteryExplicitDebutYears"]=len(debut_years)
+    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True,"mysteryDebutYears":debut_years}}
 
 def main():
     p=argparse.ArgumentParser()
