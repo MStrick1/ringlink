@@ -361,3 +361,41 @@ class ImportTests(unittest.TestCase):
         mapping,_,_,audit=reconcile(records,{"1":["The Butcher (Andy Williams)"],"2":["Brutus Beefcake"]},bouts)
         self.assertNotEqual(mapping["1"],mapping["2"])
         self.assertGreater(audit["identityMetadataConflicts"],0)
+
+
+    def test_reused_names_block_weak_identity_merges(self):
+        from wrestler_identities import reconcile
+        records={"1":{"ring_name":"Tiger Mask"},"2":{"ring_name":"Tiger Mask (c)"},
+                 "3":{"ring_name":"Former Gimmick"},"4":{"ring_name":"Black Tiger"},
+                 "5":{"ring_name":"Black Tiger","cagematch_id":"55"},"6":{"ring_name":"Known Person","cagematch_id":"55"},
+                 **{str(i):{"ring_name":"Opponent "+str(i)} for i in range(10,13)}}
+        bouts=[[(i,"1",""),(str(j),"2","")] for i in ("1","2","3","4") for j in range(10,13)]
+        aliases={"3":["Black Tiger"],"4":["Former Gimmick"]}
+        details={}
+        mapping,_,_,counts=reconcile(records,aliases,bouts,details=details)
+        self.assertNotEqual(mapping["1"],mapping["2"])
+        self.assertNotEqual(mapping["3"],mapping["4"])
+        self.assertEqual(mapping["5"],mapping["6"])
+        self.assertGreater(counts["identityReusedNameBlocks"],0)
+        self.assertTrue(any("reused ring name" in r["reason"] for r in details["conflicts"]))
+
+    def test_reused_name_audit_finds_single_source_id_across_eras_and_alias_claims(self):
+        from reused_name_audit import audit_reused_names, canonical_review
+        records={"1":{"ring_name":"Tiger Mask"},"2":{"ring_name":"Other Gimmick"},
+                 "3":{"ring_name":"Tiger Mask, Partner"},"4":{"ring_name":"Opponent"}}
+        aliases={"2":["Tiger Mask"]}
+        parts={"1":[("1","1",""),("4","2","")],"2":[("1","1",""),("4","2","")],
+               "3":[("3","1",""),("4","2","")]}
+        events={"1":("Old event","1982-01-01","NJPW",""),"2":("New event","2022-01-01","NJPW",""),
+                "3":("Team event","2022-02-01","NJPW","")}
+        matches=[{"id":i,"event_id":i} for i in parts]
+        report=audit_reused_names(records,aliases,parts,matches,events)
+        rows=report["tigermask"]["sourceRows"]
+        self.assertEqual([r["sourceId"] for r in rows],["1","2","3"])
+        self.assertEqual(rows[0]["sourceMatches"],2)
+        self.assertEqual((rows[0]["firstYear"],rows[0]["lastYear"]),(1982,2022))
+        self.assertEqual(len(rows[0]["promotionDecades"]),2)
+        self.assertEqual(rows[1]["evidence"],["alias claim"])
+        self.assertEqual(rows[2]["evidence"],["composite member"])
+        self.assertTrue(report["tigermask"]["requiresOccurrenceReview"])
+        self.assertEqual(canonical_review(report,{"1":"1"},{"1":"Tiger Mask"})["tigermask"][0]["canonical"],"Tiger Mask")

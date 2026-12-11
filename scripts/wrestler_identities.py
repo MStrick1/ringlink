@@ -37,6 +37,13 @@ def clean_name(name):
 def key(s):
     return "".join(c for c in unicodedata.normalize("NFKD", s).casefold() if c.isalnum())
 
+# Shared characters are not identities. Exact normalized bare names only;
+# numbered or otherwise disambiguated incarnations are not collapsed here.
+REUSED_NAMES = ("The Butcher", "Butcher", "Tiger Mask", "Black Tiger", "Sin Cara",
+                "Doink the Clown", "Doink", "Suicide", "La Parka", "The Patriot",
+                "Patriot", "The Destroyer", "Destroyer", "Mistico", "Rey Mysterio")
+REUSED_KEYS = {key(n) for n in REUSED_NAMES}
+
 def reconcile(records, aliases_by_id, participant_groups, verified_sides=None, details=None):
     """Return source-ID -> representative ID, display labels, aliases, and audit counters."""
     names = {i: clean_name(r["ring_name"]) or r["ring_name"] for i,r in records.items()}
@@ -102,6 +109,13 @@ def reconcile(records, aliases_by_id, participant_groups, verified_sides=None, d
             audit["identityMetadataConflicts"] += 1
             note("conflicts",a,b,"conflicting profile, real name or birth date")
             return False
+        # An inherited character can share opponents and even reciprocal alias
+        # claims with a successor. Neither is sufficient for a known shared name.
+        if reason in {"identityHistoryMerges","identityReciprocalAliasMerges","identityChampionMerges"}:
+            if any(key(names[i]) in REUSED_KEYS for i in members[a] | members[b]):
+                audit["identityReusedNameBlocks"] += 1
+                note("conflicts",a,b,"reviewed reused ring name; stronger identity evidence required")
+                return False
         note("merges",a,b,reason)
         # Stable representative independent of set iteration.
         a,b = sorted((a,b))

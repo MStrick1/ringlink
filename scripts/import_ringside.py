@@ -7,6 +7,7 @@ from coverage_audit import CoverageAudit
 from recover_sides import recover
 from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
 from contextual_identities import separate
+from reused_name_audit import audit_reused_names, canonical_review
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -87,6 +88,9 @@ def convert(d, diagnostics=None):
         if outcome:
             outcomes[mid][wid] = outcome
     print("RingLink source participant result labels:", json.dumps(dict(outcome_counts), sort_keys=True), flush=True)
+    reused_report = audit_reused_names(records,aliases_by_id,parts,rows(d,"matches"),events) if diagnostics is not None else None
+    if reused_report is not None:
+        print("RingLink reused ring name source audit:",json.dumps(reused_report,ensure_ascii=False),flush=True)
     context_counts=separate(records,aliases_by_id,parts,outcomes,rows(d,"matches"),events)
     report.update(context_counts)
     print("RingLink reviewed contextual identity corrections:",json.dumps(dict(context_counts),sort_keys=True),flush=True)
@@ -99,6 +103,8 @@ def convert(d, diagnostics=None):
     identity,names,aliases,audit = reconcile(individuals,individual_aliases,parts.values(),
         verified_sides=corroborating_sides(d,parts,outcomes,individuals),details=identity_details)
     report.update(audit)
+    if reused_report is not None:
+        print("RingLink reused ring name canonical audit:",json.dumps(canonical_review(reused_report,identity,names),ensure_ascii=False),flush=True)
     if identity_details is not None:
         print("RingLink alias identity audit:", json.dumps({"counts":dict(audit),
             **{bucket:{"total":len(entries),"examples":entries[:50]} for bucket,entries in identity_details.items()}},

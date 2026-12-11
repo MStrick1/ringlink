@@ -435,3 +435,18 @@ test('statistics and explorer dialogs retain persistent close controls and ranki
  assert.match(html,/profileDialog'\)\.scrollTop=0/);
  assert.match(html,/id="profileSearchToggle" class="utility" hidden/);
 });
+
+
+test('incorrectly merged wrestler report identifies existing combined profile and requires a description',()=>{
+ const g=build({matches:[{...m,sides:[['Tiger Mask [Ringside 42]'],['Opponent']]}],aliases:{'Tiger Mask [Ringside 42]':['Tiger Mask']}});
+ const fields={issue_type:'incorrectly-merged',wrestler:'Tiger Mask',merge_with:'Opponent',details:'Two performers under one mask; compare 1982 and 2022 matches.'};
+ const p=DatabaseReports.prepare(fields,g,{origin:'bundled',version:'archive/hash.bin',location:'wrestler-profile',match:{...m,id:'ringside-7'}});
+ assert.equal(p.wrestler,'Tiger Mask [Ringside 42]');assert.equal(p.wrestler_source_id,'42');
+ assert.equal(p.issue_type,'incorrectly-merged');assert.equal(p.merge_with,'');assert.equal(p.merge_source_id,'');
+ assert.equal(p.match_id,'ringside-7');assert.equal(p.archive_version,'archive/hash.bin');
+ assert.throws(()=>DatabaseReports.prepare({...fields,details:''},g),/describe/);
+ assert.throws(()=>DatabaseReports.prepare({...fields,wrestler:'Missing'},g),/combined wrestler/);
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.match(html,/<option value="incorrectly-merged">Incorrectly merged wrestlers/);
+ assert.match(html,/Which people were incorrectly combined/);
+});
