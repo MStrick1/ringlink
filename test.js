@@ -569,7 +569,31 @@ test('Mystery Wrestler never presents witness years as a career span or debut',(
  for(const q of mysteryDaily){assert.ok(q.clues.every(c=>c.label!=='Recorded era'&&!/retained records span|retained match record for me/i.test(c.text)));}
  const page=mysteryDaily.find(q=>q.id==='daily-v1-hangmanadampage');
  assert.equal(page.clues[0].text,'I made my in-ring debut in 2008.');
- assert.match(page.clues[1].text,/Ring of Honor/);
- assert.equal(page.references.length,2);
+ assert.match(page.clues[1].text,/ROH/);
+ assert.ok(page.references.length>=2);
  assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-11','2026-12-11').puzzle.id,page.id);
+});
+
+
+const MysteryCareerClues=require('./mystery-career-clues');
+test('Mystery Wrestler includes all known major promotions, normalizing aliases and never truncating to three',()=>{
+ assert.deepEqual(MysteryCareerClues.promotions(['WWF','WWE','NXT','AEW','ROH','New Japan Pro Wrestling','PWG','Impact Wrestling','local indy']),['WWE','AEW','ROH','NJPW','TNA','PWG']);
+ const q=mysteryDaily.find(q=>q.id==='daily-v1-hangmanadampage');
+ assert.match(q.clues[1].text,/NJPW/);assert.match(q.clues[1].text,/PWG/);assert.match(q.clues[1].text,/ROH/);
+ assert.equal(q.clues[2].label,'Match stipulation');assert.match(q.clues[2].text,/Texas Death Match/);
+});
+test('Mystery Wrestler excludes routine match formats and recognizes special stipulation spelling variants',()=>{
+ for(const k of ['singles','tag team','six man tag','triple threat','no dq','hardcore','handicap'])assert.equal(MysteryCareerClues.special(k),null);
+ for(const [k,v] of [['singles (Texas Deathmatch)','Texas Death Match'],['elimination_chamber','Elimination Chamber'],['Blood and Guts','Blood & Guts'],['hell-in-a-cell','Hell in a Cell']])assert.equal(MysteryCareerClues.special(k),v);
+ assert.ok(mysteryDaily.every(q=>q.clues[2].label!=='Match type'));
+});
+test('Mystery Wrestler enriches fixed and random clues from career-only appearances',()=>{
+ const g=build({matches:[{...m,id:'1',date:'2020-01-01',promotion:'AEW',sides:[['Alpha'],['Beta']]}]});
+ const careers={Alpha:{promotions:['NJPW','ROH','PWG','AEW'],stipulations:[{...m,event:'Special',kind:'Texas death match',promotion:'AEW'}]}};
+ const q=buildMysteryBank(g,[['Alpha'],['Beta']],{careers}).find(q=>q.name==='Alpha');
+ assert.match(q.clues[1].text,/AEW, ROH, NJPW, PWG/);assert.match(q.clues[2].text,/Texas Death Match/);
+ assert.ok(q.references.some(r=>r.label.includes('Special')));
+ const old=buildMysteryBank(g,[['Alpha'],['Beta']]).find(q=>q.name==='Alpha');
+ assert.equal(old.clues[2].label,'Match date');
+ const fixed=MysteryCareerClues.enrichDaily([old],g,careers)[0];assert.equal(fixed.id,old.id);assert.deepEqual(fixed.aliases,old.aliases);assert.deepEqual(fixed.clues[2],q.clues[2]);
 });
