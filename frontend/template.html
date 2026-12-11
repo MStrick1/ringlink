@@ -57,7 +57,8 @@ main{max-width:760px;padding-top:24px}header{padding-bottom:14px;align-items:cen
   <p class="small">Suggest a correction. Reports are reviewed before any database changes are made. No account needed.</p>
   <label for="reportType">Issue type</label>
   <select id="reportType" name="issue_type" required>
-   <option value="duplicate">Duplicate wrestler</option>
+   <option value="duplicate">Duplicate wrestler (same person)</option>
+   <option value="incorrectly-merged">Incorrectly merged wrestlers (different people)</option>
    <option value="incorrect-name">Incorrect wrestler name</option>
    <option value="missing-alias">Missing ring name or alias</option>
    <option value="incorrect-match">Incorrect match information</option>
@@ -406,11 +407,12 @@ function reportButton(text,label,action){
  const b=make('button',text,'report-flag');b.type='button';b.setAttribute('aria-label',label);b.title=label;b.onclick=action;return b;
 }
 function reportTypeChanged(){
- const duplicate=$('reportType').value==='duplicate';
+ const duplicate=$('reportType').value==='duplicate',split=$('reportType').value==='incorrectly-merged';
  $('mergeFields').hidden=!duplicate;$('reportMerge').disabled=!duplicate;$('reportMerge').required=duplicate;
- $('reportWrestler').required=duplicate||['incorrect-name','missing-alias'].includes($('reportType').value);
+ $('reportWrestler').required=duplicate||split||['incorrect-name','missing-alias'].includes($('reportType').value);
  $('reportDetails').required=!duplicate;
- $('reportDetailsLabel').textContent=duplicate?'Additional details (optional)':'What needs correcting?';
+ $('reportDetailsLabel').textContent=duplicate?'Additional details (optional)':split?'Which people were incorrectly combined?':'What needs correcting?';
+ $('reportDetails').placeholder=split?'List the different wrestlers, their ring names, promotions or match dates. Include source links if possible.':'What should we correct? Include a source link if possible.';
  if(!duplicate){$('reportMerge').value='';closeAutocomplete('reportMerge');}
 }
 function openReport(ctx={}){
