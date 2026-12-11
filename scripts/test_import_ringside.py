@@ -316,3 +316,48 @@ class ImportTests(unittest.TestCase):
             outcomes={"2":{"1":"win","2":"win","3":"loss","4":"loss"}}
             result=list(corroborating_sides(d,parts,outcomes,{str(i):{} for i in range(1,5)}))
             self.assertEqual(result,[[["1","2"],["3","4"]],[["1","2"],["3","4"]]])
+
+
+    def test_reused_butcher_source_id_is_split_before_graph_construction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                fields=TABLES[table] | ({"result"} if table=="match_participants" else set())
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=sorted(fields))
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(
+                ["The Butcher","Hulk Hogan","MJF","Brutus Beefcake","The Butcher, Matt Menard","Matt Menard","Adam Cole","Unknown Opponent"],1)])
+            write("wrestler_aliases",[{"wrestler_id":"1","alias":"Andy Williams"},{"wrestler_id":"1","alias":"Ed Leslie"}])
+            write("promotions",[{"id":"1","abbreviation":"WCW"},{"id":"2","abbreviation":"AEW"},{"id":"3","abbreviation":"TEST"}])
+            dates=["1994-11-16","2023-07-05","1990-01-01","2023-07-05","2005-01-01"]
+            write("events",[{"id":str(i),"name":"Event "+str(i),"date":day,"promotion_id":p,"cagematch_id":str(i)}
+                for i,(day,p) in enumerate(zip(dates,["1","2","3","2","3"]),1)])
+            write("matches",[{"id":str(i),"event_id":str(i),"match_type":"tag_team" if i==4 else "singles","stipulation":""} for i in range(1,6)])
+            bouts=[[(1,"1"),(2,"2")],[(1,"1"),(3,"2")],[(4,"1"),(8,"2")],
+                   [(5,"1"),(3,"2"),(7,"2")],[(1,"1"),(8,"2")]]
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(w),"team_number":t,"entry_order":""}
+                  for i,g in enumerate(bouts,1) for w,t in g])
+            a=convert(d);r=a["meta"]["importReport"]
+            self.assertEqual(r["contextWCWOccurrences"],1)
+            self.assertEqual(r["contextAEWOccurrences"],2)
+            self.assertEqual(r["contextUnresolvedOccurrences"],1)
+            self.assertEqual(r["qualifyingMatches"],4)
+            self.assertEqual(a["matches"][0]["sides"],[["Brutus Beefcake"],["Hulk Hogan"]])
+            self.assertEqual(a["matches"][1]["sides"],[["The Butcher (Andy Williams)"],["MJF"]])
+            self.assertEqual(a["matches"][2]["sides"],[["Brutus Beefcake"],["Unknown Opponent"]])
+            self.assertEqual(a["matches"][3]["sides"],[["The Butcher (Andy Williams)","Matt Menard"],["MJF","Adam Cole"]])
+            self.assertIn("The Butcher",a["aliases"]["Brutus Beefcake"])
+            self.assertIn("The Butcher",a["aliases"]["The Butcher (Andy Williams)"])
+            self.assertNotIn("Andy Williams",a["aliases"]["Brutus Beefcake"])
+
+    def test_context_split_blocks_merges_even_with_shared_opponents(self):
+        from wrestler_identities import reconcile
+        records={"1":{"ring_name":"Brutus Beefcake","identity_partition":"old"},
+                 "2":{"ring_name":"The Butcher (Andy Williams)","identity_partition":"new"},
+                 **{str(i):{"ring_name":"Opponent "+str(i)} for i in range(3,6)}}
+        bouts=[[(i,"1",""),(str(j),"2","")] for i in ("1","2") for j in range(3,6)]
+        mapping,_,_,audit=reconcile(records,{"1":["The Butcher (Andy Williams)"],"2":["Brutus Beefcake"]},bouts)
+        self.assertNotEqual(mapping["1"],mapping["2"])
+        self.assertGreater(audit["identityMetadataConflicts"],0)
