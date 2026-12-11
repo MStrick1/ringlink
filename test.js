@@ -473,3 +473,30 @@ test('Plot Twist rejects duplicate or invalid question data',()=>{
  assert.throws(()=>PlotTwist.validate(plotBank.slice(0,4)),/Not enough/);
  assert.throws(()=>PlotTwist.validate([{...plotBank[0],choices:['a','b','c','d']},...plotBank.slice(1)]),/Invalid reviewed question/);
 });
+
+
+const NeverSayNever=require('./never-say-never'),{buildBank:neverBank}=require('./never-say-never-bank');
+test('Never Say Never bank uses only valid direct opposing-side edges as positives',()=>{
+ const g=build({matches:[{...m,sides:[['Alpha','Beta'],['Gamma','Delta']]},{...m,sides:[['Alpha'],['Epsilon']]},{...m,sides:[['Beta'],['Epsilon']]},{...m,kind:'Royal Rumble',sides:[['Gamma'],['Delta']]}]});
+ const names=g.roster.map(n=>[n]),bank=neverBank(g,names,'fixture');
+ assert.equal(bank.archiveHash,'fixture');assert.ok(bank.questions.some(q=>q.documented));assert.ok(bank.questions.some(q=>!q.documented));
+ for(const q of bank.questions)assert.equal(q.documented,g.edges(...q.pair).length>0);
+ assert.equal(bank.questions.find(q=>q.pair.join('/')==='Alpha/Beta').documented,false);
+ assert.equal(bank.questions.find(q=>q.pair.join('/')==='Delta/Gamma').documented,false);
+ assert.deepEqual(neverBank(g,names,'fixture'),bank);
+});
+test('Never Say Never rounds are unique, mixed and score only valid answers',()=>{
+ const g=build(require('./data.json')),bank=neverBank(g,require('./game-pairs').names,'starter');
+ let s=NeverSayNever.start(bank,()=>0.43);
+ assert.equal(s.rounds.length,10);assert.equal(new Set(s.rounds.map(q=>JSON.stringify(q.pair))).size,10);
+ assert.ok(s.rounds.some(q=>q.documented)&&s.rounds.some(q=>!q.documented));
+ assert.equal(NeverSayNever.answer(s,'yes'),s);assert.equal(NeverSayNever.result(s),null);
+ for(const [i,q] of s.rounds.entries())s=NeverSayNever.answer(s,i===2?!q.documented:q.documented);
+ assert.equal(NeverSayNever.score(s),9);assert.equal(NeverSayNever.answer(s,true),s);assert.match(NeverSayNever.result(s),/9\/10$/);
+ assert.equal(NeverSayNever.start({questions:bank.questions.filter(q=>q.documented)}),null);
+});
+test('Never Say Never refuses false evidence and duplicate reversed pairs',()=>{
+ const q={pair:['A','B'],documented:true,match:{...m,sides:[['A'],['B']]}};
+ assert.throws(()=>NeverSayNever.validate({questions:[{...q,match:{...m,sides:[['A','B'],['C']]}}]}),/opposing-side evidence/);
+ assert.throws(()=>NeverSayNever.validate({questions:[q,{...q,pair:['B','A']}]}),/Duplicate matchup/);
+});
