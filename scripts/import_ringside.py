@@ -137,6 +137,10 @@ def convert(d, diagnostics=None):
     coverage = CoverageAudit(individuals, individual_aliases, identity, names) if diagnostics is not None else None
     seen, used, witnesses = set(), set(), []
     earliest = {}
+    # Quiz appearance metadata is independent of opposing-side eligibility.
+    # Collect before filtering match types or dropping redundant witnesses.
+    career_promotions = defaultdict(dict)
+    career_stipulations = defaultdict(dict)
     for m in rows(d,"matches"):
         report["sourceMatches"] += 1
         mid = m["id"]
@@ -146,6 +150,28 @@ def convert(d, diagnostics=None):
         raw_outcomes = outcomes.pop(mid, {})
         has_group = any(i in composites for i,_,_ in raw)
         audit_raw, audit_outcomes = raw, raw_outcomes
+        event_meta=events.get(m["event_id"])
+        appearance_ids=[]
+        for wid,_,_ in raw:
+            if wid in identity:
+                appearance_ids.append(identity[wid])
+            elif wid in groups:
+                appearance_ids.extend(groups[wid])
+            else:
+                appearance_ids=[]
+                break
+        if event_meta and all(event_meta[:3]) and len(appearance_ids)>=2 and len(set(appearance_ids))==len(appearance_ids):
+            event_name,event_date,event_promo,event_id=event_meta
+            appearance_url="https://www.cagematch.net/?id=1&nr="+event_id if event_id.isdigit() and int(event_id)>0 else BASE+"/tree/"+REV
+            appearance_kind=k+(" ("+stip+")" if stip and stip!=k else "")
+            appearance={"event":event_name,"date":event_date,"promotion":event_promo,"kind":appearance_kind,"url":appearance_url}
+            # Positive attendance only, including Rumbles and other formats
+            # excluded from the connection graph. No inferred opposing sides.
+            if k or stip:
+                for i in appearance_ids:
+                    career_promotions[i].setdefault(event_promo,appearance)
+                    if re.search(r"texas|chamber|blood|guts|cell|war\s*games|rumble|ladder|tlc|collar|coffin|casket|buried|inferno|iron|standing|quit|lights\s*out|barbed|death|cage|tables|strap|falls\s*count|street\s*fight",appearance_kind,re.I):
+                        career_stipulations[i].setdefault(appearance_kind,appearance)
         def observe(decision, pairs=(), retained=False):
             if coverage is not None:
                 coverage.observe(mid, k, stip, audit_raw, decision, pairs, retained, audit_outcomes)
@@ -246,7 +272,10 @@ def convert(d, diagnostics=None):
     report.update({"witnessMatches":len(witnesses),"opponentPairs":len(seen),"wrestlers":len(used),"orphanParticipantGroups":len(parts)})
     debut_years=mystery_debut_years(individuals,identity,names,used,earliest)
     report["mysteryExplicitDebutYears"]=len(debut_years)
-    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True,"mysteryDebutYears":debut_years}}
+    careers={names[i]:{"promotions":sorted(career_promotions[i]),"promotionReferences":list(career_promotions[i].values()),
+                       "stipulations":list(career_stipulations[i].values())} for i in sorted(used)}
+    report["mysteryCareerAppearances"]=len(careers)
+    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True,"mysteryDebutYears":debut_years,"mysteryCareers":careers}}
 
 def main():
     p=argparse.ArgumentParser()

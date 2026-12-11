@@ -410,3 +410,29 @@ class ImportTests(unittest.TestCase):
         names={"1":"A","3":"B","4":"C","6":"D","7":"E"}
         earliest={i:2020 for i in names}
         self.assertEqual(mystery_debut_years(records,identity,names,set(names),earliest),{"A":2008})
+
+
+    def test_mystery_career_metadata_includes_rematches_and_excluded_formats(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=sorted(TABLES[table]))
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":str(i),"ring_name":n} for i,n in enumerate(["Alpha","Beta","Gamma"],1)])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":str(i),"abbreviation":n} for i,n in enumerate(["AEW","NJPW","ROH","PWG"],1)])
+            write("events",[{"id":str(i),"name":"Event "+str(i),"date":"2020-01-0"+str(i),"promotion_id":str(i),"cagematch_id":str(i)} for i in range(1,5)])
+            write("matches",[{"id":str(i),"event_id":str(i),"match_type":k,"stipulation":s}
+                for i,(k,s) in enumerate([("singles",""),("singles","Texas Death Match"),("royal rumble",""),("blood and guts","")],1)])
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(j),"team_number":str(j),"entry_order":""}
+                for i in range(1,5) for j in ([1,2,3] if i>=3 else [1,2])])
+            archive=convert(d)
+            self.assertEqual(len(archive["matches"]),1)
+            a=archive["meta"]["mysteryCareers"]["Alpha"]
+            self.assertEqual(a["promotions"],["AEW","NJPW","PWG","ROH"])
+            kinds=[m["kind"] for m in a["stipulations"]]
+            self.assertTrue(any("texas death match" in k for k in kinds))
+            self.assertIn("royal rumble",kinds)
+            self.assertIn("blood and guts",kinds)
