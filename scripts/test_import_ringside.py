@@ -436,3 +436,39 @@ class ImportTests(unittest.TestCase):
             self.assertTrue(any("texas death match" in k for k in kinds))
             self.assertIn("royal rumble",kinds)
             self.assertIn("blood and guts",kinds)
+
+
+    def test_explicit_event_brand_corrections_are_conservative(self):
+        from event_promotions import correct_event_promotions
+        events={"1":("WWE Friday Night SmackDown #1391","2026-04-17","AEW","1"),
+                "2":("AEW Dynamite #196","2023-07-05","WWE","2"),
+                "3":("WWE NXT #200","2020-01-01","NJPW","3"),
+                "4":("AEW x NJPW Forbidden Door","2024-06-30","AEW / NJPW","4"),
+                "5":("Revolution","2020-01-01","TEST","5"),
+                "6":("WWE Raw","2020-01-01","WWF","6"),
+                "7":("WWE Raw","2020-01-01","WWE / AAA","7")}
+        fixed,audit,examples=correct_event_promotions(events)
+        self.assertEqual([fixed[str(i)][2] for i in range(1,8)],
+                         ["WWE","AEW","NXT","AEW / NJPW","TEST","WWF","WWE / AAA"])
+        self.assertEqual(audit["eventPromotionCorrections"],3)
+        self.assertEqual(audit.get("eventPromotionReview",0),1)
+        self.assertEqual(examples[0]["sourcePromotion"],"AEW")
+
+    def test_event_brand_fix_applies_before_trivia_and_graph_import(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    writer=csv.DictWriter(f,fieldnames=sorted(TABLES[table]))
+                    writer.writeheader()
+                    writer.writerows(entries)
+            write("wrestlers",[{"id":"1","ring_name":"Alpha"},{"id":"2","ring_name":"Beta"}])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":"1","abbreviation":"AEW"}])
+            write("events",[{"id":"1","name":"WWE Friday Night SmackDown #1391","date":"2026-04-17","promotion_id":"1","cagematch_id":"123"}])
+            write("matches",[{"id":"1","event_id":"1","match_type":"singles","stipulation":""}])
+            write("match_participants",[{"match_id":"1","wrestler_id":i,"team_number":i,"entry_order":""} for i in ("1","2")])
+            a=convert(d)
+            self.assertEqual(a["matches"][0]["promotion"],"WWE")
+            self.assertEqual(a["meta"]["mysteryCareers"]["Alpha"]["promotions"],["WWE"])
+            self.assertEqual(a["meta"]["importReport"]["eventPromotionCorrections"],1)
