@@ -42,6 +42,10 @@
       {
         "type": "Added",
         "text": "Play Mystery Wrestler with five progressive career clues, alias-aware guesses, fixed daily puzzles and playable past dates, independently saved daily progress, random puzzles and spoiler-free results."
+      },
+      {
+        "type": "Fixed",
+        "text": "Correct misleading Mystery Wrestler era clues: use explicit debut years when supported, otherwise clearly describe a documented appearance. Correct Hangman Adam Page's opening career clues and keep daily answers and saved attempts intact."
       }
     ]
   },
