@@ -46,6 +46,10 @@
       {
         "type": "Fixed",
         "text": "Correct misleading Mystery Wrestler era clues: use explicit debut years when supported, otherwise clearly describe a documented appearance. Correct Hangman Adam Page's opening career clues and keep daily answers and saved attempts intact."
+      },
+      {
+        "type": "Improved",
+        "text": "Mystery Wrestler promotion clues now include all recognized major promotions in available career appearances, and match stipulation clues use distinctive formats only. Routine match types are replaced with other clues; Hangman’s NJPW, PWG and Texas Death Match history is included."
       }
     ]
   },
