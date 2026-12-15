@@ -451,7 +451,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual([fixed[str(i)][2] for i in range(1,8)],
                          ["WWE","AEW","NXT","AEW / NJPW","TEST","WWF","WWE / AAA"])
         self.assertEqual(audit["eventPromotionCorrections"],3)
-        self.assertEqual(audit.get("eventPromotionReview",0),1)
+        self.assertEqual(audit.get("eventPromotionReview",0),2)
         self.assertEqual(examples[0]["sourcePromotion"],"AEW")
 
     def test_event_brand_fix_applies_before_trivia_and_graph_import(self):
@@ -472,3 +472,32 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(a["matches"][0]["promotion"],"WWE")
             self.assertEqual(a["meta"]["mysteryCareers"]["Alpha"]["promotions"],["WWE"])
             self.assertEqual(a["meta"]["importReport"]["eventPromotionCorrections"],1)
+
+
+    def test_promotion_prefixes_cover_ppvs_house_shows_and_tournaments(self):
+        from event_promotions import correct_event_promotions, promotion_id_audit
+        events={
+            "1":("WWE Elimination Chamber 2026","2026-02-28","AEW","437043"),
+            "2":("WWE Live - Road To Bash In Berlin","2024-08-29","AEW","2"),
+            "3":("AEW Blood & Guts","2025-01-01","WWE","3"),
+            "4":("NJPW G1 Climax","2025-01-01","AEW","4"),
+            "5":("ROH Final Battle","2025-01-01","WWE","5"),
+            "6":("TNA Bound For Glory","2025-01-01","WWE","6"),
+            "7":("AEW x NJPW Forbidden Door","2025-01-01","WWE","7"),
+            "8":("Revolution","2026-01-01","AEW","8"),
+            "9":("WrestleMania 42","2026-04-18","AEW","9"),
+            "10":("WWE NXT TV Taping","2025-01-01","NXT","10"),
+            "11":("WWEish event","2026-01-01","AEW","11"),
+        }
+        fixed,audit,changes=correct_event_promotions(events)
+        self.assertEqual([fixed[str(i)][2] for i in range(1,12)],
+                         ["WWE","WWE","AEW","NJPW","ROH","TNA","WWE","AEW","WWE","NXT","AEW"])
+        self.assertEqual(audit["eventPromotionCorrections"],7)
+        self.assertEqual(audit["eventPromotionReview"],1)
+        self.assertEqual(audit["eventPromotionUnbranded"],2)
+        buckets=promotion_id_audit(events,{i:"10" if e[2]=="AEW" else "20" for i,e in events.items()},changes)
+        bucket=next(b for b in buckets if b["sourcePromotionId"]=="10" and b["year"]=="2026")
+        self.assertEqual(bucket["events"],4)
+        self.assertEqual(bucket["corrected"],2)
+        self.assertEqual(bucket["unbranded"],2)
+        self.assertEqual(bucket["expected"],{"WWE":2})
