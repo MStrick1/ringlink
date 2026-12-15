@@ -50,6 +50,15 @@ function special(value){
  return stipulations.find(([,re])=>re.test(v))?.[0]||null;
 }
 const supplements={
+ beckylynch:{
+  promotions:['WWE','SHIMMER'],
+  debut:2002,
+  disputedPromotions:['AEW'],
+  references:[
+   {label:'Rebecca Knox: 2002 debut and SHIMMER career',url:'https://www.thesmackdownhotel.com/wrestlers/becky-lynch'},
+   {label:'WWE: February 28, 2026 Elimination Chamber results',url:'https://www.wwe.com/shows/eliminationchamber/2026/results'}
+  ]
+ },
  shinsukenakamura:{
   promotions:['WWE','NJPW','NOAH','CMLL'],
   debut:2002,
@@ -109,7 +118,7 @@ function apply(q,career={},witnesses=q.evidence){
  if(s.debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+s.debut+'.'};
  if(p.length)clues[1]={label:'Promotions',text:'I have wrestled for '+p.join(', ')+'.'};
  if(chosen){
-  clues[2]={label:'Match stipulation',text:'I have competed in a '+chosen.label+'.'};
+  clues[2]={label:'Match stipulation',text:'I have competed in '+(/^[aeiou]/i.test(chosen.label)?'an ':'a ')+chosen.label+'.'};
   if(chosen.match?.url)refs.push({label:chosen.label+' · '+chosen.match.promotion+' · '+chosen.match.event+' ('+chosen.match.date+')',url:chosen.match.url});
  }else if(clues[2].label==='Match type'||clues[2].label==='Match stipulation'){
   clues[2]={label:'Match date',text:'One of my matches took place on '+q.evidence[0].date+'.'};

@@ -8,7 +8,7 @@ from recover_sides import recover
 from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
 from contextual_identities import separate
 from reused_name_audit import audit_reused_names, canonical_review
-from event_promotions import correct_event_promotions
+from event_promotions import correct_event_promotions, promotion_id_audit
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -94,12 +94,15 @@ def convert(d, diagnostics=None):
         if r["wrestler_id"] in records and r["alias"]:
             aliases_by_id[r["wrestler_id"]].append(r["alias"])
     promos = {r["id"]:r["abbreviation"] for r in rows(d,"promotions")}
-    events = {r["id"]:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for r in rows(d,"events")}
-    events,promotion_audit,promotion_examples=correct_event_promotions(events)
+    event_rows = {r["id"]:r for r in rows(d,"events")}
+    source_events = {i:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for i,r in event_rows.items()}
+    events,promotion_audit,promotion_examples=correct_event_promotions(source_events)
+    promotion_buckets=promotion_id_audit(source_events,{i:r["promotion_id"] for i,r in event_rows.items()},promotion_examples)
+    print("RingLink promotion ID/year audit:",json.dumps({"suspectBuckets":len(promotion_buckets),"examples":promotion_buckets[:40]},ensure_ascii=False),flush=True)
     report.update(promotion_audit)
     print("RingLink event promotion corrections:",json.dumps({"counts":dict(promotion_audit),"examples":promotion_examples[:100]},ensure_ascii=False),flush=True)
     if diagnostics is not None:
-        diagnostics["eventPromotionAudit"]={"counts":dict(promotion_audit),"events":promotion_examples}
+        diagnostics["eventPromotionAudit"]={"counts":dict(promotion_audit),"events":promotion_examples,"sourceIdYearBuckets":promotion_buckets}
     parts = defaultdict(list)
     outcomes = defaultdict(dict)
     outcome_counts = Counter()

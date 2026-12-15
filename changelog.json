@@ -58,6 +58,10 @@
       {
         "type": "Improved",
         "text": "Mystery Wrestler event clues identify the actual promotion or brand, including generic TV tapings, without duplicating existing event branding."
+      },
+      {
+        "type": "Fixed",
+        "text": "Validate promotion labels for branded events across the archive, including pay-per-views and tournaments, audit conflicting source promotion IDs by year, and correct Becky Lynch’s career clues and stipulation wording."
       }
     ]
   },
