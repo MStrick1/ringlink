@@ -626,3 +626,17 @@ test('Mystery Wrestler event clues include the actual promotion or brand, withou
  assert.equal(MysteryCareerClues.enrichDaily([q],g)[0].clues[3].text,q.clues[3].text);
  for(const fixed of mysteryDaily)assert.deepEqual(fixed.clues[3],MysteryCareerClues.eventClue(fixed.evidence[0]));
 });
+
+
+test('Mystery Wrestler Becky Lynch career clue rejects disputed AEW evidence and uses correct article',()=>{
+ const q=mysteryDaily.find(q=>q.name==='Becky Lynch');
+ const g=build({matches:q.evidence});
+ const careers={'Becky Lynch':{promotions:['WWE','AEW'],promotionReferences:[{...m,promotion:'AEW',event:'WWE Elimination Chamber 2026',date:'2026-02-28'}],stipulations:[{...m,promotion:'WWE',kind:'elimination chamber',event:'Elimination Chamber: Perth',date:'2024-02-24'}]}};
+ const updated=MysteryCareerClues.enrichDaily([q],g,careers)[0];
+ assert.equal(updated.clues[0].text,'I made my in-ring debut in 2002.');
+ assert.equal(updated.clues[1].text,'I have wrestled for WWE, SHIMMER.');
+ assert.equal(updated.clues[2].text,'I have competed in an Elimination Chamber.');
+ assert.ok(!updated.references.some(r=>r.label.startsWith('AEW ·')));
+ assert.ok(updated.references.some(r=>r.url==='https://www.wwe.com/shows/eliminationchamber/2026/results'));
+ assert.equal(updated.id,q.id);
+});
