@@ -640,3 +640,40 @@ test('Mystery Wrestler Becky Lynch career clue rejects disputed AEW evidence and
  assert.ok(updated.references.some(r=>r.url==='https://www.wwe.com/shows/eliminationchamber/2026/results'));
  assert.equal(updated.id,q.id);
 });
+
+
+const RingName=require('./ringname'),ringNameQuestions=require('./ringname-questions.json'),{auditBank: auditRingName}=require('./ringname-audit');
+test('RingName reviewed questions exclude shared gimmicks, title markers and duplicate clue names',()=>{
+ assert.equal(RingName.validate(ringNameQuestions).length,19);
+ const q=ringNameQuestions[0];
+ assert.throws(()=>RingName.validate([{...q,clues:['Diesel']},...ringNameQuestions.slice(1)]),/Invalid/);
+ assert.throws(()=>RingName.validate([{...q,clues:[q.name]},...ringNameQuestions.slice(1)]),/revealed answer/);
+ assert.throws(()=>RingName.validate([{...q,clues:[ringNameQuestions[1].clues[0]]},...ringNameQuestions.slice(1)]),/Shared ring name/);
+});
+test('RingName rejects revealed guesses, unlocks harder round clues and scores only distinct identities',()=>{
+ const q=ringNameQuestions[0],s={rounds:[q],index:0,moves:[],results:[]};
+ assert.equal(RingName.move(s,q.clues[0]),s);
+ const wrong=RingName.move(s,'Wrong wrestler');
+ assert.equal(RingName.revealed(wrong),2);
+ assert.equal(RingName.move(wrong,'wrong-wrestler'),wrong);
+ assert.equal(RingName.move(wrong,q.clues[1]),wrong);
+ const solved=RingName.move(wrong,q.name.toUpperCase());assert.equal(RingName.score(solved),1);
+ assert.equal(RingName.move(solved,null),solved);assert.match(RingName.share(solved),/1\/1$/);
+ const alt=RingName.move(s,q.clues[1]);assert.equal(RingName.score(alt),1);
+ let failed=s;for(let i=0;i<q.clues.length;i++)failed=RingName.move(failed,null);
+ assert.equal(RingName.score(failed),0);assert.match(RingName.share(failed),/0\/1$/);
+});
+test('RingName samples five distinct wrestlers and avoids replaying previous set',()=>{
+ let s=RingName.start(ringNameQuestions,()=>0.37);
+ assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
+ const first=s.rounds.map(q=>q.id);
+ assert.ok(RingName.start(ringNameQuestions,()=>0.37,first).rounds.every(q=>!first.includes(q.id)));
+ for(let i=0;i<5;i++){s=RingName.move(s,s.rounds[i].name);if(i<4)s=RingName.next(s);}
+ assert.equal(RingName.score(s),5);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n5/5');
+});
+test('RingName source audit flags conflicting identity claims without rewriting reviewed questions',()=>{
+ const q=ringNameQuestions[0],g=build({matches:[{...m,sides:[[q.name],['Other Wrestler']]}],aliases:{'Other Wrestler':[q.clues[0]]}});
+ const audit=auditRingName(g,ringNameQuestions);
+ assert.ok(audit.conflicts.some(c=>c.id===q.id&&c.name===q.clues[0]));
+ assert.equal(q.clues[0],'Christmas Creature');
+});

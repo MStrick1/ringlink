@@ -59,6 +59,12 @@ const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('
 const safeJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const mysteryPage=read('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
 fs.writeFileSync(path.join(__dirname,'dist/mystery-wrestler.html'),mysteryPage);
+const ringNameBank=require('./ringname-questions.json');
+require('./ringname').validate(ringNameBank);
+const ringNameAudit=require('./ringname-audit').auditBank(graph,ringNameBank);
+console.log('RingLink RingName alias audit:',JSON.stringify(ringNameAudit));
+const ringNamePage=read('frontend/ringname.html').replace('/*RINGNAME_CORE*/',()=>read('ringname.js')).replace('/*RINGNAME_BANK*/',()=>safeJSON(ringNameBank));
+fs.writeFileSync(path.join(__dirname,'dist/ringname.html'),ringNamePage);
 console.log('RingLink Mystery Wrestler bank:',JSON.stringify({daily:mysteryDaily.length,random:mysteryRandom.length,epoch:MysteryWrestler.epoch,bytes:Buffer.byteLength(mysteryPage)}));
 console.log('RingLink Never Say Never bank:',JSON.stringify({documented:neverBank.questions.filter(q=>q.documented).length,undocumented:neverBank.questions.filter(q=>!q.documented).length,bytes:Buffer.byteLength(neverPage)}));
 fs.writeFileSync(path.join(__dirname,'dist/config.js'),'window.RINGLINK_API_BASE='+JSON.stringify(base)+';\n');

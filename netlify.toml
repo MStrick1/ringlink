@@ -38,3 +38,8 @@
   for = "/mystery-wrestler.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/ringname.html"
+  [headers.values]
+    Cache-Control = "no-cache"
