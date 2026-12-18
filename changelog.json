@@ -41,6 +41,10 @@
       },
       {
         "type": "Added",
+        "text": "Play RingGrid, a 3×3 wrestling quiz matching two archive-backed categories per square. Fill the grid with distinct wrestlers, use nine guesses, check match references and share a spoiler-free result."
+      },
+      {
+        "type": "Added",
         "text": "Play Plot Twist, a standalone five-question wrestling storyline quiz inspired by reviewed alignment records, with shuffled choices, event references and spoiler-free score sharing."
       },
       {
