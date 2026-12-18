@@ -764,3 +764,74 @@ test('RingName source audit flags conflicting identity claims without rewriting 
  assert.equal(q.clues[0],'Christmas Creature');
 });
 
+
+const RingGrid=require('./ring-grid'),{buildBank:buildGrid,promotionAndSeries}=require('./ring-grid-bank');
+test('RingGrid generates only distinct, fully solvable 3×3 layouts from starter evidence',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:20});
+ assert.equal(bank.boards.length,20);assert.equal(RingGrid.validate(bank),bank);
+ assert.deepEqual(buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:20}),bank);
+ const model=RingGrid.prepare(bank);
+ for(const b of bank.boards){
+  const lists=Array.from({length:9},(_,i)=>RingGrid.choices(model,b,i)),solution=RingGrid.solution(lists);
+  assert.equal(new Set(solution).size,9);
+  for(const [i,id] of solution.entries())assert.ok(RingGrid.evidence(model,b,i,id).every(f=>f.record?.[0]));
+ }
+ assert.equal(RingGrid.solution(Array.from({length:9},()=>[0,1])),null);
+ assert.throws(()=>RingGrid.validate({...bank,boards:[...bank.boards,{...bank.boards[0],id:'duplicate'}]}),/Duplicate grid layout/);
+});
+test('RingGrid accepts aliases and enforces distinct answers, nine guesses and non-consuming invalid attempts',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:4}),model=RingGrid.prepare(bank),board=bank.boards[0];
+ assert.equal(model.resolve('Edge'),model.resolve('Adam Copeland'));
+ assert.equal(model.resolve('Adam Page'),model.resolve('Hangman Adam Page'));
+ assert.notEqual(model.resolve('Adam Page'),null);
+ assert.equal(model.resolve('Hollywood Hogan'),model.resolve('Hulk Hogan'));
+ assert.equal(model.resolve('not a wrestler'),null);
+ assert.ok(model.search('edge').includes(model.resolve('Adam Copeland')));
+ let state=RingGrid.start(board);const solution=RingGrid.solution(Array.from({length:9},(_,i)=>RingGrid.choices(model,board,i)));
+ assert.equal(RingGrid.guess(model,state,0,null).state,state);
+ const wrong=bank.roster.findIndex((_,id)=>!RingGrid.choices(model,board,0).includes(id));
+ let r=RingGrid.guess(model,state,0,wrong);assert.equal(r.status,'wrong');state=r.state;
+ assert.equal(RingGrid.guess(model,state,0,wrong).status,'repeat');
+ r=RingGrid.guess(model,state,0,solution[0]);assert.equal(r.status,'correct');state=r.state;
+ assert.equal(RingGrid.guess(model,state,1,solution[0]).status,'used');
+ assert.equal(RingGrid.guess(model,state,0,solution[1]).status,'filled');
+ for(let i=1;i<8;i++)state=RingGrid.guess(model,state,i,solution[i]).state;
+ assert.equal(RingGrid.done(state),true);assert.equal(RingGrid.score(state),8);assert.equal(state.attempts.length,9);
+ assert.equal(RingGrid.guess(model,state,8,solution[8]).state,state);
+ const share=RingGrid.share(state);assert.match(share,/8\/9 · 9\/9 guesses/);assert.ok(!share.includes(bank.roster[solution[0]][0]));
+ const saved={boardId:board.id,attempts:state.attempts.map(a=>({...a,correct:false})),ended:false};
+ assert.deepEqual(RingGrid.restore(model,saved),state);
+ assert.equal(RingGrid.restore(model,{...saved,attempts:[...state.attempts,{cell:8,id:solution[8]}]}),null);
+ assert.equal(RingGrid.restore(model,{...saved,boardId:'missing'}),null);
+ assert.ok(RingGrid.done(RingGrid.finish(RingGrid.start(board))));
+});
+test('RingGrid board rotation excludes used layouts until the pool is exhausted',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:5});
+ let history=[],last=null;
+ for(let i=0;i<6;i++){
+  const pick=RingGrid.chooseBoard(bank,history,()=>0);
+  assert.notEqual(pick.board.id,last);
+  if(i<5)assert.ok(!history.includes(pick.board.id));
+  history=pick.history;last=pick.board.id;
+ }
+ assert.equal(history.length,1);
+ assert.equal(RingGrid.chooseBoard({...bank,boards:[]}),null);
+});
+test('RingGrid promotion facts require corroborated branding and use event rather than generic promotion labels',()=>{
+ assert.deepEqual(promotionAndSeries({event:'AEW Dynamite',promotion:'AEW'}).promotions,['AEW']);
+ assert.deepEqual(promotionAndSeries({event:'AEW Dynamite',promotion:'WWE'}).promotions,[]);
+ assert.deepEqual(promotionAndSeries({event:'Unbranded TV Taping',promotion:'AEW'}).promotions,[]);
+ assert.deepEqual(promotionAndSeries({event:'WWE NXT TV',promotion:'NXT'}).promotions,['WWE']);
+ assert.deepEqual(promotionAndSeries({event:'WrestleMania 8',promotion:'WWE'}).series,['WrestleMania']);
+ assert.deepEqual(promotionAndSeries({event:'WrestleMania Backlash 2022',promotion:'WWE'}).series,[]);
+ assert.deepEqual(promotionAndSeries({event:'AEW x NJPW Forbidden Door',promotion:'AEW'}).promotions,[]);
+ assert.deepEqual(promotionAndSeries({event:'Starrcade 1985',promotion:'WCW',date:'1985-11-28'}).promotions,[]);
+});
+test('RingGrid does not count teammates, Rumbles or known disputed promotion claims as opponent facts',()=>{
+ const match={...m,event:'WWE WrestleMania 39',promotion:'WWE',kind:'tag team',sides:[['John Cena','Becky Lynch'],['Seth Rollins','Asuka']]};
+ const g=build({matches:[match,{...match,event:'AEW Dynamite',promotion:'AEW',kind:'singles',sides:[['Becky Lynch'],['John Cena']]},{...match,event:'WWE Royal Rumble',kind:'Royal Rumble',sides:[['John Cena'],['Other Wrestler']]}]});
+ // The bank can be empty on a tiny fixture, but graph evidence is still opposing-side only.
+ assert.equal(g.edges('John Cena','Becky Lynch').length,1);assert.ok(g.edges('Seth Rollins','Asuka').length===0);
+ assert.equal(g.resolve('Other Wrestler'),null);
+ const bank=buildGrid(g,{},'tiny');assert.equal(bank.boards.length,0);
+});
