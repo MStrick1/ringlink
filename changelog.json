@@ -41,7 +41,15 @@
       },
       {
         "type": "Added",
-        "text": "Play RingGrid, a 3×3 wrestling quiz matching two archive-backed categories per square. Fill the grid with distinct wrestlers, use nine guesses, check match references and share a spoiler-free result."
+        "text": "Play RingGrid, a 3×3 wrestling quiz matching two archive-backed categories per square. Fill the grid with distinct wrestlers, check match references and share a spoiler-free result."
+      },
+      {
+        "type": "Improved",
+        "text": "Choose RingGrid difficulty: Standard (12 guesses), Casual (15), or Hardcore (9), with saved settings and difficulty-aware scores."
+      },
+      {
+        "type": "Fixed",
+        "text": "Preserve RingGrid event, decade and branded promotion appearances from rematches omitted by the connection graph. Accept Hangman Adam Page at Full Gear with official results and clarify that missing archive evidence does not establish that a match never happened."
       },
       {
         "type": "Added",
