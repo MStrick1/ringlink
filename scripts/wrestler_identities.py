@@ -9,6 +9,9 @@ REVIEWED = [("Kane", {"4148", "5244"})]
 # Distinctive ring names and known variations, including user-reported duplicates.
 # Exact normalized names only; never match a substring or generic nickname.
 CANONICAL_NAMES = [
+    # Reviewed distinct in-ring aliases; both occur as separate source profiles.
+    # https://www.wwe.com/index.php/superstars/hulkhogan
+    ("Hulk Hogan", ["Hulk Hogan", "Hollywood Hogan", "Hollywood Hulk Hogan"]),
     ("AJ Styles", ["AJ Styles"]),
     ("AJ Lee", ["AJ Lee"]),
     ("AR Fox", ["AR Fox"]),
@@ -252,3 +255,4 @@ def reconcile(records, aliases_by_id, participant_groups, verified_sides=None, d
     audit["identityMerges"]=len(names)-len(groups)
     audit["unresolvedNameCollisions"]=sum(1 for v in collisions.values() if v>1)
     return mapping,labels,all_aliases,audit
+

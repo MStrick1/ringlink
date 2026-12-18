@@ -50,6 +50,15 @@ function special(value){
  return stipulations.find(([,re])=>re.test(v))?.[0]||null;
 }
 const supplements={
+ hulkhogan:{
+  promotions:['WWE','WCW','NJPW','TNA','AWA'],
+  debut:1977,
+  references:[
+   {label:'Hulk Hogan: 1977 debut and AWA, WWF, WCW, NJPW and TNA career',url:'https://wrestlingdb.org/wrestlers/hulk-hogan/'},
+   {label:'WCW World Championship history',url:'https://www.wwe.com/titlehistory/wcw-world-championship'},
+   {label:'Hulk Hogan career and promotion history',url:'https://www.thesmackdownhotel.com/wrestlers/hulk-hogan'}
+  ]
+ },
  beckylynch:{
   promotions:['WWE','SHIMMER'],
   debut:2002,
@@ -86,7 +95,21 @@ const supplements={
 // Keep the event's actual brand (NXT, WWF, etc.), rather than the
 // normalized career-promotion label. Recognize existing leading branding
 // at a word boundary so, for example, DEFY 50 doesn't become DEFY DEFY 50.
+// Preserve the canonical promotion family in the graph, but display the
+// name in use at the time of a documented event. Do not infer branding for
+// incomplete dates at the 1979/2002 transition, or change NXT/joint events.
+// https://corporate.wwe.com/about/news/2002/05-06-2002
+function historicalEvent(match){
+ const promotion=String(match.promotion||'').trim(),event=String(match.event||'').trim(),date=String(match.date||'');
+ if(!/^(?:wwe|wwf|worldwrestlingentertainment|worldwrestlingfederation)$/i.test(normalize(promotion)))return match;
+ const year=Number(date.slice(0,4));
+ if(!/^\d{4}(?:$|[-/.])/.test(date)||year<1980||year>2002)return match;
+ if(year===2002&&!/^2002-\d{2}-\d{2}$/.test(date))return match;
+ if(year===2002&&date>='2002-05-06')return match;
+ return {...match,promotion:'WWF',event:event.replace(/^(?:World Wrestling Entertainment|WWE)(?=$|[\s:#/+-])/i,'WWF')};
+}
 function eventClue(match){
+ match=historicalEvent(match);
  const promotion=String(match.promotion||'').trim(),event=String(match.event||'').trim();
  const tokens=value=>String(value).normalize('NFKD').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
  const prefix=(a,b)=>a.length>0&&a.every((v,i)=>v===b[i]);
@@ -107,34 +130,63 @@ function eventClue(match){
 function supplement(q){return [q.name,...q.aliases].map(normalize).map(k=>supplements[k]).find(Boolean)||{};}
 function apply(q,career={},witnesses=q.evidence){
  const s=supplement(q),refs=[...(q.references||[]),...(s.references||[])],leaks=v=>[q.name,...q.aliases].map(normalize).some(k=>k.length>=4&&normalize(v).includes(k));
- const raw=[...witnesses.map(m=>m.promotion),...(career.promotions||[]),...(s.promotions||[])];
+ const raw=[...q.evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...(career.promotions||[]),...(s.promotions||[])];
  const disputed=new Set(s.disputedPromotions||[]);
  const p=promotions(raw).filter(n=>!leaks(n)&&!disputed.has(n));
  const candidates=[...witnesses,...(career.stipulations||[])].map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
  candidates.sort((a,b)=>stipulations.findIndex(x=>x[0]===a.label)-stipulations.findIndex(x=>x[0]===b.label)||String(a.match.date).localeCompare(String(b.match.date)));
  const chosen=s.stipulation?{label:s.stipulation}:candidates[0];
  const clues=q.clues.map(c=>({...c}));
- clues[3]=eventClue(q.evidence[0]);
+ const evidence=q.evidence.map(historicalEvent);
+ clues[3]=eventClue(evidence[0]);
+ const appearances=[...q.evidence,...witnesses,...(career.promotionReferences||[])].filter(m=>/^\d{4}(?:$|[-/.])/.test(String(m.date))&&!promotions([m.promotion]).some(p=>disputed.has(p))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const earliest=appearances[0],year=Number(String(earliest?.date||'').slice(0,4));
  if(s.debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+s.debut+'.'};
+ else if(Number.isInteger(career.debut)&&career.debut>=1800&&career.debut<=year)clues[0]={label:'Career debut',text:'My listed in-ring debut year is '+career.debut+'.'};
+ else if(clues[0].label==='Match history'&&year>=1800&&year<=2100){
+  clues[0]={label:'Match history',text:'I was already wrestling by '+year+'.'};
+  if(earliest.url&&!q.evidence.some(m=>m.url===earliest.url&&m.date===earliest.date))refs.push({label:'Early documented appearance · '+earliest.event+' ('+earliest.date+')',url:earliest.url});
+ }
  if(p.length)clues[1]={label:'Promotions',text:'I have wrestled for '+p.join(', ')+'.'};
  if(chosen){
   clues[2]={label:'Match stipulation',text:'I have competed in '+(/^[aeiou]/i.test(chosen.label)?'an ':'a ')+chosen.label+'.'};
-  if(chosen.match?.url)refs.push({label:chosen.label+' · '+chosen.match.promotion+' · '+chosen.match.event+' ('+chosen.match.date+')',url:chosen.match.url});
+  if(chosen.match?.url){const m=historicalEvent(chosen.match);refs.push({label:chosen.label+' · '+m.promotion+' · '+m.event+' ('+m.date+')',url:m.url});}
  }else if(clues[2].label==='Match type'||clues[2].label==='Match stipulation'){
   clues[2]={label:'Match date',text:'One of my matches took place on '+q.evidence[0].date+'.'};
  }
- if(career.promotionReferences)for(const name of p){
-  const ref=career.promotionReferences.find(x=>promotions([x.promotion]).includes(name));
-  if(ref?.url)refs.push({label:name+' · '+ref.event+' ('+ref.date+')',url:ref.url});
+ for(const name of p){
+  const ref=[...(career.promotionReferences||[]),...witnesses].find(x=>promotions([x.promotion]).includes(name));
+  if(ref?.url){const m=historicalEvent(ref);refs.push({label:m.promotion+' · '+m.event+' ('+m.date+')',url:m.url});}
  }
  const unique=[...new Map(refs.map(r=>[r.url+'|'+r.label,r])).values()];
- return {...q,clues,...(unique.length?{references:unique}:{})};
+ return {...q,clues,evidence,...(unique.length?{references:unique}:{})};
 }
-function enrichDaily(bank,graph,careers={}){
+// The fixed daily bank already contains reviewed alternative answers. Use
+// their distinct, uniquely owned source identities for positive trivia facts
+// only; never treat them as new graph edges or auto-merge arbitrary aliases.
+function enrichDaily(bank,graph,careers={},debutYears={},audit=[]){
+ const owners=new Map();
+ for(const name of graph.roster)for(const alias of [name,...(graph.aliases.get(name)||[])]){
+  const key=normalize(alias);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(name);
+ }
  return bank.map(q=>{
-  const resolved=[...new Set([q.name,...q.aliases].map(n=>graph.resolve(n)).filter(Boolean))];
-  const name=resolved.length===1?resolved[0]:null;
-  return apply(q,name&&Object.hasOwn(careers,name)?careers[name]:{});
+  const names=[q.name,...q.aliases],resolved=new Set(),ambiguous=[];
+  for(const alias of names){
+   const matches=owners.get(normalize(alias));
+   if(matches?.size===1)resolved.add([...matches][0]);
+   else if(matches?.size>1)ambiguous.push(alias);
+  }
+  const witnesses=new Set(q.evidence),career={promotions:[],promotionReferences:[],stipulations:[]},years=new Set();
+  for(const name of resolved){
+   for(const opponent of graph.neighbors(name))for(const match of graph.edges(name,opponent))witnesses.add(match);
+   const source=Object.hasOwn(careers,name)?careers[name]:{};
+   for(const field of Object.keys(career))career[field].push(...(source[field]||[]));
+   if(Object.hasOwn(debutYears,name)&&Number.isInteger(debutYears[name]))years.add(debutYears[name]);
+  }
+  if(years.size===1)career.debut=[...years][0];
+  const updated=apply(q,career,[...witnesses]);
+  audit.push({id:q.id,name:q.name,resolved:[...resolved],ambiguous,careerMetadata:[...resolved].filter(n=>Object.hasOwn(careers,n)),promotionClue:updated.clues[1].text});
+  return updated;
  });
 }
-module.exports={promotions,special,eventClue,apply,enrichDaily};
+module.exports={promotions,special,eventClue,historicalEvent,apply,enrichDaily};

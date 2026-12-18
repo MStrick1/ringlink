@@ -599,6 +599,35 @@ test('Mystery Wrestler enriches fixed and random clues from career-only appearan
 });
 
 
+test('Mystery Wrestler fixed daily uses reviewed split aliases without merging the graph or ambiguous names',()=>{
+ const first={...m,id:'first',event:'First documented match',date:'2010-01-01',promotion:'WCW',sides:[['Old Alpha'],['Beta']]};
+ const g=build({matches:[first,{...m,id:'later',event:'Later documented match',date:'2020-01-01',promotion:'WWE',sides:[['Alpha'],['Gamma']]},{...m,id:'unrelated',promotion:'AEW',sides:[['Unrelated'],['Gamma']]}],aliases:{Alpha:['Shared Alias'],Unrelated:['Shared Alias']}});
+ const old=buildMysteryBank(g,[['Alpha']]).find(q=>q.name==='Alpha');
+ const q={...old,aliases:['Old Alpha','Shared Alias']},audit=[];
+ const fixed=MysteryCareerClues.enrichDaily([q],g,{'Old Alpha':{promotions:['NJPW']}},{},audit)[0];
+ assert.equal(fixed.clues[0].text,'I was already wrestling by 2010.');
+ assert.equal(fixed.clues[1].text,'I have wrestled for WWE, WCW, NJPW.');
+ assert.ok(fixed.references.some(r=>r.label.includes('First documented match')));
+ assert.deepEqual(audit[0].resolved,['Alpha','Old Alpha']);assert.deepEqual(audit[0].ambiguous,['Shared Alias']);
+ assert.equal(fixed.id,q.id);assert.deepEqual(fixed.aliases,q.aliases);assert.deepEqual(fixed.evidence,q.evidence);
+ assert.equal(g.resolve('Old Alpha'),'Old Alpha');assert.equal(g.resolve('Alpha'),'Alpha');
+ assert.equal(MysteryCareerClues.enrichDaily([q],g,{}, {Alpha:2005,'Old Alpha':2005})[0].clues[0].text,'My listed in-ring debut year is 2005.');
+ assert.equal(MysteryCareerClues.enrichDaily([q],g,{}, {Alpha:2005,'Old Alpha':2006})[0].clues[0].text,'I was already wrestling by 2010.');
+});
+
+test('Mystery Wrestler Hogan daily retains its answer and includes verified WCW history even in the starter archive',()=>{
+ const q=MysteryWrestler.daily(mysteryDaily,'2026-12-17','2026-12-17').puzzle;
+ const g=build({matches:q.evidence,aliases:{[q.name]:q.aliases}});
+ const fixed=MysteryCareerClues.enrichDaily([q],g)[0];
+ assert.equal(fixed.id,'daily-v1-hulkhogan');assert.deepEqual(fixed.aliases,q.aliases);
+ assert.equal(fixed.clues[0].text,'I made my in-ring debut in 1977.');
+ for(const p of ['WWE','WCW','NJPW','TNA','AWA'])assert.ok(fixed.clues[1].text.includes(p));
+ assert.equal(fixed.clues[3].text,'I wrestled at WWF WrestleMania 8 (1992).');
+ assert.deepEqual(fixed.evidence.map(m=>m.promotion),['WWF','WWF']);
+ assert.ok(fixed.references.some(r=>r.url==='https://www.wwe.com/titlehistory/wcw-world-championship'));
+ assert.ok(MysteryWrestler.isCorrect(fixed,'Hollywood Hogan'));
+});
+
 test('Mystery Wrestler Nakamura uses reviewed career history rather than disputed AEW metadata',()=>{
  const g=build({matches:[{...m,id:'1',date:'2016-04-02',promotion:'NXT',sides:[['Shinsuke Nakamura'],['Tye Dillinger']]}]});
  const careers={'Shinsuke Nakamura':{promotions:['WWE','AEW'],promotionReferences:[{...m,event:'WWE Friday Night SmackDown #1391',promotion:'AEW',date:'2026-04-17'}]}};
@@ -612,6 +641,11 @@ test('Mystery Wrestler Nakamura uses reviewed career history rather than dispute
 
 test('Mystery Wrestler event clues include the actual promotion or brand, without duplicate prefixes',()=>{
  const clue=(promotion,event)=>MysteryCareerClues.eventClue({promotion,event,date:'2017-06-23'}).text;
+ const historical=(promotion,event,date)=>MysteryCareerClues.historicalEvent({promotion,event,date});
+ assert.deepEqual(historical('WWE','WWE WrestleMania 18','2002-03-17'),{promotion:'WWF',event:'WWF WrestleMania 18',date:'2002-03-17'});
+ assert.equal(historical('WWE','Raw','2002-05-06').promotion,'WWE');
+ assert.equal(historical('WWE','Raw','2002').promotion,'WWE');
+ assert.equal(historical('WWE / NJPW','Joint Show','1992-01-01').promotion,'WWE / NJPW');
  assert.equal(clue('NXT','TV Taping #254'),'I wrestled at NXT TV Taping #254 (2017).');
  assert.equal(clue('AEW','Revolution'),'I wrestled at AEW Revolution (2017).');
  assert.equal(clue('AEW','AEW Dynamite #10'),'I wrestled at AEW Dynamite #10 (2017).');
@@ -677,3 +711,4 @@ test('RingName source audit flags conflicting identity claims without rewriting 
  assert.ok(audit.conflicts.some(c=>c.id===q.id&&c.name===q.clues[0]));
  assert.equal(q.clues[0],'Christmas Creature');
 });
+

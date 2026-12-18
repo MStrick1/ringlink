@@ -66,6 +66,10 @@
       {
         "type": "Added",
         "text": "Play RingName, a five-wrestler quiz revealing alternate ring names from a reviewed question bank, with progressive clues, replay and spoiler-free scores. Audit source alias conflicts and candidate additions during builds."
+      },
+      {
+        "type": "Fixed",
+        "text": "Restore Mystery Wrestler career clues across reviewed alternate names, reunite Hulk Hogan and Hollywood Hogan, include his WCW and other documented runs and 1977 debut, and label pre-rename WWF events correctly without changing daily answers or progress."
       }
     ]
   },
