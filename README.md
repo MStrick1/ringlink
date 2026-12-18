@@ -166,6 +166,12 @@ Open More games → RingName or `/ringname.html`. Five distinct wrestlers per ga
 
 
 
+### Shared wrestler careers
+
+Edit `wrestler-careers.json` to document a wrestler even when the archive has no match for them. Give each source an HTTPS URL and a canonical promotion. For a promotion-only credit add a descriptive `label` and put the source ID in the wrestler's `promotions` list. For an event credit use an exact `event` from `ring-grid-event-series.json` and put its ID in `events`. This also credits the hosting promotion. Include only in-ring participants. One card can support many wrestlers.
+
+RingGrid combines these lists with reviewed and imported appearances, preferring specific match citations. Explorer reads the same facts for existing profiles. Daily and random Mystery Wrestler clues include verified promotions and up to three additional event series. The final opponent clue still needs match evidence. Catalog-only wrestlers can play in RingGrid without entering the connection graph. Run `npm test` and `npm run build` after edits.
+
 ### RingGrid (experimental game)
 
 Open More games → RingGrid or `/ring-grid.html`. Fill a 3×3 board by naming a different wrestler for each row/column intersection. Standard is 12 guesses, Casual is 15 and Hardcore is 9; known incorrect guesses use one, while ambiguous, unknown, repeated and already-used answers do not. Correct squares lock. The initial release is random boards (not a daily schedule or global rarity score). Difficulty, progress and a rotation of previously played boards are saved locally. Complete or end a board to reveal example answers, linked evidence and a spoiler-free result.

@@ -14,7 +14,7 @@
 <section class="panel" id="result" hidden><div class="result-heading"><h2 id="resultTitle" tabindex="-1">Grid complete</h2><span class="final-score" id="finalScore"></span></div><p id="finalText"></p><p class="scope">Select a square to view evidence. Unsolved squares show possible answers.</p><button class="primary" id="copy" type="button" style="width:100%">Copy spoiler-free result</button><p id="copyStatus" class="message" role="status"></p><textarea id="copyFallback" rows="5" hidden readonly></textarea></section>
 <div class="actions"><button class="secondary" type="button" id="end">End game</button><button type="button" id="new">New grid</button></div><p id="scope" class="scope"></p>
 </section>
-<details><summary>How to play</summary><p>Choose any square and enter a wrestler who matches its row and column. The two facts can be from different matches. Standard gives you 12 guesses, Casual 15 and Hardcore 9. Each wrestler can only fill one square, even if they used several ring names. A known wrestler who does not match both categories uses a guess; an unknown, ambiguous, repeated or already-used name does not. Correct squares are locked. A promotion means a documented match appearance, not necessarily a signed contract. Years and named events mean match appearances, not debuts or title reigns. Opponents must have been on opposing sides of a qualifying match.</p><p>Answers are checked against the available archive and reviewed references, which are incomplete. A rejected answer means one or both facts could not be verified by the grid, not that the wrestler never did it. Random grids and progress are saved in this browser.</p></details>
+<details><summary>How to play</summary><p>Choose any square and enter a wrestler who matches its row and column. The two facts can come from different matches or reviewed career records. Standard gives you 12 guesses, Casual 15 and Hardcore 9. Each wrestler can only fill one square, even if they used several ring names. A known wrestler who does not match both categories uses a guess; an unknown, ambiguous, repeated or already-used name does not. Correct squares are locked. A promotion means a documented match appearance, not necessarily a signed contract. Years and named events mean match appearances, not debuts or title reigns. Opponents must have been on opposing sides of a qualifying match.</p><p>Answers are checked against the available archive and reviewed references, which are incomplete. A rejected answer means one or both facts could not be verified by the grid, not that the wrestler never did it. Random grids and progress are saved in this browser.</p></details>
 <footer><p>Based on RingLink's match archive and <a href="https://huggingface.co/datasets/datamatters24/ringside-analytics">Ringside Analytics</a>. <a href="/">More games</a></p></footer></main>
 <script>/*RING_GRID_CORE*/</script><script>/*MATCH_LINKS*/</script><script>const CONFIG=/*RING_GRID_CONFIG*/;</script><script>
 const R=RingGrid,$=id=>document.getElementById(id),storageKey='ringlink-grid-v1',modeKey='ringlink-grid-difficulty-v1';let model,state,selected=-1,history=[],example=null,preferredMode=R.defaultMode;
@@ -83,7 +83,7 @@ function submit(){
  if(r.state===state){showMessage(r.status==='used'?'That wrestler already fills another square.':r.status==='repeat'?'You already tried that wrestler in this square.':'Choose an empty square.','bad');return;}
  state=r.state;save();$('guess').value='';render();
  if(r.status==='correct'){showMessage('Correct! '+label+' matches both categories.','good');}
- else{const facts=R.evidence(model,state.board,selected,id),missing=facts.filter(f=>!f.record).map(f=>f.label);showMessage('Archive could not verify '+label+' for '+missing.join(' / ')+'. Missing evidence does not mean it never happened.','bad');if(!R.done(state))$('guess').focus();}
+ else{const facts=R.evidence(model,state.board,selected,id),missing=facts.filter(f=>!f.record).map(f=>f.label);showMessage('RingGrid could not verify '+label+' for '+missing.join(' / ')+'. Missing evidence does not mean it never happened.','bad');if(!R.done(state))$('guess').focus();}
  if(R.done(state))$('resultTitle').focus();
 }
 function begin(){
@@ -109,7 +109,7 @@ async function loadBank(){
 (async()=>{try{
  const bank=await loadBank();R.validate(bank);model=R.prepare(bank);
  if(!bank.boards.length){$('loading').textContent='The current archive does not have enough documented matches for a complete grid.';return;}
- const saved=readSave();history=Array.isArray(saved?.history)?saved.history:[];state=R.restore(model,saved);$('scope').textContent=bank.boards.length+' playable grids · '+bank.roster.length.toLocaleString()+' archive wrestlers'+(bank.minimumChoices===1?' · limited starter archive':'');
+ const saved=readSave();history=Array.isArray(saved?.history)?saved.history:[];state=R.restore(model,saved);$('scope').textContent=bank.boards.length+' playable grids · '+bank.roster.length.toLocaleString()+' wrestlers'+(bank.minimumChoices===1?' · limited starter archive':'');
  $('loading').hidden=true;$('game').hidden=false;if(state){selected=-1;render();}else begin();
  }catch(e){$('loading').textContent='Unable to load RingGrid. Please reload and try again.';$('loading').className='error';console.error(e);}
 })();

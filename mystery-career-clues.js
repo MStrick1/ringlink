@@ -128,9 +128,11 @@ function eventClue(match){
  return {label:'Event',text:'I wrestled at '+title+' ('+String(match.date).slice(0,4)+').'};
 }
 function supplement(q){return [q.name,...q.aliases].map(normalize).map(k=>supplements[k]).find(Boolean)||{};}
-function apply(q,career={},witnesses=q.evidence){
+function apply(q,career={},witnesses=q.evidence,lookupCareer){
  const s=supplement(q),refs=[...(q.references||[]),...(s.references||[])],leaks=v=>[q.name,...q.aliases].map(normalize).some(k=>k.length>=4&&normalize(v).includes(k));
- const raw=[...q.evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...(career.promotions||[]),...(s.promotions||[])];
+ const profile=lookupCareer?.(q);
+ const verified=profile?.promotions||[];
+ const raw=[...verified.map(f=>f.label),...q.evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...(career.promotions||[]),...(s.promotions||[])];
  const disputed=new Set(s.disputedPromotions||[]);
  const p=promotions(raw).filter(n=>!leaks(n)&&!disputed.has(n));
  const candidates=[...witnesses,...(career.stipulations||[])].map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
@@ -154,8 +156,17 @@ function apply(q,career={},witnesses=q.evidence){
  }else if(clues[2].label==='Match type'||clues[2].label==='Match stipulation'){
   clues[2]={label:'Match date',text:'One of my matches took place on '+q.evidence[0].date+'.'};
  }
+ // The last two clues describe one specific match. Keep the independent
+ // event history separate so it never implies a different opponent.
+ const events=(profile?.events||[]).filter(f=>!leaks(f.label)&&!normalize(clues[3].text).includes(normalize(f.label))).slice(0,3);
+ if(events.length){
+  clues[1].text+=' I also competed at '+events.map(f=>f.label).join(', ')+'.';
+  for(const f of events)refs.push({label:f.record[0],url:f.record[4]});
+ }
  for(const name of p){
   const ref=[...(career.promotionReferences||[]),...witnesses].find(x=>promotions([x.promotion]).includes(name));
+  const fact=verified.find(f=>promotions([f.label]).includes(name));
+  if(!ref?.url&&fact&&!refs.some(r=>r.url===fact.record[4]))refs.push({label:name+' · '+fact.record[0],url:fact.record[4]});
   if(ref?.url){const m=historicalEvent(ref);refs.push({label:m.promotion+' · '+m.event+' ('+m.date+')',url:m.url});}
  }
  const unique=[...new Map(refs.map(r=>[r.url+'|'+r.label,r])).values()];
@@ -164,7 +175,7 @@ function apply(q,career={},witnesses=q.evidence){
 // The fixed daily bank already contains reviewed alternative answers. Use
 // their distinct, uniquely owned source identities for positive trivia facts
 // only; never treat them as new graph edges or auto-merge arbitrary aliases.
-function enrichDaily(bank,graph,careers={},debutYears={},audit=[]){
+function enrichDaily(bank,graph,careers={},debutYears={},audit=[],lookupCareer){
  const owners=new Map();
  for(const name of graph.roster)for(const alias of [name,...(graph.aliases.get(name)||[])]){
   const key=normalize(alias);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(name);
@@ -184,9 +195,9 @@ function enrichDaily(bank,graph,careers={},debutYears={},audit=[]){
    if(Object.hasOwn(debutYears,name)&&Number.isInteger(debutYears[name]))years.add(debutYears[name]);
   }
   if(years.size===1)career.debut=[...years][0];
-  const updated=apply(q,career,[...witnesses]);
+  const updated=apply(q,career,[...witnesses],lookupCareer);
   audit.push({id:q.id,name:q.name,resolved:[...resolved],ambiguous,careerMetadata:[...resolved].filter(n=>Object.hasOwn(careers,n)),promotionClue:updated.clues[1].text});
   return updated;
  });
 }
-module.exports={promotions,special,eventClue,historicalEvent,apply,enrichDaily};
+module.exports={isMajorPromotion:p=>order.has(p),promotions,special,eventClue,historicalEvent,apply,enrichDaily};

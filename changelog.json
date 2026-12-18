@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Improved",
+        "text": "RingGrid, Mystery Wrestler and Wrestler Explorer now share sourced promotion and major event histories, including appearances missing from the connection archive."
+      },
+      {
         "type": "Fixed",
         "text": "Restore daily connections that use Hangman Adam Page by unifying his split Adam Page and Hangman Page profiles."
       },

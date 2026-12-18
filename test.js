@@ -833,7 +833,7 @@ test('RingGrid does not count teammates, Rumbles or known disputed promotion cla
  // The bank can be empty on a tiny fixture, but graph evidence is still opposing-side only.
  assert.equal(g.edges('John Cena','Becky Lynch').length,1);assert.ok(g.edges('Seth Rollins','Asuka').length===0);
  assert.equal(g.resolve('Other Wrestler'),null);
- const bank=buildGrid(g,{},'tiny');assert.equal(bank.boards.length,0);
+ const bank=buildGrid(g,{},'tiny',{catalog:{sources:{},wrestlers:{}}});assert.equal(bank.boards.length,0);
 });
 
 test('RingGrid defaults to Standard, preserves difficulty and allows six/three/zero mistakes',()=>{
@@ -905,4 +905,40 @@ test('Reviewed ROH and Full Gear appearances correct trivia/profile facts withou
 test('RingGrid separates WWE-era ECW brand from original ECW promotion',()=>{
  assert.deepEqual(promotionAndSeries({event:'ECW Taping',promotion:'ECW',date:'2008-11-17'}).promotions,['WWE']);
  assert.deepEqual(promotionAndSeries({event:'ECW Hardcore TV',promotion:'ECW',date:'1998-11-17'}).promotions,['ECW']);
+});
+
+const {readCatalog,mysteryLookup}=require('./career-catalog');
+test('Career catalog covers each RingGrid series and rejects mismatched or unsourced facts',()=>{
+ const rows=readCatalog(require('./wrestler-careers.json'));
+ assert.deepEqual(new Set(rows.flatMap(r=>r.records.map(s=>s.event).filter(Boolean))),new Set(require('./ring-grid-event-series.json').series.map(s=>s[1])));
+ const wrestlers={Alpha:{events:['show'],promotions:[]}};
+ for(const show of [null,{promotion:'WWE',event:'All In',url:'https://example.com/a'},{promotion:'AEW',event:'All In'}]){
+  assert.throws(()=>readCatalog({sources:{show},wrestlers}),/Invalid career source/);
+ }
+});
+test('Career-only entrants work in RingGrid without creating opponents or leaking facts between identities',()=>{
+ const g=build({matches:[{...m,sides:[['Kevin Steen'],['Alpha']]}]});
+ const bank=buildGrid(g,{},'fixture',{boardLimit:1}),model=RingGrid.prepare(bank);
+ assert.equal(model.resolve('Kevin Owens'),model.resolve('Kevin Steen'));
+ assert.equal(g.resolve('Bandido'),null);
+ const id=model.resolve('Bandido');
+ assert.notEqual(id,null);
+ assert.ok(model.categories.get('event-supercardofhonor').members.has(id));
+ assert.ok(model.categories.get('promotion-roh').members.has(id));
+ assert.equal(g.edgeCount,1);
+ const split=build({matches:[{...m,sides:[['Kevin Steen'],['Kevin Owens']]}]});
+ const divided=RingGrid.prepare(buildGrid(split,{},'fixture',{boardLimit:1}));
+ for(const n of split.roster)assert.ok(!RingGrid.profileFacts(divided,n).events.some(f=>f.label==='Glory By Honor'));
+});
+test('Daily and random mysteries use source-only promotions and events without changing final match clues',()=>{
+ const g=build({matches:[{...m,id:'1',event:'WWE Raw',promotion:'WWE',date:'2020-01-01',sides:[['Alpha'],['Beta']]}]});
+ const catalog={sources:{p:{promotion:'PWG',label:'Career',url:'https://example.org/bio'},e:{promotion:'ROH',event:'Final Battle',url:'https://example.org/show'}},wrestlers:{Alpha:{promotions:['p'],events:['e']}}};
+ const bank=buildGrid(g,{},'fixture',{catalog}),lookupCareer=mysteryLookup(bank);
+ const original=buildMysteryBank(g,[['Alpha']])[0];
+ for(const q of [buildMysteryBank(g,[['Alpha']],{lookupCareer})[0],MysteryCareerClues.enrichDaily([original],g,{}, {},[],lookupCareer)[0]]){
+  assert.match(q.clues[1].text,/WWE, ROH, PWG.*Final Battle/);
+  assert.deepEqual(q.clues.slice(3),original.clues.slice(3));
+  assert.deepEqual(q.evidence,original.evidence);
+  for(const s of Object.values(catalog.sources))assert.ok(q.references.some(r=>r.url===s.url));
+ }
 });
