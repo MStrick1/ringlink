@@ -1,0 +1,122 @@
+[
+  {
+    "id": "turn-609",
+    "answer": "Bobby Lashley",
+    "choices": [
+      "Bobby Lashley",
+      "Drew McIntyre",
+      "Sheamus",
+      "Seth Rollins"
+    ],
+    "date": "2022-11-05",
+    "show": "Crown Jewel",
+    "direction": "heel",
+    "clue": "After losing to Brock Lesnar, this wrestler refused to let the result stand and applied the Hurt Lock again.",
+    "source": "https://www.wwe.com/shows/wwe-crown-jewel/2022/brock-lesnar-vs-bobby-lashley-results"
+  },
+  {
+    "id": "turn-610",
+    "answer": "Alexa Bliss",
+    "choices": [
+      "Alexa Bliss",
+      "Bayley",
+      "Asuka",
+      "Carmella"
+    ],
+    "date": "2023-01-02",
+    "show": "Raw",
+    "direction": "heel",
+    "clue": "A challenger for Bianca Belair's championship lost control, took out the referee and attacked the champion instead of pursuing the pin.",
+    "source": "https://www.wwe.com/shows/royalrumble/bianca-belair-alexa-bliss"
+  },
+  {
+    "id": "turn-614",
+    "answer": "Jey Uso",
+    "choices": [
+      "Jey Uso",
+      "Jimmy Uso",
+      "Solo Sikoa",
+      "Sami Zayn"
+    ],
+    "date": "2023-06-16",
+    "show": "SmackDown",
+    "direction": "face",
+    "clue": "Forced to choose between Roman Reigns and his twin brother, this wrestler rejected the Tribal Chief and delivered a superkick.",
+    "source": "https://www.wwe.com/shows/smackdown/2023-06-16"
+  },
+  {
+    "id": "turn-622",
+    "answer": "AJ Styles",
+    "choices": [
+      "AJ Styles",
+      "Kevin Owens",
+      "Karrion Kross",
+      "Drew McIntyre"
+    ],
+    "date": "2024-02-24",
+    "show": "Elimination Chamber",
+    "direction": "heel",
+    "clue": "An uninvited wrestler entered the chamber and used a chair to destroy LA Knight's chances of earning a WrestleMania title match.",
+    "source": "https://www.wwe.com/shows/eliminationchamber/2024/article/complete-elimination-chamber-results-2024"
+  },
+  {
+    "id": "turn-623",
+    "answer": "Jimmy Uso",
+    "choices": [
+      "Jimmy Uso",
+      "Jey Uso",
+      "Tama Tonga",
+      "Kevin Owens"
+    ],
+    "date": "2024-10-05",
+    "show": "Bad Blood",
+    "direction": "face",
+    "clue": "A hooded figure returned to help Cody Rhodes and Roman Reigns overcome Solo Sikoa and Jacob Fatu.",
+    "source": "https://www.wwe.com/shows/bad-blood/2024/results"
+  },
+  {
+    "id": "turn-628",
+    "answer": "Aleister Black",
+    "choices": [
+      "Aleister Black",
+      "Andrade",
+      "Carmelo Hayes",
+      "Shinsuke Nakamura"
+    ],
+    "date": "2025-07-11",
+    "show": "SmackDown",
+    "direction": "heel",
+    "clue": "After a defeat against Ron Killings, this frustrated wrestler got into a backstage confrontation with Damian Priest.",
+    "source": "https://www.wwe.com/shows/smackdown/2025-07-11?ICID=ref_fark"
+  },
+  {
+    "id": "turn-629",
+    "answer": "Nikki Bella",
+    "choices": [
+      "Nikki Bella",
+      "Raquel Rodriguez",
+      "Roxanne Perez",
+      "Becky Lynch"
+    ],
+    "date": "2025-11-10",
+    "show": "Raw",
+    "direction": "heel",
+    "clue": "After Stephanie Vaquer successfully defended her championship, this wrestler turned on her and struck her with the title belt.",
+    "source": "https://www.wwe.com/shows/raw/2025-11-10/results"
+  },
+  {
+    "id": "turn-630",
+    "answer": "Natalya",
+    "choices": [
+      "Natalya",
+      "Bayley",
+      "Liv Morgan",
+      "Charlotte Flair"
+    ],
+    "date": "2026-01-19",
+    "show": "Raw",
+    "direction": "heel",
+    "clue": "A veteran mentor betrayed Maxxine Dupri during her opportunity to regain the Intercontinental Championship from Becky Lynch.",
+    "source": "https://www.wwe.com/shows/raw/2026-01-19/results"
+  }
+]

@@ -51,7 +51,7 @@ const RingLink = (()=>{
    for(let i=0;i<q.length;i++){const x=q[i],d=distances.get(x);if(d>=maxDepth)continue;for(const y of adj.get(x).keys())if(!distances.has(y)){distances.set(y,d+1);q.push(y);}}
    return distances;
   }
-  return {roster,resolve,search,edges,profile,opponents,path,distancesFrom,aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
+  return {roster,resolve,search,edges,profile,opponents,path,distancesFrom,neighbors:n=>[...(adj.get(n)?.keys()||[])],aliases,valid,skipped,edgeCount:[...adj.values()].reduce((s,m)=>s+m.size,0)/2};
  }
  return {build,normalize};
 })();

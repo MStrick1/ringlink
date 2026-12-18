@@ -1,6 +1,6 @@
 /* Reports are suggestions only; they never mutate the archive or graph. */
 const DatabaseReports=(()=>{
- const types=['duplicate','incorrect-name','missing-alias','incorrect-match','invalid-connection','missing-match','other'];
+ const types=['duplicate','incorrectly-merged','incorrect-name','missing-alias','incorrect-match','invalid-connection','missing-match','other'];
  function sourceId(name){return String(name||'').match(/\[Ringside (\d+)\]$/i)?.[1]||'';}
  function prepare(fields,graph,context={}){
   const type=String(fields.issue_type||'');
@@ -13,6 +13,7 @@ const DatabaseReports=(()=>{
    if(!graph?.resolve(input)||!target)throw Error('Select both existing wrestlers from the suggestions.');
    if(wrestler===target)throw Error('Choose two different wrestler entries.');
   }
+  if(type==='incorrectly-merged'&&!graph?.resolve(input))throw Error('Select the existing combined wrestler profile from the suggestions.');
   if(['incorrect-name','missing-alias'].includes(type)&&!wrestler)throw Error('Enter the wrestler being reported.');
   if(type!=='duplicate'&&!notes)throw Error('Please describe what needs to be corrected.');
   if(input.length>200||other.length>200||notes.length>1500)throw Error('Please shorten your report.');

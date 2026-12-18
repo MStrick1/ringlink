@@ -1,0 +1,207 @@
+[
+  {
+    "id": "kane",
+    "name": "Kane",
+    "clues": [
+      "Christmas Creature",
+      "Unabomb",
+      "Isaac Yankem DDS"
+    ],
+    "aliases": [
+      "Demon Kane"
+    ],
+    "source": "https://www.cagematch.net/?id=2&nr=379"
+  },
+  {
+    "id": "undertaker",
+    "name": "The Undertaker",
+    "clues": [
+      "Master of Pain",
+      "Texas Red",
+      "Mean Mark Callous"
+    ],
+    "aliases": [
+      "Undertaker"
+    ],
+    "source": "https://cultaholic.com/posts/10-scrapped-wwe-ring-names"
+  },
+  {
+    "id": "tripleh",
+    "name": "Triple H",
+    "clues": [
+      "Terra Ryzing",
+      "Hunter Hearst Helmsley"
+    ],
+    "aliases": [
+      "HHH"
+    ],
+    "source": "https://itrwrestling.com/features/10-wrestlers-terrible-names-wwe/"
+  },
+  {
+    "id": "austin",
+    "name": "Stone Cold Steve Austin",
+    "clues": [
+      "The Ringmaster"
+    ],
+    "aliases": [
+      "Steve Austin",
+      "Stone Cold",
+      "Stunning Steve Austin"
+    ],
+    "source": "https://www.wwe.com/superstars/stone-cold-steve-austin?page=1"
+  },
+  {
+    "id": "foley",
+    "name": "Mick Foley",
+    "clues": [
+      "Cactus Jack Manson",
+      "Dude Love",
+      "Mankind"
+    ],
+    "aliases": [
+      "Cactus Jack"
+    ],
+    "source": "https://onlineworldofwrestling.com/profiles_old/c/cactus-jack.html"
+  },
+  {
+    "id": "nash",
+    "name": "Kevin Nash",
+    "clues": [
+      "Oz",
+      "Vinnie Vegas"
+    ],
+    "aliases": [],
+    "source": "https://en.wikipedia.org/wiki/Kevin_Nash"
+  },
+  {
+    "id": "hall",
+    "name": "Scott Hall",
+    "clues": [
+      "The Diamond Studd"
+    ],
+    "aliases": [
+      "Razor Ramon"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Scott_Hall"
+  },
+  {
+    "id": "claudio",
+    "name": "Claudio Castagnoli",
+    "clues": [
+      "Double C",
+      "Antonio Cesaro",
+      "Cesaro"
+    ],
+    "aliases": [],
+    "source": "https://www.onlineworldofwrestling.com/profile/claudio-castagnoli/"
+  },
+  {
+    "id": "zayn",
+    "name": "Sami Zayn",
+    "clues": [
+      "El Generico"
+    ],
+    "aliases": [],
+    "source": "https://www.wwe.com/videos/full-episode-zayn-talks-el-generico-owens-knoxville-match-with-austin-broken-skull-sessions"
+  },
+  {
+    "id": "owens",
+    "name": "Kevin Owens",
+    "clues": [
+      "Kevin Steen"
+    ],
+    "aliases": [],
+    "source": "https://en.wikipedia.org/wiki/Kevin_Owens_and_Sami_Zayn"
+  },
+  {
+    "id": "rollins",
+    "name": "Seth Rollins",
+    "clues": [
+      "Tyler Black"
+    ],
+    "aliases": [
+      "Seth Freakin Rollins"
+    ],
+    "source": "https://www.wwe.com/inside/seth-rollins-interview"
+  },
+  {
+    "id": "black",
+    "name": "Tommy End",
+    "clues": [
+      "Tommy The End",
+      "Aleister Black",
+      "Malakai Black"
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/aleister-black"
+  },
+  {
+    "id": "balor",
+    "name": "Finn Bálor",
+    "clues": [
+      "Fergal Devitt",
+      "Prince Devitt"
+    ],
+    "aliases": [
+      "Finn Balor"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/finn-balor"
+  },
+  {
+    "id": "lynch",
+    "name": "Becky Lynch",
+    "clues": [
+      "Komeera",
+      "Rebecca Knox"
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/becky-lynch"
+  },
+  {
+    "id": "sky",
+    "name": "IYO SKY",
+    "clues": [
+      "Io Shirai"
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/io-shirai"
+  },
+  {
+    "id": "ciampa",
+    "name": "Tommaso Ciampa",
+    "clues": [
+      "Tommy Penmanship"
+    ],
+    "aliases": [
+      "Ciampa"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/tommaso-ciampa"
+  },
+  {
+    "id": "vega",
+    "name": "Zelina Vega",
+    "clues": [
+      "Rosita"
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/zelina-vega-rosita"
+  },
+  {
+    "id": "gunther",
+    "name": "Gunther",
+    "clues": [
+      "WALTER"
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/walter-gunther"
+  },
+  {
+    "id": "fire",
+    "name": "Kay Lee Ray",
+    "clues": [
+      "Alba Fyre"
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/kay-lee-ray"
+  }
+]

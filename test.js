@@ -344,3 +344,379 @@ test('connection paths show compact evidence and retain match links on expansion
  const result=new Function(fixture+html.slice(start,end)+";const root=make('div');renderPath(['A','B'],root,false);const d=root.children[1];if(d.tag!=='details'||d.open||links!==0)throw Error('not compact');d.open=true;d.toggle();if(links!==10)throw Error('missing evidence');const body=d.children[1];body.children.at(-1).remove=()=>body.children.pop();body.children.at(-1).onclick();if(links!==12)throw Error('missing remaining records');return root.children.length;")();
  assert.equal(result,3);
 });
+
+
+const {compute:computeRankings}=require('./connection-rankings');
+test('exact rankings use unique opposing edges, largest component and competition ties',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['A','B'],['X','Y']].map((pair,i)=>({...m,id:String(i),sides:pair.map(x=>[x])}))});
+ const r=computeRankings(g);
+ assert.equal(r.rosterSize,6);assert.equal(r.largestSize,4);assert.equal(r.componentCount,2);
+ assert.deepEqual(r.direct.map(x=>[x.name,x.opponents,x.rank]),[['B',2,1],['C',2,1],['A',1,3],['D',1,3],['X',1,3],['Y',1,3]]);
+ assert.deepEqual(r.central.map(x=>[x.name,x.distanceSum,x.rank]),[['B',4,1],['C',4,1],['A',6,3],['D',6,3]]);
+ assert.deepEqual(r.diameter,{pair:['A','D'],distance:3});
+});
+test('rankings use unbounded distances, exclude teammates and battle royals',()=>{
+ const g=build({matches:[...Array.from({length:8},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]})),{...m,sides:[['T','U'],['0','1']]},{...m,kind:'Royal Rumble',sides:[['0'],['8']]}]});
+ const r=computeRankings(g);assert.equal(r.diameter.distance,8);assert.equal(g.neighbors('T').includes('U'),false);
+ assert.equal(r.direct.find(x=>x.name==='T').opponents,2);
+ assert.ok(r.central.every(x=>x.distanceSum===[...g.distancesFrom(x.name,Infinity).values()].reduce((a,b)=>a+b,0)));
+});
+test('rankings handle empty graphs and equal-size components',()=>{
+ const empty=computeRankings(build({matches:[]}));assert.equal(empty.diameter,null);assert.deepEqual(empty.central,[]);
+ const r=computeRankings(build({matches:[{...m,sides:[['C'],['D']]},{...m,sides:[['A'],['B']]}]}));
+ assert.deepEqual(r.central.map(x=>x.name),['A','B']);assert.deepEqual(r.diameter,{pair:['A','B'],distance:1});
+});
+test('ranking UI verifies archive identity and lazy loading',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function validRankings('),end=html.indexOf('async function loadRankings()',start);
+ const check=new Function('ARCHIVE','graph','r',html.slice(start,end)+';return !!validRankings(r)');
+ const r={version:2,archiveHash:'abc',rosterSize:2,edgeCount:1,largestSize:2,direct:[{},{}],central:[{},{}],profiles:[{},{}],network:{distribution:[1,0,0,0,0,0,0]},records:{}};
+ assert.equal(check({hash:'abc'},{roster:{length:2},edgeCount:1},r),true);
+ assert.equal(check({hash:'xyz'},{roster:{length:2},edgeCount:1},r),false);
+ assert.match(html,/fetch\(new URL\(ARCHIVE\.rankings,document\.baseURI\)/);
+ assert.match(html,/id="openRankings"/);
+});
+
+
+test('network stats count unordered pairs across components and include unreachable pairs',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['X','Y']].map(pair=>({...m,sides:pair.map(x=>[x])}))});
+ const r=computeRankings(g);
+ assert.deepEqual(r.network,{totalPairs:15,reachablePairs:7,unreachablePairs:8,withinSix:7,totalDistance:11,distribution:[4,2,1,0,0,0,0],componentSizes:[4,2]});
+ assert.deepEqual(r.records.globalDiameter,{pair:['A','D'],distance:3});
+ assert.deepEqual(r.records.mostIsolated.map(x=>x.name),['A','D']);
+ assert.deepEqual(r.profiles.find(p=>p.name==='A'),{name:'A',componentSize:4,distanceSum:6,maxDistance:3,distribution:[1,1,1,0,0,0,0],directRank:3,centralRank:3});
+ assert.equal(r.profiles.find(p=>p.name==='X').centralRank,null);
+ assert.equal(r.records.bridge.name,'B');assert.equal(r.records.bridge.raw,2);
+ assert.ok(Math.abs(r.records.bridge.score-2/3)<1e-12);
+ assert.deepEqual(r.records.mutual,{pair:['A','C'],count:1});
+});
+test('bridge splits credit among equally short paths, mutual opponents count distinct neighbors',()=>{
+ const g=build({matches:[['A','B'],['B','C'],['C','D'],['D','A'],['A','B']].map(pair=>({...m,sides:pair.map(x=>[x])}))});
+ const r=computeRankings(g);
+ assert.equal(r.records.bridge.raw,0.5);assert.equal(r.records.bridge.name,'A');
+ assert.deepEqual(r.records.mutual,{pair:['A','C'],count:2});
+ assert.deepEqual(r.network.distribution,[4,2,0,0,0,0,0]);
+});
+test('distance distributions agree with independent BFS, including seven-plus distances',()=>{
+ const g=build({matches:[...Array.from({length:8},(_,i)=>({...m,sides:[[String(i)],[String(i+1)]]})),{...m,sides:[['X'],['Y']]}]});
+ const r=computeRankings(g),bins=Array(7).fill(0);let sum=0;
+ for(const [i,name] of g.roster.entries()){
+  const distances=g.distancesFrom(name,Infinity),p=r.profiles.find(p=>p.name===name);
+  assert.equal(p.componentSize,distances.size);
+  assert.equal(p.distanceSum,[...distances.values()].reduce((a,b)=>a+b,0));
+  for(const [other,d] of distances)if(g.roster.indexOf(other)>i){bins[Math.min(d,7)-1]++;sum+=d;}
+ }
+ assert.deepEqual(r.network.distribution,bins);assert.equal(r.network.totalDistance,sum);assert.equal(r.network.withinSix,34);
+ assert.equal(r.records.globalDiameter.distance,8);
+});
+test('statistics dashboard keeps rankings secondary and profiles load on expansion',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.match(html,/id="rankingDrilldown"><summary>Explore full rankings/);
+ assert.match(html,/id="profileNetwork" hidden/);
+ assert.match(html,/profileNetwork'\)\.addEventListener\('toggle'/);
+ assert.match(html,/if\(name!==selectedProfile\|\|archiveOrigin!==/);
+});
+
+
+test('statistics record pairs contain distinct clickable names and semantic separators',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ const start=html.indexOf('function recordNames('),end=html.indexOf('function renderNetwork(',start);
+ const run=new Function('names','separator',"const make=(tag,text,cls)=>({tag,text,cls,children:[],append(...nodes){this.children.push(...nodes);}});const networkProfileButton=name=>make('button',name);"+html.slice(start,end)+";return recordNames(names,separator).children.map(n=>[n.tag,n.text]);");
+ assert.deepEqual(run(['Aerial Monroe','Bobby Hunt'],'→'),[['button','Aerial Monroe'],['span','→'],['button','Bobby Hunt']]);
+ assert.deepEqual(run(['Jeff Hardy','Matt Hardy'],'&'),[['button','Jeff Hardy'],['span','&'],['button','Matt Hardy']]);
+ assert.deepEqual(run(['Matt Hardy']),[['button','Matt Hardy']]);
+ assert.ok(html.includes("diameter.pair,'→'"));assert.ok(html.includes("mutual.pair,'&'"));
+});
+test('statistics and explorer dialogs retain persistent close controls and rankings shortcut',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.match(html,/#rankingsDialog>\.record-heading,#profileDialog>\.record-heading\{position:sticky;top:0/);
+ assert.match(html,/id="jumpRankings"/);assert.match(html,/rankingDrilldown'\)\.open=true/);
+ assert.match(html,/rankingsDialog'\)\.scrollTop=0/);
+ assert.match(html,/profileDialog'\)\.scrollTop=0/);
+ assert.match(html,/id="profileSearchToggle" class="utility" hidden/);
+});
+
+
+test('incorrectly merged wrestler report identifies existing combined profile and requires a description',()=>{
+ const g=build({matches:[{...m,sides:[['Tiger Mask [Ringside 42]'],['Opponent']]}],aliases:{'Tiger Mask [Ringside 42]':['Tiger Mask']}});
+ const fields={issue_type:'incorrectly-merged',wrestler:'Tiger Mask',merge_with:'Opponent',details:'Two performers under one mask; compare 1982 and 2022 matches.'};
+ const p=DatabaseReports.prepare(fields,g,{origin:'bundled',version:'archive/hash.bin',location:'wrestler-profile',match:{...m,id:'ringside-7'}});
+ assert.equal(p.wrestler,'Tiger Mask [Ringside 42]');assert.equal(p.wrestler_source_id,'42');
+ assert.equal(p.issue_type,'incorrectly-merged');assert.equal(p.merge_with,'');assert.equal(p.merge_source_id,'');
+ assert.equal(p.match_id,'ringside-7');assert.equal(p.archive_version,'archive/hash.bin');
+ assert.throws(()=>DatabaseReports.prepare({...fields,details:''},g),/describe/);
+ assert.throws(()=>DatabaseReports.prepare({...fields,wrestler:'Missing'},g),/combined wrestler/);
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
+ assert.match(html,/<option value="incorrectly-merged">Incorrectly merged wrestlers/);
+ assert.match(html,/Which people were incorrectly combined/);
+});
+
+
+const PlotTwist=require('./plot-twist'),plotBank=require('./plot-twist-questions.json');
+test('Plot Twist uses reviewed questions, distinct choices and five unique rounds',()=>{
+ assert.equal(PlotTwist.validate(plotBank).length,8);
+ const original=JSON.stringify(plotBank),s=PlotTwist.start(plotBank,()=>0.37);
+ assert.equal(s.rounds.length,5);assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
+ assert.ok(s.rounds.every(q=>q.choices.length===4&&new Set(q.choices).size===4&&q.choices.includes(q.answer)));
+ assert.equal(JSON.stringify(plotBank),original);
+});
+test('Plot Twist score and spoiler-free result handle wrong answers and completion',()=>{
+ let s=PlotTwist.start(plotBank,()=>0.37);assert.equal(PlotTwist.result(s),null);
+ assert.equal(PlotTwist.answer(s,'not a choice'),s);
+ for(const [i,q] of s.rounds.entries())s=PlotTwist.answer(s,i===1?q.choices.find(a=>a!==q.answer):q.answer);
+ assert.equal(PlotTwist.score(s),4);assert.equal(PlotTwist.answer(s,'extra'),s);
+ assert.equal(PlotTwist.result(s),'RingLink · Plot Twist\n🟩⬛🟩🟩🟩\n4/5');
+ assert.ok(!s.rounds.some(q=>PlotTwist.result(s).includes(q.answer)));
+});
+test('Plot Twist rejects duplicate or invalid question data',()=>{
+ assert.throws(()=>PlotTwist.validate([...plotBank,plotBank[0]]),/Invalid reviewed question/);
+ assert.throws(()=>PlotTwist.validate(plotBank.slice(0,4)),/Not enough/);
+ assert.throws(()=>PlotTwist.validate([{...plotBank[0],choices:['a','b','c','d']},...plotBank.slice(1)]),/Invalid reviewed question/);
+});
+
+
+const NeverSayNever=require('./never-say-never'),{buildBank:neverBank}=require('./never-say-never-bank');
+test('Never Say Never bank uses only valid direct opposing-side edges as positives',()=>{
+ const g=build({matches:[{...m,sides:[['Alpha','Beta'],['Gamma','Delta']]},{...m,sides:[['Alpha'],['Epsilon']]},{...m,sides:[['Beta'],['Epsilon']]},{...m,kind:'Royal Rumble',sides:[['Gamma'],['Delta']]}]});
+ const names=g.roster.map(n=>[n]),bank=neverBank(g,names,'fixture');
+ assert.equal(bank.archiveHash,'fixture');assert.ok(bank.questions.some(q=>q.documented));assert.ok(bank.questions.some(q=>!q.documented));
+ for(const q of bank.questions)assert.equal(q.documented,g.edges(...q.pair).length>0);
+ assert.equal(bank.questions.find(q=>q.pair.join('/')==='Alpha/Beta').documented,false);
+ assert.equal(bank.questions.find(q=>q.pair.join('/')==='Delta/Gamma').documented,false);
+ assert.deepEqual(neverBank(g,names,'fixture'),bank);
+});
+test('Never Say Never rounds are unique, mixed and score only valid answers',()=>{
+ const g=build(require('./data.json')),bank=neverBank(g,require('./game-pairs').names,'starter');
+ let s=NeverSayNever.start(bank,()=>0.43);
+ assert.equal(s.rounds.length,10);assert.equal(new Set(s.rounds.map(q=>JSON.stringify(q.pair))).size,10);
+ assert.ok(s.rounds.some(q=>q.documented)&&s.rounds.some(q=>!q.documented));
+ assert.equal(NeverSayNever.answer(s,'yes'),s);assert.equal(NeverSayNever.result(s),null);
+ for(const [i,q] of s.rounds.entries())s=NeverSayNever.answer(s,i===2?!q.documented:q.documented);
+ assert.equal(NeverSayNever.score(s),9);assert.equal(NeverSayNever.answer(s,true),s);assert.match(NeverSayNever.result(s),/9\/10$/);
+ assert.equal(NeverSayNever.start({questions:bank.questions.filter(q=>q.documented)}),null);
+});
+test('Never Say Never refuses false evidence and duplicate reversed pairs',()=>{
+ const q={pair:['A','B'],documented:true,match:{...m,sides:[['A'],['B']]}};
+ assert.throws(()=>NeverSayNever.validate({questions:[{...q,match:{...m,sides:[['A','B'],['C']]}}]}),/opposing-side evidence/);
+ assert.throws(()=>NeverSayNever.validate({questions:[q,{...q,pair:['B','A']}]}),/Duplicate matchup/);
+});
+
+
+const MysteryWrestler=require('./mystery-wrestler'),mysteryDaily=require('./mystery-wrestler-daily.json'),{buildBank:buildMysteryBank}=require('./mystery-wrestler-bank');
+test('Mystery Wrestler daily schedule is fixed, UTC dated and does not expose future puzzles',()=>{
+ assert.equal(MysteryWrestler.validate(mysteryDaily).length,40);
+ assert.equal(MysteryWrestler.today(new Date('2026-12-10T23:59:59Z')),'2026-12-10');
+ assert.equal(MysteryWrestler.today(new Date('2026-12-11T00:00:00Z')),'2026-12-11');
+ const day=MysteryWrestler.daily(mysteryDaily,'2026-12-10','2026-12-11');
+ assert.equal(day.number,1);assert.equal(day.puzzle.id,'daily-v1-jeyuso');
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-11','2026-12-11').number,2);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-12','2026-12-11'),null);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-09','2026-12-11'),null);
+ assert.equal(MysteryWrestler.dayNumber('2026-12-32'),null);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2027-01-19','2027-01-19').puzzle.id,day.puzzle.id);
+});
+test('Mystery Wrestler accepts aliases and ignores repeated or empty guesses; skips consume attempts',()=>{
+ const p=mysteryDaily.find(q=>q.aliases.length>0),c={mode:'daily',day:'2026-12-10',number:1,puzzle:p};
+ let s=MysteryWrestler.initial(c);
+ assert.equal(MysteryWrestler.move(s,' '),s);
+ s=MysteryWrestler.move(s,'Wrong Person');assert.equal(s.moves.length,1);
+ assert.equal(MysteryWrestler.move(s,'wrong-person'),s);
+ s=MysteryWrestler.move(s,null);assert.equal(s.moves.length,2);
+ s=MysteryWrestler.move(s,p.aliases[0].toUpperCase());assert.equal(s.outcome,'solved');
+ assert.equal(MysteryWrestler.move(s,null),s);
+ const share=MysteryWrestler.share(s,'https://example.com');assert.match(share,/⬛⬜🟩/);assert.match(share,/3\/5/);assert.ok(!share.includes(p.name));
+ let failed=MysteryWrestler.initial(c);for(let i=0;i<5;i++)failed=MysteryWrestler.move(failed,null);
+ assert.equal(failed.outcome,'failed');assert.match(MysteryWrestler.share(failed),/X\/5/);
+});
+test('Mystery Wrestler restores daily progress without letting random attempts overwrite it',()=>{
+ const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+ const c=MysteryWrestler.daily(mysteryDaily,'2026-12-10','2026-12-10');
+ const s=MysteryWrestler.move(MysteryWrestler.initial(c),null);MysteryWrestler.save(storage,s);
+ const random=MysteryWrestler.random(mysteryDaily,[c.puzzle],()=>0);
+ assert.ok(random&&random.puzzle.id!==c.puzzle.id);
+ MysteryWrestler.save(storage,MysteryWrestler.move(MysteryWrestler.initial(random),null));
+ assert.deepEqual(MysteryWrestler.restore(storage,c),s);
+ const win=MysteryWrestler.move(s,c.puzzle.name);MysteryWrestler.save(storage,win);
+ assert.equal(MysteryWrestler.restore(storage,c).outcome,'solved');
+ values.set(MysteryWrestler.key(c),JSON.stringify({id:c.puzzle.id,moves:[c.puzzle.name,null]}));
+ assert.equal(MysteryWrestler.restore(storage,c).moves.length,0);
+});
+test('Mystery Wrestler generated clues use opposing matches and refuse shared ambiguous aliases',()=>{
+ const fixture={matches:[{...m,id:'1',date:'2020-01-01',sides:[['Alpha','Beta'],['Gamma']]},{...m,id:'2',date:'2021-02-01',sides:[['Alpha'],['Delta']]}],aliases:{Alpha:['Shared Name','Old Alpha'],Beta:['Shared Name']}};
+ const g=build(fixture),bank=buildMysteryBank(g,[['Alpha','Old Alpha'],['Beta'],['Gamma'],['Delta']]);
+ const a=bank.find(q=>q.name==='Alpha');assert.ok(a);assert.ok(a.aliases.includes('Old Alpha'));assert.ok(!a.aliases.includes('Shared Name'));
+ assert.equal(a.clues.length,5);
+ for(const q of bank)for(const evidence of q.evidence)assert.ok(evidence.sides.some(side=>side.includes(q.name)));
+ assert.ok(bank.every(q=>!q.aliases.includes('Shared Name')));
+ assert.deepEqual(buildMysteryBank(g,[['Alpha','Old Alpha'],['Beta'],['Gamma'],['Delta']]),bank);
+});
+test('Mystery Wrestler fixed bank contains no exact answer in its clue text',()=>{
+ for(const q of mysteryDaily)for(const c of q.clues){
+  const text=MysteryWrestler.normalize(c.text);
+  for(const name of [q.name,...q.aliases]){const key=MysteryWrestler.normalize(name);if(key.length>=4)assert.ok(!text.includes(key),'Answer leaked: '+q.id);}
+ }
+});
+
+
+test('Mystery Wrestler never presents witness years as a career span or debut',()=>{
+ const g=build({matches:[{...m,id:'1',date:'2020-02-29',sides:[['Alpha'],['Beta']]},{...m,id:'2',date:'2024-01-01',sides:[['Alpha'],['Gamma']]}]});
+ const groups=[['Alpha'],['Beta'],['Gamma']];
+ const get=years=>buildMysteryBank(g,groups,{debutYears:years}).find(q=>q.name==='Alpha').clues[0];
+ assert.deepEqual(get({Alpha:2008}),{label:'Career debut',text:'My listed in-ring debut year is 2008.'});
+ assert.deepEqual(get({}),{label:'Match history',text:'I was already wrestling by 2020.'});
+ assert.deepEqual(get({Alpha:2025}),get({}));
+ assert.deepEqual(get({Alpha:'2008'}),get({}));
+ for(const q of mysteryDaily){assert.ok(q.clues.every(c=>c.label!=='Recorded era'&&!/retained records span|retained match record for me/i.test(c.text)));}
+ const page=mysteryDaily.find(q=>q.id==='daily-v1-hangmanadampage');
+ assert.equal(page.clues[0].text,'I made my in-ring debut in 2008.');
+ assert.match(page.clues[1].text,/ROH/);
+ assert.ok(page.references.length>=2);
+ assert.equal(MysteryWrestler.daily(mysteryDaily,'2026-12-11','2026-12-11').puzzle.id,page.id);
+});
+
+
+const MysteryCareerClues=require('./mystery-career-clues');
+test('Mystery Wrestler includes all known major promotions, normalizing aliases and never truncating to three',()=>{
+ assert.deepEqual(MysteryCareerClues.promotions(['WWF','WWE','NXT','AEW','ROH','New Japan Pro Wrestling','PWG','Impact Wrestling','local indy']),['WWE','AEW','ROH','NJPW','TNA','PWG']);
+ const q=mysteryDaily.find(q=>q.id==='daily-v1-hangmanadampage');
+ assert.match(q.clues[1].text,/NJPW/);assert.match(q.clues[1].text,/PWG/);assert.match(q.clues[1].text,/ROH/);
+ assert.equal(q.clues[2].label,'Match stipulation');assert.match(q.clues[2].text,/Texas Death Match/);
+});
+test('Mystery Wrestler excludes routine match formats and recognizes special stipulation spelling variants',()=>{
+ for(const k of ['singles','tag team','six man tag','triple threat','no dq','hardcore','handicap'])assert.equal(MysteryCareerClues.special(k),null);
+ for(const [k,v] of [['singles (Texas Deathmatch)','Texas Death Match'],['elimination_chamber','Elimination Chamber'],['Blood and Guts','Blood & Guts'],['hell-in-a-cell','Hell in a Cell']])assert.equal(MysteryCareerClues.special(k),v);
+ assert.ok(mysteryDaily.every(q=>q.clues[2].label!=='Match type'));
+});
+test('Mystery Wrestler enriches fixed and random clues from career-only appearances',()=>{
+ const g=build({matches:[{...m,id:'1',date:'2020-01-01',promotion:'AEW',sides:[['Alpha'],['Beta']]}]});
+ const careers={Alpha:{promotions:['NJPW','ROH','PWG','AEW'],stipulations:[{...m,event:'Special',kind:'Texas death match',promotion:'AEW'}]}};
+ const q=buildMysteryBank(g,[['Alpha'],['Beta']],{careers}).find(q=>q.name==='Alpha');
+ assert.match(q.clues[1].text,/AEW, ROH, NJPW, PWG/);assert.match(q.clues[2].text,/Texas Death Match/);
+ assert.ok(q.references.some(r=>r.label.includes('Special')));
+ const old=buildMysteryBank(g,[['Alpha'],['Beta']]).find(q=>q.name==='Alpha');
+ assert.equal(old.clues[2].label,'Match date');
+ const fixed=MysteryCareerClues.enrichDaily([old],g,careers)[0];assert.equal(fixed.id,old.id);assert.deepEqual(fixed.aliases,old.aliases);assert.deepEqual(fixed.clues[2],q.clues[2]);
+});
+
+
+test('Mystery Wrestler fixed daily uses reviewed split aliases without merging the graph or ambiguous names',()=>{
+ const first={...m,id:'first',event:'First documented match',date:'2010-01-01',promotion:'WCW',sides:[['Old Alpha'],['Beta']]};
+ const g=build({matches:[first,{...m,id:'later',event:'Later documented match',date:'2020-01-01',promotion:'WWE',sides:[['Alpha'],['Gamma']]},{...m,id:'unrelated',promotion:'AEW',sides:[['Unrelated'],['Gamma']]}],aliases:{Alpha:['Shared Alias'],Unrelated:['Shared Alias']}});
+ const old=buildMysteryBank(g,[['Alpha']]).find(q=>q.name==='Alpha');
+ const q={...old,aliases:['Old Alpha','Shared Alias']},audit=[];
+ const fixed=MysteryCareerClues.enrichDaily([q],g,{'Old Alpha':{promotions:['NJPW']}},{},audit)[0];
+ assert.equal(fixed.clues[0].text,'I was already wrestling by 2010.');
+ assert.equal(fixed.clues[1].text,'I have wrestled for WWE, WCW, NJPW.');
+ assert.ok(fixed.references.some(r=>r.label.includes('First documented match')));
+ assert.deepEqual(audit[0].resolved,['Alpha','Old Alpha']);assert.deepEqual(audit[0].ambiguous,['Shared Alias']);
+ assert.equal(fixed.id,q.id);assert.deepEqual(fixed.aliases,q.aliases);assert.deepEqual(fixed.evidence,q.evidence);
+ assert.equal(g.resolve('Old Alpha'),'Old Alpha');assert.equal(g.resolve('Alpha'),'Alpha');
+ assert.equal(MysteryCareerClues.enrichDaily([q],g,{}, {Alpha:2005,'Old Alpha':2005})[0].clues[0].text,'My listed in-ring debut year is 2005.');
+ assert.equal(MysteryCareerClues.enrichDaily([q],g,{}, {Alpha:2005,'Old Alpha':2006})[0].clues[0].text,'I was already wrestling by 2010.');
+});
+
+test('Mystery Wrestler Hogan daily retains its answer and includes verified WCW history even in the starter archive',()=>{
+ const q=MysteryWrestler.daily(mysteryDaily,'2026-12-17','2026-12-17').puzzle;
+ const g=build({matches:q.evidence,aliases:{[q.name]:q.aliases}});
+ const fixed=MysteryCareerClues.enrichDaily([q],g)[0];
+ assert.equal(fixed.id,'daily-v1-hulkhogan');assert.deepEqual(fixed.aliases,q.aliases);
+ assert.equal(fixed.clues[0].text,'I made my in-ring debut in 1977.');
+ for(const p of ['WWE','WCW','NJPW','TNA','AWA'])assert.ok(fixed.clues[1].text.includes(p));
+ assert.equal(fixed.clues[3].text,'I wrestled at WWF WrestleMania 8 (1992).');
+ assert.deepEqual(fixed.evidence.map(m=>m.promotion),['WWF','WWF']);
+ assert.ok(fixed.references.some(r=>r.url==='https://www.wwe.com/titlehistory/wcw-world-championship'));
+ assert.ok(MysteryWrestler.isCorrect(fixed,'Hollywood Hogan'));
+});
+
+test('Mystery Wrestler Nakamura uses reviewed career history rather than disputed AEW metadata',()=>{
+ const g=build({matches:[{...m,id:'1',date:'2016-04-02',promotion:'NXT',sides:[['Shinsuke Nakamura'],['Tye Dillinger']]}]});
+ const careers={'Shinsuke Nakamura':{promotions:['WWE','AEW'],promotionReferences:[{...m,event:'WWE Friday Night SmackDown #1391',promotion:'AEW',date:'2026-04-17'}]}};
+ const q=buildMysteryBank(g,[['Shinsuke Nakamura'],['Tye Dillinger']],{careers}).find(q=>q.name==='Shinsuke Nakamura');
+ assert.equal(q.clues[0].text,'I made my in-ring debut in 2002.');
+ assert.equal(q.clues[1].text,'I have wrestled for WWE, NJPW, NOAH, CMLL.');
+ assert.ok(!q.references.some(r=>r.label.startsWith('AEW ·')));
+ assert.ok(q.references.some(r=>r.url==='https://www.wwe.com/shows/smackdown/2026-04-17'));
+});
+
+
+test('Mystery Wrestler event clues include the actual promotion or brand, without duplicate prefixes',()=>{
+ const clue=(promotion,event)=>MysteryCareerClues.eventClue({promotion,event,date:'2017-06-23'}).text;
+ const historical=(promotion,event,date)=>MysteryCareerClues.historicalEvent({promotion,event,date});
+ assert.deepEqual(historical('WWE','WWE WrestleMania 18','2002-03-17'),{promotion:'WWF',event:'WWF WrestleMania 18',date:'2002-03-17'});
+ assert.equal(historical('WWE','Raw','2002-05-06').promotion,'WWE');
+ assert.equal(historical('WWE','Raw','2002').promotion,'WWE');
+ assert.equal(historical('WWE / NJPW','Joint Show','1992-01-01').promotion,'WWE / NJPW');
+ assert.equal(clue('NXT','TV Taping #254'),'I wrestled at NXT TV Taping #254 (2017).');
+ assert.equal(clue('AEW','Revolution'),'I wrestled at AEW Revolution (2017).');
+ assert.equal(clue('AEW','AEW Dynamite #10'),'I wrestled at AEW Dynamite #10 (2017).');
+ assert.equal(clue('NXT','WWE NXT #254'),'I wrestled at WWE NXT #254 (2017).');
+ assert.equal(clue('DEFY','DEFY 50'),'I wrestled at DEFY 50 (2017).');
+ assert.equal(clue('NJPW','New Japan Pro Wrestling G1 Climax'),'I wrestled at New Japan Pro Wrestling G1 Climax (2017).');
+ assert.equal(clue('ROH','ROHhouse show'),'I wrestled at ROH ROHhouse show (2017).');
+ assert.equal(clue('AEW / NJPW','Forbidden Door'),'I wrestled at AEW / NJPW Forbidden Door (2017).');
+ const g=build({matches:[{...m,id:'1',date:'2017-06-23',promotion:'NXT',event:'TV Taping #254',sides:[['Bobby Fish'],['Aleister Black']]}]});
+ const q=buildMysteryBank(g,[['Bobby Fish'],['Aleister Black']]).find(q=>q.name==='Bobby Fish');
+ assert.equal(q.clues[3].text,'I wrestled at NXT TV Taping #254 (2017).');
+ assert.equal(MysteryCareerClues.enrichDaily([q],g)[0].clues[3].text,q.clues[3].text);
+ for(const fixed of mysteryDaily)assert.deepEqual(fixed.clues[3],MysteryCareerClues.eventClue(fixed.evidence[0]));
+});
+
+
+test('Mystery Wrestler Becky Lynch career clue rejects disputed AEW evidence and uses correct article',()=>{
+ const q=mysteryDaily.find(q=>q.name==='Becky Lynch');
+ const g=build({matches:q.evidence});
+ const careers={'Becky Lynch':{promotions:['WWE','AEW'],promotionReferences:[{...m,promotion:'AEW',event:'WWE Elimination Chamber 2026',date:'2026-02-28'}],stipulations:[{...m,promotion:'WWE',kind:'elimination chamber',event:'Elimination Chamber: Perth',date:'2024-02-24'}]}};
+ const updated=MysteryCareerClues.enrichDaily([q],g,careers)[0];
+ assert.equal(updated.clues[0].text,'I made my in-ring debut in 2002.');
+ assert.equal(updated.clues[1].text,'I have wrestled for WWE, SHIMMER.');
+ assert.equal(updated.clues[2].text,'I have competed in an Elimination Chamber.');
+ assert.ok(!updated.references.some(r=>r.label.startsWith('AEW ·')));
+ assert.ok(updated.references.some(r=>r.url==='https://www.wwe.com/shows/eliminationchamber/2026/results'));
+ assert.equal(updated.id,q.id);
+});
+
+
+const RingName=require('./ringname'),ringNameQuestions=require('./ringname-questions.json'),{auditBank: auditRingName}=require('./ringname-audit');
+test('RingName reviewed questions exclude shared gimmicks, title markers and duplicate clue names',()=>{
+ assert.equal(RingName.validate(ringNameQuestions).length,19);
+ const q=ringNameQuestions[0];
+ assert.throws(()=>RingName.validate([{...q,clues:['Diesel']},...ringNameQuestions.slice(1)]),/Invalid/);
+ assert.throws(()=>RingName.validate([{...q,clues:[q.name]},...ringNameQuestions.slice(1)]),/revealed answer/);
+ assert.throws(()=>RingName.validate([{...q,clues:[ringNameQuestions[1].clues[0]]},...ringNameQuestions.slice(1)]),/Shared ring name/);
+});
+test('RingName rejects revealed guesses, unlocks harder round clues and scores only distinct identities',()=>{
+ const q=ringNameQuestions[0],s={rounds:[q],index:0,moves:[],results:[]};
+ assert.equal(RingName.move(s,q.clues[0]),s);
+ const wrong=RingName.move(s,'Wrong wrestler');
+ assert.equal(RingName.revealed(wrong),2);
+ assert.equal(RingName.move(wrong,'wrong-wrestler'),wrong);
+ assert.equal(RingName.move(wrong,q.clues[1]),wrong);
+ const solved=RingName.move(wrong,q.name.toUpperCase());assert.equal(RingName.score(solved),1);
+ assert.equal(RingName.move(solved,null),solved);assert.match(RingName.share(solved),/1\/1$/);
+ const alt=RingName.move(s,q.clues[1]);assert.equal(RingName.score(alt),1);
+ let failed=s;for(let i=0;i<q.clues.length;i++)failed=RingName.move(failed,null);
+ assert.equal(RingName.score(failed),0);assert.match(RingName.share(failed),/0\/1$/);
+});
+test('RingName samples five distinct wrestlers and avoids replaying previous set',()=>{
+ let s=RingName.start(ringNameQuestions,()=>0.37);
+ assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
+ const first=s.rounds.map(q=>q.id);
+ assert.ok(RingName.start(ringNameQuestions,()=>0.37,first).rounds.every(q=>!first.includes(q.id)));
+ for(let i=0;i<5;i++){s=RingName.move(s,s.rounds[i].name);if(i<4)s=RingName.next(s);}
+ assert.equal(RingName.score(s),5);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n5/5');
+});
+test('RingName accepts Stunning Steve Austin when The Ringmaster is revealed',()=>{
+ const q=ringNameQuestions.find(q=>q.id==='austin'),s={rounds:[q],index:0,moves:[],results:[]};
+ assert.equal(q.clues[0],'The Ringmaster');
+ assert.equal(RingName.move(s,'The Ringmaster'),s);
+ for(const guess of ['Stunning Steve Austin','“Stunning” Steve Austin','Stone Cold']){
+  assert.deepEqual(RingName.move(s,guess).results,[{id:'austin',solved:true,attempts:1}]);
+ }
+});
+test('RingName source audit flags conflicting identity claims without rewriting reviewed questions',()=>{
+ const q=ringNameQuestions[0],g=build({matches:[{...m,sides:[[q.name],['Other Wrestler']]}],aliases:{'Other Wrestler':[q.clues[0]]}});
+ const audit=auditRingName(g,ringNameQuestions);
+ assert.ok(audit.conflicts.some(c=>c.id===q.id&&c.name===q.clues[0]));
+ assert.equal(q.clues[0],'Christmas Creature');
+});
+

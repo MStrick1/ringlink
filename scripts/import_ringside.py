@@ -6,6 +6,9 @@ from wrestler_identities import reconcile
 from coverage_audit import CoverageAudit
 from recover_sides import recover
 from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
+from contextual_identities import separate
+from reused_name_audit import audit_reused_names, canonical_review
+from event_promotions import correct_event_promotions, promotion_id_audit
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -34,6 +37,54 @@ def rows(d, table):
         for row in r:
             yield {k: (v or "").strip() for k,v in row.items() if k is not None}
 
+def corroborating_sides(d, parts, outcomes, individuals):
+    """Only validated individual-side evidence, before identity reconciliation."""
+    for m in rows(d,"matches"):
+        mid=m["id"]
+        ps=parts.get(mid, ())
+        k,stip=kind(m["match_type"]),kind(m["stipulation"])
+        if k not in ALLOWED or EXCLUDED.search(k+" "+stip) or any(p[2] for p in ps):
+            continue
+        ids=[p[0] for p in ps]
+        if len(ids)<2 or len(ids)!=len(set(ids)) or any(i not in individuals for i in ids):
+            continue
+        sides=recover(k,stip,ps,outcomes.get(mid,{}))
+        if sides:
+            if k=="singles":
+                k="tag team"
+        elif k=="singles" and len(ids)==2 and all(not p[1] for p in ps):
+            sides=[[ids[0]],[ids[1]]]
+        elif all(re.fullmatch(r"\d+",p[1]) for p in ps):
+            teams=defaultdict(list)
+            for i,t,_ in ps:
+                teams[int(t)].append(i)
+            sides=list(teams.values())
+        else:
+            continue
+        if (len(sides)<2 or (k=="singles" and (len(ids)!=2 or len(sides)!=2))
+            or (k=="tag team" and any(len(s)<2 for s in sides))
+            or (k in {"triple threat","three way"} and (len(sides)!=3 or len(ids)!=3))
+            or (k in {"fatal four way","four way"} and (len(sides)!=4 or len(ids)!=4))):
+            continue
+        yield sides
+
+def mystery_debut_years(individuals, identity, names, used, earliest):
+    """Explicit source debut metadata only; never infer debut from a witness.
+    Conflicting or impossible dates are omitted, not resolved by picking the earliest.
+    """
+    candidates=defaultdict(set)
+    for i,r in individuals.items():
+        root=identity.get(i)
+        if root not in used:
+            continue
+        for field in ("debut_date","debut_year","debut"):
+            value=r.get(field,"")
+            match=re.fullmatch(r"(\d{4})(?:-\d{2}(?:-\d{2})?)?",value)
+            if match and 1800<=int(match[1])<=2100:
+                candidates[root].add(int(match[1]))
+    return {names[i]:next(iter(years)) for i,years in sorted(candidates.items())
+            if len(years)==1 and i in earliest and next(iter(years))<=earliest[i]}
+
 def convert(d, diagnostics=None):
     d = Path(d)
     report = Counter()
@@ -43,7 +94,15 @@ def convert(d, diagnostics=None):
         if r["wrestler_id"] in records and r["alias"]:
             aliases_by_id[r["wrestler_id"]].append(r["alias"])
     promos = {r["id"]:r["abbreviation"] for r in rows(d,"promotions")}
-    events = {r["id"]:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for r in rows(d,"events")}
+    event_rows = {r["id"]:r for r in rows(d,"events")}
+    source_events = {i:(r["name"],r["date"],promos.get(r["promotion_id"]),r["cagematch_id"]) for i,r in event_rows.items()}
+    events,promotion_audit,promotion_examples=correct_event_promotions(source_events)
+    promotion_buckets=promotion_id_audit(source_events,{i:r["promotion_id"] for i,r in event_rows.items()},promotion_examples)
+    print("RingLink promotion ID/year audit:",json.dumps({"suspectBuckets":len(promotion_buckets),"examples":promotion_buckets[:40]},ensure_ascii=False),flush=True)
+    report.update(promotion_audit)
+    print("RingLink event promotion corrections:",json.dumps({"counts":dict(promotion_audit),"examples":promotion_examples[:100]},ensure_ascii=False),flush=True)
+    if diagnostics is not None:
+        diagnostics["eventPromotionAudit"]={"counts":dict(promotion_audit),"events":promotion_examples,"sourceIdYearBuckets":promotion_buckets}
     parts = defaultdict(list)
     outcomes = defaultdict(dict)
     outcome_counts = Counter()
@@ -55,13 +114,27 @@ def convert(d, diagnostics=None):
         if outcome:
             outcomes[mid][wid] = outcome
     print("RingLink source participant result labels:", json.dumps(dict(outcome_counts), sort_keys=True), flush=True)
+    reused_report = audit_reused_names(records,aliases_by_id,parts,rows(d,"matches"),events) if diagnostics is not None else None
+    if reused_report is not None:
+        print("RingLink reused ring name source audit:",json.dumps(reused_report,ensure_ascii=False),flush=True)
+    context_counts=separate(records,aliases_by_id,parts,outcomes,rows(d,"matches"),events)
+    report.update(context_counts)
+    print("RingLink reviewed contextual identity corrections:",json.dumps(dict(context_counts),sort_keys=True),flush=True)
     composites = {i:r for i,r in records.items() if is_list(r["ring_name"])}
     individuals = {i:r for i,r in records.items() if i not in composites}
     # Composite rows are never identity candidates or aliases of one person.
     individual_aliases = {i:[a for a in values if not is_list(a)]
                           for i,values in aliases_by_id.items() if i in individuals}
-    identity,names,aliases,audit = reconcile(individuals,individual_aliases,parts.values())
+    identity_details = {} if diagnostics is not None else None
+    identity,names,aliases,audit = reconcile(individuals,individual_aliases,parts.values(),
+        verified_sides=corroborating_sides(d,parts,outcomes,individuals),details=identity_details)
     report.update(audit)
+    if reused_report is not None:
+        print("RingLink reused ring name canonical audit:",json.dumps(canonical_review(reused_report,identity,names),ensure_ascii=False),flush=True)
+    if identity_details is not None:
+        print("RingLink alias identity audit:", json.dumps({"counts":dict(audit),
+            **{bucket:{"total":len(entries),"examples":entries[:50]} for bucket,entries in identity_details.items()}},
+            ensure_ascii=False), flush=True)
     groups, unresolved_groups = resolve_lists(composites, individuals, identity, names, aliases)
     report.update({"compositeSourceRows":len(composites), "compositeResolvedRows":len(groups),
                    "compositeUnresolvedRows":len(unresolved_groups)})
@@ -72,6 +145,11 @@ def convert(d, diagnostics=None):
         "unresolvedExamples":list(unresolved_groups.values())[:30]}, ensure_ascii=False), flush=True)
     coverage = CoverageAudit(individuals, individual_aliases, identity, names) if diagnostics is not None else None
     seen, used, witnesses = set(), set(), []
+    earliest = {}
+    # Quiz appearance metadata is independent of opposing-side eligibility.
+    # Collect before filtering match types or dropping redundant witnesses.
+    career_promotions = defaultdict(dict)
+    career_stipulations = defaultdict(dict)
     for m in rows(d,"matches"):
         report["sourceMatches"] += 1
         mid = m["id"]
@@ -81,6 +159,28 @@ def convert(d, diagnostics=None):
         raw_outcomes = outcomes.pop(mid, {})
         has_group = any(i in composites for i,_,_ in raw)
         audit_raw, audit_outcomes = raw, raw_outcomes
+        event_meta=events.get(m["event_id"])
+        appearance_ids=[]
+        for wid,_,_ in raw:
+            if wid in identity:
+                appearance_ids.append(identity[wid])
+            elif wid in groups:
+                appearance_ids.extend(groups[wid])
+            else:
+                appearance_ids=[]
+                break
+        if event_meta and all(event_meta[:3]) and len(appearance_ids)>=2 and len(set(appearance_ids))==len(appearance_ids):
+            event_name,event_date,event_promo,event_id=event_meta
+            appearance_url="https://www.cagematch.net/?id=1&nr="+event_id if event_id.isdigit() and int(event_id)>0 else BASE+"/tree/"+REV
+            appearance_kind=k+(" ("+stip+")" if stip and stip!=k else "")
+            appearance={"event":event_name,"date":event_date,"promotion":event_promo,"kind":appearance_kind,"url":appearance_url}
+            # Positive attendance only, including Rumbles and other formats
+            # excluded from the connection graph. No inferred opposing sides.
+            if k or stip:
+                for i in appearance_ids:
+                    career_promotions[i].setdefault(event_promo,appearance)
+                    if re.search(r"texas|chamber|blood|guts|cell|war\s*games|rumble|ladder|tlc|collar|coffin|casket|buried|inferno|iron|standing|quit|lights\s*out|barbed|death|cage|tables|strap|falls\s*count|street\s*fight",appearance_kind,re.I):
+                        career_stipulations[i].setdefault(appearance_kind,appearance)
         def observe(decision, pairs=(), retained=False):
             if coverage is not None:
                 coverage.observe(mid, k, stip, audit_raw, decision, pairs, retained, audit_outcomes)
@@ -155,6 +255,10 @@ def convert(d, diagnostics=None):
             observe("missingEventMetadata")
             continue
         event,date,promo,eid = e
+        if re.match(r"^\d{4}(?:$|[-/.])",date):
+            year=int(date[:4])
+            for i in ids:
+                earliest[i]=min(earliest.get(i,year),year)
         pairs = {tuple(sorted((a,b))) for j,side in enumerate(sides) for other in sides[j+1:] for a in side for b in other}
         report["qualifyingMatches"] += 1
         if has_group:
@@ -175,7 +279,12 @@ def convert(d, diagnostics=None):
             coverage.observe(mid, "", "", raw, "orphanParticipantGroup")
         diagnostics.update(coverage.report())
     report.update({"witnessMatches":len(witnesses),"opponentPairs":len(seen),"wrestlers":len(used),"orphanParticipantGroups":len(parts)})
-    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True}}
+    debut_years=mystery_debut_years(individuals,identity,names,used,earliest)
+    report["mysteryExplicitDebutYears"]=len(debut_years)
+    careers={names[i]:{"promotions":sorted(career_promotions[i]),"promotionReferences":list(career_promotions[i].values()),
+                       "stipulations":list(career_stipulations[i].values())} for i in sorted(used)}
+    report["mysteryCareerAppearances"]=len(careers)
+    return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True,"mysteryDebutYears":debut_years,"mysteryCareers":careers}}
 
 def main():
     p=argparse.ArgumentParser()

@@ -1,5 +1,87 @@
 [
   {
+    "version": "0.6.0",
+    "title": "Wrestling connection statistics",
+    "changes": [
+      {
+        "type": "Fixed",
+        "text": "Restore daily connections that use Hangman Adam Page by unifying his split Adam Page and Hangman Page profiles."
+      },
+      {
+        "type": "Fixed",
+        "text": "Accept Stunning Steve Austin as a correct RingName answer when The Ringmaster is the clue."
+      },
+      {
+        "type": "Added",
+        "text": "Explore archive-wide unique opponent rankings, shortest average separation in the largest connected group, and its longest shortest connection. Search by wrestler or alias and open profiles directly from the rankings."
+      },
+      {
+        "type": "Added",
+        "text": "Discover network-wide distance distributions, six-degree reach, disconnected groups, central wrestlers, shortest-path bridges and mutual-opponent records. Explore individual wrestler reach, distance distributions and connectivity rankings from profiles; full rankings remain available as a drill-down."
+      },
+      {
+        "type": "Improved",
+        "text": "Polish the statistics and wrestler explorer for smaller screens, with persistent close controls, clearer record pair separators, a rankings shortcut, compact metric labels and less prominent secondary actions."
+      },
+      {
+        "type": "Improved",
+        "text": "Consolidate more alternate wrestler identities using reciprocal source aliases, matching real names and validated opposing-side match history. Keep conflicting identities separate and log merge evidence and unresolved candidates."
+      },
+      {
+        "type": "Fixed",
+        "text": "Separate WCW's Butcher (Brutus Beefcake) from AEW's Butcher (Andy Williams) using reviewed promotion and date evidence, including combined team entries. Quarantine unresolved uses of the shared name to prevent false connections."
+      },
+      {
+        "type": "Added",
+        "text": "Report incorrectly merged wrestlers as a distinct database issue, with the combined profile, correction details and available match context."
+      },
+      {
+        "type": "Improved",
+        "text": "Audit historically reused ring names and block weak automatic identity merges for known shared gimmicks; log source appearances, aliases and canonical assignments for review."
+      },
+      {
+        "type": "Added",
+        "text": "Play Plot Twist, a standalone five-question wrestling storyline quiz inspired by reviewed alignment records, with shuffled choices, event references and spoiler-free score sharing."
+      },
+      {
+        "type": "Added",
+        "text": "Play Never Say Never, a randomized matchup quiz using documented opposing-side matches and plausible pairs not found in the archive. Reveal historical match evidence and share spoiler-free scores."
+      },
+      {
+        "type": "Added",
+        "text": "Play Mystery Wrestler with five progressive career clues, alias-aware guesses, fixed daily puzzles and playable past dates, independently saved daily progress, random puzzles and spoiler-free results."
+      },
+      {
+        "type": "Fixed",
+        "text": "Correct misleading Mystery Wrestler era clues: use explicit debut years when supported, otherwise clearly describe a documented appearance. Correct Hangman Adam Page's opening career clues and keep daily answers and saved attempts intact."
+      },
+      {
+        "type": "Improved",
+        "text": "Mystery Wrestler promotion clues now include all recognized major promotions in available career appearances, and match stipulation clues use distinctive formats only. Routine match types are replaced with other clues; Hangman’s NJPW, PWG and Texas Death Match history is included."
+      },
+      {
+        "type": "Fixed",
+        "text": "Correct explicitly branded television events assigned to the wrong promotion before building the graph and trivia data. Restore Shinsuke Nakamura’s verified NJPW, NOAH and CMLL career history and debut year, and flag disputed AEW appearances for review."
+      },
+      {
+        "type": "Improved",
+        "text": "Mystery Wrestler event clues identify the actual promotion or brand, including generic TV tapings, without duplicating existing event branding."
+      },
+      {
+        "type": "Fixed",
+        "text": "Validate promotion labels for branded events across the archive, including pay-per-views and tournaments, audit conflicting source promotion IDs by year, and correct Becky Lynch’s career clues and stipulation wording."
+      },
+      {
+        "type": "Added",
+        "text": "Play RingName, a five-wrestler quiz revealing alternate ring names from a reviewed question bank, with progressive clues, replay and spoiler-free scores. Audit source alias conflicts and candidate additions during builds."
+      },
+      {
+        "type": "Fixed",
+        "text": "Restore Mystery Wrestler career clues across reviewed alternate names, reunite Hulk Hogan and Hollywood Hogan, include his WCW and other documented runs and 1977 debut, and label pre-rename WWF events correctly without changing daily answers or progress."
+      }
+    ]
+  },
+  {
     "version": "0.5.0",
     "title": "Daily challenges and player progression",
     "changes": [
