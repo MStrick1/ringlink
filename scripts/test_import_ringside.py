@@ -67,6 +67,16 @@ class ImportTests(unittest.TestCase):
         mapping,_,_,_=reconcile({i:records[i] for i in ("2643","4818")},{},[[('2643','1',''),('4818','2','')]])
         self.assertNotEqual(mapping["2643"],mapping["4818"])
 
+    def test_adam_page_reviewed_ring_name_reunites_daily_identity(self):
+        from wrestler_identities import reconcile
+        records={"178":{"ring_name":"Adam Page"},"2110":{"ring_name":"Hangman Page"},
+                 "1128":{"ring_name":"Adam Page (c)"},"7":{"ring_name":"The Hangman"}}
+        mapping,labels,aliases,_=reconcile(records,{},[])
+        self.assertEqual({mapping[i] for i in ("178","2110","1128")},{mapping["178"]})
+        self.assertEqual(labels[mapping["178"]],"Adam Page")
+        self.assertIn("Hangman Page",aliases["Adam Page"])
+        self.assertNotEqual(mapping["7"],mapping["178"])
+
     def test_import_reunites_match_histories(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)

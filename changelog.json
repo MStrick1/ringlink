@@ -4,6 +4,14 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Fixed",
+        "text": "Restore daily connections that use Hangman Adam Page by unifying his split Adam Page and Hangman Page profiles."
+      },
+      {
+        "type": "Fixed",
+        "text": "Accept Stunning Steve Austin as a correct RingName answer when The Ringmaster is the clue."
+      },
+      {
         "type": "Added",
         "text": "Explore archive-wide unique opponent rankings, shortest average separation in the largest connected group, and its longest shortest connection. Search by wrestler or alias and open profiles directly from the rankings."
       },

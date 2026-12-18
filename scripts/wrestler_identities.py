@@ -12,6 +12,9 @@ CANONICAL_NAMES = [
     # Reviewed distinct in-ring aliases; both occur as separate source profiles.
     # https://www.wwe.com/index.php/superstars/hulkhogan
     ("Hulk Hogan", ["Hulk Hogan", "Hollywood Hogan", "Hollywood Hulk Hogan"]),
+    # AEW June 8, 2022 results identify "Hangman" Page versus David Finlay.
+    # https://www.allelitewrestling.com/post/aew-dynamite-results-for-june-8-2022
+    ("Adam Page", ["Adam Page", "Hangman Page", "Hangman Adam Page"]),
     ("AJ Styles", ["AJ Styles"]),
     ("AJ Lee", ["AJ Lee"]),
     ("AR Fox", ["AR Fox"]),
