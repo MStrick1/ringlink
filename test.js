@@ -454,11 +454,48 @@ test('incorrectly merged wrestler report identifies existing combined profile an
 
 const PlotTwist=require('./plot-twist'),plotBank=require('./plot-twist-questions.json');
 test('Plot Twist uses reviewed questions, distinct choices and five unique rounds',()=>{
- assert.equal(PlotTwist.validate(plotBank).length,8);
+ assert.equal(PlotTwist.validate(plotBank).length,62);
  const original=JSON.stringify(plotBank),s=PlotTwist.start(plotBank,()=>0.37);
  assert.equal(s.rounds.length,5);assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
  assert.ok(s.rounds.every(q=>q.choices.length===4&&new Set(q.choices).size===4&&q.choices.includes(q.answer)));
  assert.equal(JSON.stringify(plotBank),original);
+});
+test('Plot Twist rotates unseen questions across games and avoids back-to-back repeats',()=>{
+ const all=new Set(),rng=()=>0.37;let history=[],previous=[];
+ const wholeGames=Math.floor(plotBank.length/5);
+ for(let i=0;i<wholeGames+4;i++){
+  const state=PlotTwist.start(plotBank,rng,history);
+  const ids=state.rounds.map(q=>q.id);
+  assert.equal(ids.length,5);assert.equal(new Set(ids).size,5);
+  assert.ok(ids.every(id=>!previous.includes(id)));
+  if(i<wholeGames)assert.ok(ids.every(id=>!all.has(id)));
+  if(i===wholeGames){
+   const remaining=plotBank.filter(q=>!all.has(q.id)).map(q=>q.id);
+   assert.deepEqual(new Set(ids.slice(0,remaining.length)),new Set(remaining));
+   assert.equal(state.seenIds.length,5);
+  }
+  for(const id of ids)all.add(id);
+  previous=ids;history=state.seenIds;
+ }
+ assert.equal(all.size,plotBank.length);
+});
+test('Plot Twist handles saved history, outdated IDs and small bank boundaries',()=>{
+ const rng=()=>0.37,small=plotBank.slice(0,8);
+ const first=PlotTwist.start(small,rng);
+ const input=['deleted-question',...first.seenIds,first.seenIds[0],null];
+ const second=PlotTwist.start(small,rng,input);
+ assert.ok(small.filter(q=>!first.seenIds.includes(q.id)).every(q=>second.rounds.some(r=>r.id===q.id)));
+ assert.equal(new Set(second.rounds.map(q=>q.id)).size,5);
+ assert.equal(second.seenIds.length,5);
+ assert.equal(input.length,8);
+ assert.deepEqual(PlotTwist.start(small,rng,{}),first);
+ assert.equal(PlotTwist.start(small.slice(0,5),rng,first.seenIds).rounds.length,5);
+});
+test('Plot Twist keeps history in local browser storage with a safe fallback',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/plot-twist.html'),'utf8');
+ assert.match(html,/localStorage.getItem\(historyKey\)/);
+ assert.match(html,/PlotTwist.start\(BANK,Math.random,seenIds\)/);
+ assert.match(html,/localStorage.setItem\(historyKey,JSON.stringify\(seenIds\)\)/);
 });
 test('Plot Twist score and spoiler-free result handle wrong answers and completion',()=>{
  let s=PlotTwist.start(plotBank,()=>0.37);assert.equal(PlotTwist.result(s),null);
@@ -472,6 +509,13 @@ test('Plot Twist rejects duplicate or invalid question data',()=>{
  assert.throws(()=>PlotTwist.validate([...plotBank,plotBank[0]]),/Invalid reviewed question/);
  assert.throws(()=>PlotTwist.validate(plotBank.slice(0,4)),/Not enough/);
  assert.throws(()=>PlotTwist.validate([{...plotBank[0],choices:['a','b','c','d']},...plotBank.slice(1)]),/Invalid reviewed question/);
+ for(const source of ['https://www.wwe.com.evil.example/article','http://www.wwe.com/article','https://user@www.wwe.com/article','https://www.wwe.com/','javascript:alert(1)','not a url']){
+  assert.throws(()=>PlotTwist.validate([{...plotBank[0],source},...plotBank.slice(1)]),/Invalid reviewed question/);
+ }
+ assert.ok(plotBank.some(q=>q.source.startsWith('https://www.allelitewrestling.com/')));
+ assert.equal(new Set(plotBank.map(q=>q.clue.toLowerCase())).size,plotBank.length);
+ assert.ok(plotBank.every(q=>!q.clue.toLowerCase().includes(q.answer.toLowerCase())));
+
 });
 
 
