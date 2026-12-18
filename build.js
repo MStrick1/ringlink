@@ -67,6 +67,16 @@ const MysteryWrestler=require('./mystery-wrestler');
 MysteryWrestler.validate(mysteryDaily);
 assert.equal(mysteryDaily.length,40,'Preserve the v1 daily schedule; do not reorder or append');
 const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('./game-pairs').names,{debutYears:original.meta?.mysteryDebutYears||{},careers:mysteryCareers,lookupCareer});
+// Every shipped puzzle should resolve to exactly one reviewed career.
+const {reviewFor}=require('./promotion-reviews');
+const reviewedMysteries=new Set();
+for(const puzzle of [...mysteryDaily,...mysteryRandom]){
+ const review=reviewFor(puzzle);
+ assert.ok(review,'Missing or ambiguous career review: '+puzzle.name);
+ assert.ok(puzzle.references?.some(r=>r.url===review.sources[0].url),'Missing career citation: '+puzzle.name);
+ reviewedMysteries.add(review.name);
+}
+console.log('Reviewed Mystery Wrestler identities:',reviewedMysteries.size);
 const mysteryPage=read('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
 fs.writeFileSync(path.join(__dirname,'dist/mystery-wrestler.html'),mysteryPage);
 const ringNameBank=require('./ringname-questions.json');

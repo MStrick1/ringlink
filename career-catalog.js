@@ -32,11 +32,13 @@ function readCatalog({sources,wrestlers}){
 // Read back the same verified lists used for grid answers and Explorer.
 // Only index the questions requested, not a second copy of the full archive.
 function mysteryLookup(bank){
+ const {reviewFor}=require('./promotion-reviews');
  const model=prepare(bank);
  return q=>{
   const ids=new Set([q.name,...q.aliases].map(model.resolve).filter(id=>id!==null));
-  if(ids.size!==1)return null;
-  return profileFacts(model,bank.roster[[...ids][0]][0]);
+  const review=reviewFor(q);
+  const facts=ids.size===1?profileFacts(model,bank.roster[[...ids][0]][0]):null;
+  return review?{...facts,review}:facts;
  };
 }
 module.exports={readCatalog,mysteryLookup};

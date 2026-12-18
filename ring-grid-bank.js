@@ -1,4 +1,5 @@
 /* Build a compact positive-evidence grid index, separately from the connection archive. */
+const {validAlias,validAppearance}=require('./trivia-identities');
 const Grid=require('./ring-grid');
 const {special,promotions,historicalEvent,correctCard,wweEcw}=require('./mystery-career-clues');
 const {normalize}=Grid;
@@ -37,7 +38,13 @@ const seriesPrefix=new RegExp(eventSeries.prefix,'i');
 const opponents=['John Cena','The Undertaker','Chris Jericho','Randy Orton','Triple H','Hulk Hogan','Ric Flair','Shawn Michaels','AJ Styles','CM Punk','Rey Mysterio','Sting','Kurt Angle','Seth Rollins','Roman Reigns','Bryan Danielson','Kenny Omega','Jon Moxley','Adam Copeland','Christian Cage','Samoa Joe','Jeff Hardy','The Rock','Becky Lynch','Charlotte Flair','Bayley','Asuka','Mercedes Moné','Natalya','Rhea Ripley'];
 const shared=/^(?:butcher|thebutcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico)$/;
 const eligible=n=>/\p{L}/u.test(n)&&!shared.test(normalize(n))&&!/[,;]/.test(n);
-const disputed={shinsukenakamura:new Set(['AEW']),beckylynch:new Set(['AEW'])};
+const disputed={
+ shinsukenakamura:new Set(['AEW']),beckylynch:new Set(['AEW']),
+ // Reused names (including sons or later performers) and a tribute card.
+ daveyboysmith:new Set(['WCPBTW','AEW']),dynamitekid:new Set(['GCW']),
+ awesomekong:new Set(['WCW']),mvp:new Set(['WCW']),brethart:new Set(['ECW']),
+ christian:new Set(['OVW']),carlito:new Set(['AEW'])
+};
 // Only corroborated event branding or an unmistakable event family qualifies
 // a promotion. A bare source promotion ID is not enough for a grid answer.
 function promotionAndSeries(m){
@@ -91,7 +98,7 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100,catalog=requi
  const roster=names.filter(eligible).map(n=>[n,...new Set([...(graph.aliases.get(n)||[]),...(extra.get(n)||[])])].filter((a,i)=>{
   if(i===0)return true;
   const k=normalize(a),source=owners.get(k),claim=claims.get(k);
-  return typeof a==='string'&&a.trim()&&k!==normalize(n)&&!shared.test(k)&&!/\(\s*c\s*\)$|\[\s*c\s*\]$/i.test(a)&&(!source||source.size===1&&source.has(n))&&(!claim||claim.size===1&&claim.has(n));
+  return typeof a==='string'&&a.trim()&&validAlias(n,a)&&k!==normalize(n)&&!shared.test(k)&&!/\(\s*c\s*\)$|\[\s*c\s*\]$/i.test(a)&&(!source||source.size===1&&source.has(n))&&(!claim||claim.size===1&&claim.has(n));
  }));
  const byName=new Map(roster.map((n,i)=>[n[0],i]));
  const facts=new Map(),witnesses=[],witnessIds=new Map();
@@ -108,9 +115,10 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100,catalog=requi
   const c=facts.get(key);if(!c.members.has(id))c.members.set(id,w);
  }
  function appearance(id,m){
+  if(m)m=correctCard(m);
   if(!m?.event||!m.date||!m.kind)return;
   const n=roster[id][0],blocked=disputed[normalize(n)]||new Set();
-  if(promotions([m.promotion]).some(p=>blocked.has(p)))return;
+  if(!validAppearance(n,m)||promotions([m.promotion]).some(p=>blocked.has(p)))return;
   const y=Number(String(m.date).match(/^(\d{4})(?:$|[-/.])/)?.[1]);
   if(y>=1950&&y<=2029)add(id,'decade',Math.floor(y/10)*10+'s',m);
   const f=promotionAndSeries(m);
@@ -157,6 +165,21 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100,catalog=requi
    const ref={event:label||event,date:'',promotion:p,kind:'Reviewed career reference',url};
    add(id,'promotion',p==='WWE'?'WWF / WWE':p,ref);
    if(event)add(id,'event',event,ref);
+  }
+ }
+ // Attach reviewed promotion credits to a unique primary name even when
+ // the archive keeps several gimmicks separate. Never merge graph nodes.
+ if(catalog===require('./wrestler-careers.json')){
+  for(const {name,group,sources} of require('./promotion-reviews').reviews){
+   const exact=owners.get(normalize(name));
+   const candidates=exact||new Set(group.flatMap(a=>[...(owners.get(normalize(a))||[])]));
+   if(candidates.size!==1)continue;
+   const owner=[...candidates][0],id=byName.get(owner);
+   if(id===undefined)continue;
+   for(const source of sources)for(const p of source.promotions){
+    if(disputed[normalize(owner)]?.has(p))continue;
+    add(id,'promotion',p==='WWE'?'WWF / WWE':p,{event:name+' career history',promotion:p,kind:'Reviewed career reference',url:source.url});
+   }
   }
  }
  const minimumChoices=graph.roster.length>=100?9:1;

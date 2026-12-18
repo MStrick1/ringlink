@@ -1,4 +1,5 @@
 /* Positive appearance facts for trivia, not opposing-side edges or career totals. */
+const {validAppearance}=require('./trivia-identities');
 const {normalize}=require('./mystery-wrestler');
 const majorGroups=[
  ['WWE','WWF','World Wrestling Entertainment','World Wrestling Federation','NXT','WWWF'],
@@ -15,7 +16,8 @@ const majorGroups=[
  ['PROGRESS','PROGRESS Wrestling'],['AWA','American Wrestling Association'],['SMW','Smoky Mountain Wrestling'],
  ['USWA','United States Wrestling Association'],['WCCW','World Class Championship Wrestling'],
  ['SHIMMER','Shimmer Women Athletes'],['SHINE','Shine Wrestling'],['OVW','Ohio Valley Wrestling'],
- ['FCW','Florida Championship Wrestling'],['IWA Mid-South','IWA MS'],['DEFY','DEFY Wrestling']
+ ['FCW','Florida Championship Wrestling'],['IWA Mid-South','IWA MS'],['DEFY','DEFY Wrestling'],
+ ...["Beyond Wrestling", "FSW", "IWC", "Michinoku Pro", "Riot City Wrestling", "AJW", "BJW", "CWA (Austria)", "CWF", "DGUSA", "DSW", "FMW", "GAEA", "GFW", "Georgia Championship Wrestling", "HOH", "HUSTLE", "HWA", "IGF", "IWA Japan", "IWE", "JCP", "JWA", "JWP", "LLPW", "Lucha Underground", "Marigold", "NEO", "NWF", "PWFG", "SWS", "Stampede Wrestling", "UPW", "UWA", "WAR", "WRESTLE-1", "WSU", "WWC", "ZERO1"].map(p=>[p])
 ];
 const aliases=new Map(majorGroups.flatMap(g=>g.map(n=>[normalize(n),g[0]])));
 const order=new Map(majorGroups.map((g,i)=>[g[0],i]));
@@ -147,6 +149,9 @@ function apply(q,career={},witnesses=q.evidence,lookupCareer){
  const s=supplement(q),refs=[...(q.references||[]),...(s.references||[])],leaks=v=>[q.name,...q.aliases].map(normalize).some(k=>k.length>=4&&normalize(v).includes(k));
  const profile=lookupCareer?.(q);
  const verified=profile?.promotions||[];
+ const review=profile?.review;
+ const reviewed=review?.sources.flatMap(source=>source.promotions)||[];
+ for(const source of review?.sources||[])refs.push({label:source===review.sources[0]?'Career history · '+review.name:source.promotions.join(', ')+' · '+review.name,url:source.url});
  // A cached summary may still contain the original mislabeled promotion.
  // Rebuild backed credits from the corrected records, keeping independent ones.
  const original=career.promotionReferences||[];
@@ -155,17 +160,23 @@ function apply(q,career={},witnesses=q.evidence,lookupCareer){
  const corrected=original.map(historicalEvent);
  witnesses=witnesses.map(historicalEvent);
  const evidence=q.evidence.map(historicalEvent);
- const raw=[...verified.map(f=>f.label),...evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...corrected.map(m=>m.promotion),...independent,...(s.promotions||[])];
+ // The production import maps thousands of unrelated cards to the same
+ // promotion IDs. Use reviewed careers and corroborated grid facts for
+ // audited people. Keep the legacy evidence path for other question banks.
+ const raw=[...reviewed,...verified.map(f=>f.label),...(s.promotions||[])];
+ if(!review)raw.push(...evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...corrected.map(m=>m.promotion),...independent);
  const disputed=new Set(s.disputedPromotions||[]);
  const p=promotions(raw).filter(n=>!leaks(n)&&!disputed.has(n));
- const candidates=[...witnesses,...(career.stipulations||[])].map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
+ const supported=m=>!review||validAppearance(q.name,m)&&promotions([historicalEvent(m).promotion]).some(n=>p.includes(n));
+ const candidates=[...witnesses,...(career.stipulations||[])].filter(supported).map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
  candidates.sort((a,b)=>stipulations.findIndex(x=>x[0]===a.label)-stipulations.findIndex(x=>x[0]===b.label)||String(a.match.date).localeCompare(String(b.match.date)));
  const chosen=s.stipulation?{label:s.stipulation}:candidates[0];
  const clues=q.clues.map(c=>({...c}));
  clues[3]=eventClue(evidence[0]);
- const appearances=[...evidence,...witnesses,...corrected].filter(m=>/^\d{4}(?:$|[-/.])/.test(String(m.date))&&!promotions([m.promotion]).some(p=>disputed.has(p))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const appearances=[...evidence,...witnesses,...corrected].filter(supported).filter(m=>/^\d{4}(?:$|[-/.])/.test(String(m.date))&&!promotions([m.promotion]).some(p=>disputed.has(p))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const earliest=appearances[0],year=Number(String(earliest?.date||'').slice(0,4));
- if(s.debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+s.debut+'.'};
+ const debut=review?.debut||s.debut;
+ if(debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+debut+'.'};
  else if(Number.isInteger(career.debut)&&career.debut>=1800&&career.debut<=year)clues[0]={label:'Career debut',text:'My listed in-ring debut year is '+career.debut+'.'};
  else if(clues[0].label==='Match history'&&year>=1800&&year<=2100){
   clues[0]={label:'Match history',text:'I was already wrestling by '+year+'.'};
@@ -186,7 +197,8 @@ function apply(q,career={},witnesses=q.evidence,lookupCareer){
   for(const f of events)refs.push({label:f.record[0],url:f.record[4]});
  }
  for(const name of p){
-  const ref=[...corrected,...witnesses].find(x=>promotions([x.promotion]).includes(name));
+  if(review&&reviewed.includes(name))continue;
+  const ref=review?null:[...corrected,...witnesses].find(x=>promotions([x.promotion]).includes(name));
   const fact=verified.find(f=>promotions([f.label]).includes(name));
   if(!ref?.url&&fact&&!refs.some(r=>r.url===fact.record[4]))refs.push({label:name+' · '+fact.record[0],url:fact.record[4]});
   if(ref?.url){const m=historicalEvent(ref);refs.push({label:m.promotion+' · '+m.event+' ('+m.date+')',url:m.url});}
