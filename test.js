@@ -340,7 +340,7 @@ test('decluttered game actions follow current state and retain secondary feature
 test('connection paths show compact evidence and retain match links on expansion',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
  const start=html.indexOf('function renderPath('),end=html.indexOf('function pair()',start);
- const fixture="const make=(tag,txt,cls)=>({tag,txt,cls,children:[],open:false,append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},addEventListener(k,f){this[k]=f}});const graph={edges:()=>Array.from({length:12},()=>({promotion:'P',event:'E',date:'2001-01-01',kind:'Singles',sides:[['A'],['B']]}))};const profileNameButton=n=>make('button',n);const reportButton=()=>make('button','flag');const finished=false;let links=0;const appendMatchLinks=()=>links++;";
+ const fixture="const Arcade={badge:n=>make('span',n),eventTitle:(el,p,e)=>el.append(p,e)};const make=(tag,txt,cls)=>({tag,txt,cls,children:[],open:false,append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},addEventListener(k,f){this[k]=f}});const graph={edges:()=>Array.from({length:12},()=>({promotion:'P',event:'E',date:'2001-01-01',kind:'Singles',sides:[['A'],['B']]}))};const profileNameButton=n=>make('button',n);const reportButton=()=>make('button','flag');const finished=false;let links=0;const appendMatchLinks=()=>links++;";
  const result=new Function(fixture+html.slice(start,end)+";const root=make('div');renderPath(['A','B'],root,false);const d=root.children[1];if(d.tag!=='details'||d.open||links!==0)throw Error('not compact');d.open=true;d.toggle();if(links!==10)throw Error('missing evidence');const body=d.children[1];body.children.at(-1).remove=()=>body.children.pop();body.children.at(-1).onclick();if(links!==12)throw Error('missing remaining records');return root.children.length;")();
  assert.equal(result,3);
 });
@@ -937,6 +937,8 @@ test('Daily and random mysteries use source-only promotions and events without c
  const original=buildMysteryBank(g,[['Alpha']])[0];
  for(const q of [buildMysteryBank(g,[['Alpha']],{lookupCareer})[0],MysteryCareerClues.enrichDaily([original],g,{}, {},[],lookupCareer)[0]]){
   assert.match(q.clues[1].text,/WWE, ROH, PWG.*Final Battle/);
+  assert.deepEqual(q.clues[1].promotions,['WWE','ROH','PWG']);
+  assert.deepEqual(q.clues[1].events,['Final Battle']);
   assert.deepEqual(q.clues.slice(3),original.clues.slice(3));
   assert.deepEqual(q.evidence,original.evidence);
   for(const s of Object.values(catalog.sources))assert.ok(q.references.some(r=>r.url===s.url));
@@ -1009,5 +1011,17 @@ test('Mystery portraits cover all candidates and follow aliases in both modes',(
  for(const q of mysteryDaily)assert.ok(reviewFor(q).silhouette);
  for(const [name,type] of [['Keiji Muto','male'],['Trish Stratus','female'],['Mercedes Moné','female'],['Adam Page','male']]){
   assert.equal(reviewFor({name,aliases:[]}).silhouette,type);
+ }
+});
+
+test('each game menu links to all six games and marks the current page',()=>{
+ const {decorate,games}=require('./arcade'), read=path=>require('node:fs').readFileSync(path,'utf8');
+ for(const [id,[name]] of Object.entries(games)){
+  const html=decorate(read('frontend/'+(id==='index'?'template':id)+'.html'),id,read);
+  assert.ok(!/<!--(?:ARCADE|GAME_\w+|SCORE_LABEL)-->/.test(html),id);
+  const menu=html.match(/<nav aria-label="Games">([\s\S]*?)<\/nav>/)[1];
+  assert.equal(menu.match(/aria-current="page"/g).length,1);
+  assert.equal(menu.match(/<a /g).length,6);
+  assert.equal(menu.match(/aria-current="page"><svg.*?<\/svg>([^<]+)/)[1],name);
  }
 });

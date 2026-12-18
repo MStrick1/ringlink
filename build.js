@@ -50,14 +50,21 @@ fs.writeFileSync(path.join(__dirname,'dist',gridConfig.json),gridJSON);
 const config={gzip:gzipFile,json:jsonFile,bytes:compressed.length,hash,rankings:rankingFile,grid:gridConfig};
 const base=(process.env.RINGLINK_API_BASE||'').trim().replace(/\/$/,'');
 if(base&&!/^https?:\/\//i.test(base))throw Error('RINGLINK_API_BASE must be an HTTP(S) URL');
-const html=read('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*RING_GRID_CORE*/',()=>read('ring-grid.js')).replace('/*CODEC*/',()=>read('archive-codec.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*GAME_PAIRS*/',()=>read('game-pairs.js')).replace('/*CHALLENGES*/',()=>read('challenges.js')).replace('/*PLAYER_RECORDS*/',()=>read('player-records.js')).replace('/*DATABASE_REPORTS*/',()=>read('database-reports.js')).replace('/*ARCHIVE_CONFIG*/',()=>JSON.stringify(config)).replace('<!--CHANGELOG-->',()=>releaseNotes);
+const page=file=>require('./arcade').decorate(read(file),path.basename(file,'.html').replace('template','index'),read);
+function withProfile(q){
+ const name=q.name||q.answer;
+ const targets=new Set([name,...(q.aliases||[])].map(graph.resolve).filter(Boolean));
+ const profile=graph.resolve(name)||(targets.size===1?[...targets][0]:null);
+ return {...q,profile};
+}
+const html=page('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*RING_GRID_CORE*/',()=>read('ring-grid.js')).replace('/*CODEC*/',()=>read('archive-codec.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*GAME_PAIRS*/',()=>read('game-pairs.js')).replace('/*CHALLENGES*/',()=>read('challenges.js')).replace('/*PLAYER_RECORDS*/',()=>read('player-records.js')).replace('/*DATABASE_REPORTS*/',()=>read('database-reports.js')).replace('/*ARCHIVE_CONFIG*/',()=>JSON.stringify(config)).replace('<!--CHANGELOG-->',()=>releaseNotes);
 fs.writeFileSync(path.join(__dirname,'dist/index.html'),html);
 const plotBank=require('./plot-twist-questions.json');
 require('./plot-twist').validate(plotBank);
-const plotPage=read('frontend/plot-twist.html').replace('/*PLOT_TWIST*/',()=>read('plot-twist.js')).replace('/*PLOT_TWIST_BANK*/',()=>JSON.stringify(plotBank).replace(/</g,'\\u003c'));
+const plotPage=page('frontend/plot-twist.html').replace('/*PLOT_TWIST*/',()=>read('plot-twist.js')).replace('/*PLOT_TWIST_BANK*/',()=>JSON.stringify(plotBank.map(withProfile)).replace(/</g,'\\u003c'));
 fs.writeFileSync(path.join(__dirname,'dist/plot-twist.html'),plotPage);
 const neverBank=require('./never-say-never-bank').buildBank(graph,require('./game-pairs').names,hash);
-const neverPage=read('frontend/never-say-never.html').replace('/*NEVER_SAY_NEVER*/',()=>read('never-say-never.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*NEVER_SAY_NEVER_BANK*/',()=>JSON.stringify(neverBank).replace(/</g,'\\u003c'));
+const neverPage=page('frontend/never-say-never.html').replace('/*NEVER_SAY_NEVER*/',()=>read('never-say-never.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*NEVER_SAY_NEVER_BANK*/',()=>JSON.stringify(neverBank).replace(/</g,'\\u003c'));
 fs.writeFileSync(path.join(__dirname,'dist/never-say-never.html'),neverPage);
 const lookupCareer=require('./career-catalog').mysteryLookup(gridBank);
 const mysteryDailyAudit=[];
@@ -74,19 +81,20 @@ for(const puzzle of [...mysteryDaily,...mysteryRandom]){
  const review=reviewFor(puzzle);
  assert.ok(review,'Missing or ambiguous career review: '+puzzle.name);
  assert.ok(puzzle.references?.some(r=>r.url===review.sources[0].url),'Missing career citation: '+puzzle.name);
+ puzzle.profile=withProfile(puzzle).profile;
  puzzle.silhouette=review.silhouette;
  reviewedMysteries.add(review.name);
 }
 console.log('Reviewed Mystery Wrestler identities:',reviewedMysteries.size);
-const mysteryPage=read('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
+const mysteryPage=page('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
 fs.writeFileSync(path.join(__dirname,'dist/mystery-wrestler.html'),mysteryPage);
 const ringNameBank=require('./ringname-questions.json');
 require('./ringname').validate(ringNameBank);
 const ringNameAudit=require('./ringname-audit').auditBank(graph,ringNameBank);
 console.log('RingLink RingName alias audit:',JSON.stringify(ringNameAudit));
-const ringNamePage=read('frontend/ringname.html').replace('/*RINGNAME_CORE*/',()=>read('ringname.js')).replace('/*RINGNAME_BANK*/',()=>safeJSON(ringNameBank));
+const ringNamePage=page('frontend/ringname.html').replace('/*RINGNAME_CORE*/',()=>read('ringname.js')).replace('/*RINGNAME_BANK*/',()=>safeJSON(ringNameBank.map(withProfile)));
 fs.writeFileSync(path.join(__dirname,'dist/ringname.html'),ringNamePage);
-const gridPage=read('frontend/ring-grid.html').replace('/*RING_GRID_CORE*/',()=>read('ring-grid.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*RING_GRID_CONFIG*/',()=>safeJSON(gridConfig));
+const gridPage=page('frontend/ring-grid.html').replace('/*RING_GRID_CORE*/',()=>read('ring-grid.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*RING_GRID_CONFIG*/',()=>safeJSON({...gridConfig,noProfile:gridBank.roster.flatMap(([name],id)=>graph.resolve(name)===name?[]:[id])}));
 fs.writeFileSync(path.join(__dirname,'dist/ring-grid.html'),gridPage);
 console.log('RingLink RingGrid bank:',JSON.stringify({boards:gridBank.boards.length,categories:gridBank.categories.length,roster:gridBank.roster.length,minimumChoices:gridBank.minimumChoices,bytes:gridJSON.length,gzipBytes:gridGzip.length}));
 if(process.env.RINGLINK_REQUIRE_DAILY_COVERAGE==='1'&&!gridBank.boards.length)throw Error('RingGrid needs at least one solvable board for production');
