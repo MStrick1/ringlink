@@ -1,6 +1,8 @@
 /* Pure game rules for the archive-backed RingGrid. */
 const RingGrid=(()=>{
- const size=3,guessLimit=9;
+ const size=3,defaultMode='standard',modes=Object.freeze({casual:{label:'Casual',limit:15},standard:{label:'Standard',limit:12},hardcore:{label:'Hardcore',limit:9}});
+ const mode=value=>typeof value==='string'&&Object.hasOwn(modes,value)?value:defaultMode;
+ const limit=state=>modes[mode(state.mode)].limit;
  const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  function prepare(bank){
   const categories=new Map(bank.categories.map(c=>[c.id,{...c,members:new Map(c.members)}]));
@@ -72,10 +74,10 @@ const RingGrid=(()=>{
   }
   return bank;
  }
- function start(board){return {board,attempts:[],ended:false};}
+ function start(board,difficulty=defaultMode){return {board,mode:mode(difficulty),attempts:[],ended:false};}
  function filled(state){const out=Array(9).fill(null);for(const a of state.attempts)if(a.correct)out[a.cell]=a.id;return out;}
  function score(state){return state.attempts.filter(a=>a.correct).length;}
- function done(state){return state.ended||state.attempts.length>=guessLimit||score(state)===9;}
+ function done(state){return state.ended||state.attempts.length>=limit(state)||score(state)===9;}
  function guess(model,state,cell,id){
   if(done(state)||!Number.isInteger(cell)||cell<0||cell>=9||!Number.isInteger(id)||!model.bank.roster[id])return {state,status:'invalid'};
   if(filled(state)[cell]!==null)return {state,status:'filled'};
@@ -92,9 +94,13 @@ const RingGrid=(()=>{
   });
  }
  function restore(model,saved){
-  if(!saved||typeof saved!=='object'||!Array.isArray(saved.attempts)||saved.attempts.length>guessLimit)return null;
+  if(!saved||typeof saved!=='object'||!Array.isArray(saved.attempts))return null;
+  // Old saved games had a fixed nine-guess budget. Preserve that budget;
+  // a new game defaults to Standard.
+  const difficulty=saved.mode===undefined?'hardcore':saved.mode;
+  if(typeof difficulty!=='string'||!Object.hasOwn(modes,difficulty)||saved.attempts.length>modes[difficulty].limit)return null;
   const b=model.bank.boards.find(b=>b.id===saved.boardId);if(!b)return null;
-  let s=start(b);
+  let s=start(b,difficulty);
   for(const a of saved.attempts){if(!a)return null;const r=guess(model,s,a.cell,a.id);if(r.state===s)return null;s=r.state;}
   return saved.ended===true?finish(s):s;
  }
@@ -106,8 +112,8 @@ const RingGrid=(()=>{
   const board=options[Math.floor(rng()*options.length)];return {board,history:[...next,board.id]};
  }
  function share(state){if(!done(state))return null;const cells=filled(state).map((id,i)=>id!==null?'🟩':state.attempts.some(a=>a.cell===i)?'🟥':'⬛');
-  return 'RingLink · RingGrid\n'+[0,3,6].map(i=>cells.slice(i,i+3).join('')).join('\n')+'\n'+score(state)+'/9 · '+state.attempts.length+'/'+guessLimit+' guesses';
+  return 'RingLink · RingGrid · '+modes[mode(state.mode)].label+'\n'+[0,3,6].map(i=>cells.slice(i,i+3).join('')).join('\n')+'\n'+score(state)+'/9 · '+state.attempts.length+'/'+limit(state)+' guesses';
  }
- return {size,guessLimit,normalize,prepare,validate,pair,categoriesAt,choices,solution,start,filled,score,done,guess,finish,evidence,restore,chooseBoard,share};
+ return {size,modes,defaultMode,mode,limit,normalize,prepare,validate,pair,categoriesAt,choices,solution,start,filled,score,done,guess,finish,evidence,restore,chooseBoard,share};
 })();
 if(typeof module!=='undefined')module.exports=RingGrid;

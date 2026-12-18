@@ -16,24 +16,9 @@ const promoGroups={
  NOAH:/^(?:NOAH|Pro Wrestling NOAH)(?=$|[\s:#/+–—-])/i,
  PWG:/^(?:PWG|Pro Wrestling Guerrilla)(?=$|[\s:#/+–—-])/i,
 };
-const series=[
- ['WWE','WrestleMania',/^WrestleMania(?=$|[\s:#-])(?!(?:\s+(?:Backlash|Axxess|press conference|kickoff party)))/i],
- ['WWE','SummerSlam',/^SummerSlam(?=$|[\s:#-])/i],
- ['WWE','Royal Rumble (event)',/^Royal Rumble(?=$|[\s:#-])/i],
- ['WWE','Survivor Series',/^Survivor Series(?=$|[\s:#-])/i],
- ['WWE','NXT TakeOver',/^NXT TakeOver(?=$|[\s:#-])/i],
- ['AEW','Double or Nothing',/^Double or Nothing(?=$|[\s:#-])/i],
- ['AEW','All Out',/^All Out(?=$|[\s:#-])/i],
- ['AEW','Revolution',/^Revolution(?=$|[\s:#-])/i],
- ['AEW','Full Gear',/^Full Gear(?=$|[\s:#-])/i],
- ['AEW','All In',/^All In(?=$|[\s:#-])/i],
- ['WCW','Bash at the Beach',/^Bash at the Beach(?=$|[\s:#-])/i],
- ['WCW','Starrcade',/^Starrcade(?=$|[\s:#-])/i],
- ['NJPW','Wrestle Kingdom',/^Wrestle Kingdom(?=$|[\s:#-])/i],
- ['NJPW','G1 Climax',/^G1 Climax(?=$|[\s:#-])/i],
- ['TNA','Bound for Glory',/^Bound for Glory(?=$|[\s:#-])/i],
- ['TNA','Slammiversary',/^Slammiversary(?=$|[\s:#-])/i],
-];
+const eventSeries=require('./ring-grid-event-series.json');
+const series=eventSeries.series.map(([p,label,pattern])=>[p,label,new RegExp(pattern,'i')]);
+const seriesPrefix=new RegExp(eventSeries.prefix,'i');
 const opponents=['John Cena','The Undertaker','Chris Jericho','Randy Orton','Triple H','Hulk Hogan','Ric Flair','Shawn Michaels','AJ Styles','CM Punk','Rey Mysterio','Sting','Kurt Angle','Seth Rollins','Roman Reigns','Bryan Danielson','Kenny Omega','Jon Moxley','Adam Copeland','Christian Cage','Samoa Joe','Jeff Hardy','The Rock','Becky Lynch','Charlotte Flair','Bayley','Asuka','Mercedes Moné','Natalya','Rhea Ripley'];
 const shared=/^(?:butcher|thebutcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico)$/;
 const eligible=n=>/\p{L}/u.test(n)&&!shared.test(normalize(n))&&!/[,;]/.test(n);
@@ -43,7 +28,7 @@ const disputed={shinsukenakamura:new Set(['AEW']),beckylynch:new Set(['AEW'])};
 function promotionAndSeries(m){
  const event=String(m.event||'').trim(),raw=promotions([m.promotion]).filter(p=>Object.hasOwn(promoGroups,p));
  const branded=Object.entries(promoGroups).filter(([,re])=>re.test(event)).map(([p])=>p);
- const title=event.replace(/^(?:WWE|WWF|WWWF|AEW|WCW|ECW|ROH|NJPW|TNA|Impact Wrestling)\s+/i,'');
+ const title=event.replace(seriesPrefix,'');
  const found=series.filter(([p,,re])=>re.test(title)&&!(p==='WCW'&&title.toLowerCase().startsWith('starrcade')&&Number(String(m.date).slice(0,4))<1988)&&(branded.includes(p)||raw.includes(p)||p==='WWE'&&['WrestleMania','SummerSlam','Survivor Series','Royal Rumble'].some(s=>title.toLowerCase().startsWith(s.toLowerCase()))));
  // Explicit leading brand must agree with corrected source label; uncertain
  // joint events are omitted from promotion categories rather than guessed.
@@ -101,12 +86,19 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
    if(/\btag\b/i.test(m.kind))add(id,'match','Tag team match',m);
   }
  }
+ // Official match results independently verify the reported missing appearance.
+ // Apply to each uniquely resolved participant, but never modify graph edges.
+ const fullGear={event:'AEW Full Gear 2021',date:'2021-11-13',promotion:'AEW',kind:'Singles',url:'https://www.allelitewrestling.com/post/aew-full-gear-2021-results',sides:[['Hangman Adam Page'],['Kenny Omega']]};
+ for(const names of [['Hangman Adam Page','Adam Page','Hangman Page'],['Kenny Omega']]){
+  const resolved=new Set(names.flatMap(n=>[...(owners.get(normalize(n))||[])]));
+  if(resolved.size===1&&byName.has([...resolved][0]))appearance(byName.get([...resolved][0]),fullGear);
+ }
  for(const [id,[name]] of roster.entries()){
   const matches=new Set();
   for(const opponent of graph.neighbors(name))for(const m of graph.edges(name,opponent))matches.add(m);
   for(const m of matches)appearance(id,m);
   const c=Object.hasOwn(careers,name)?careers[name]:null;
-  for(const m of [...(c?.promotionReferences||[]),...(c?.stipulations||[])])appearance(id,m);
+  for(const m of [...(c?.promotionReferences||[]),...(c?.stipulations||[]),...(c?.gridReferences||[])])appearance(id,m);
  }
  for(const input of opponents){
   const name=graph.resolve(input);if(!name||!byName.has(name))continue;

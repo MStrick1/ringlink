@@ -1,0 +1,85 @@
+{
+  "prefix": "^(?:WWE|WWF|WWWF|AEW|WCW|ECW|ROH|NJPW|TNA|Impact Wrestling)\\s+",
+  "series": [
+    [
+      "WWE",
+      "WrestleMania",
+      "^WrestleMania(?=$|[\\s:#-])(?!(?:\\s+(?:Backlash|Axxess|press conference|kickoff party)))"
+    ],
+    [
+      "WWE",
+      "SummerSlam",
+      "^SummerSlam(?=$|[\\s:#-])"
+    ],
+    [
+      "WWE",
+      "Royal Rumble (event)",
+      "^Royal Rumble(?=$|[\\s:#-])"
+    ],
+    [
+      "WWE",
+      "Survivor Series",
+      "^Survivor Series(?=$|[\\s:#-])"
+    ],
+    [
+      "WWE",
+      "NXT TakeOver",
+      "^NXT TakeOver(?=$|[\\s:#-])"
+    ],
+    [
+      "AEW",
+      "Double or Nothing",
+      "^Double or Nothing(?=$|[\\s:#-])"
+    ],
+    [
+      "AEW",
+      "All Out",
+      "^All Out(?=$|[\\s:#-])"
+    ],
+    [
+      "AEW",
+      "Revolution",
+      "^Revolution(?=$|[\\s:#-])"
+    ],
+    [
+      "AEW",
+      "Full Gear",
+      "^Full Gear(?=$|[\\s:#-])"
+    ],
+    [
+      "AEW",
+      "All In",
+      "^All In(?=$|[\\s:#-])"
+    ],
+    [
+      "WCW",
+      "Bash at the Beach",
+      "^Bash at the Beach(?=$|[\\s:#-])"
+    ],
+    [
+      "WCW",
+      "Starrcade",
+      "^Starrcade(?=$|[\\s:#-])"
+    ],
+    [
+      "NJPW",
+      "Wrestle Kingdom",
+      "^Wrestle Kingdom(?=$|[\\s:#-])"
+    ],
+    [
+      "NJPW",
+      "G1 Climax",
+      "^G1 Climax(?=$|[\\s:#-])"
+    ],
+    [
+      "TNA",
+      "Bound for Glory",
+      "^Bound for Glory(?=$|[\\s:#-])"
+    ],
+    [
+      "TNA",
+      "Slammiversary",
+      "^Slammiversary(?=$|[\\s:#-])"
+    ]
+  ]
+}

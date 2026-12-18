@@ -779,7 +779,7 @@ test('RingGrid generates only distinct, fully solvable 3×3 layouts from starter
  assert.equal(RingGrid.solution(Array.from({length:9},()=>[0,1])),null);
  assert.throws(()=>RingGrid.validate({...bank,boards:[...bank.boards,{...bank.boards[0],id:'duplicate'}]}),/Duplicate grid layout/);
 });
-test('RingGrid accepts aliases and enforces distinct answers, nine guesses and non-consuming invalid attempts',()=>{
+test('RingGrid accepts aliases and enforces distinct answers, Hardcore nine guesses and non-consuming invalid attempts',()=>{
  const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:4}),model=RingGrid.prepare(bank),board=bank.boards[0];
  assert.equal(model.resolve('Edge'),model.resolve('Adam Copeland'));
  assert.equal(model.resolve('Adam Page'),model.resolve('Hangman Adam Page'));
@@ -787,7 +787,7 @@ test('RingGrid accepts aliases and enforces distinct answers, nine guesses and n
  assert.equal(model.resolve('Hollywood Hogan'),model.resolve('Hulk Hogan'));
  assert.equal(model.resolve('not a wrestler'),null);
  assert.ok(model.search('edge').includes(model.resolve('Adam Copeland')));
- let state=RingGrid.start(board);const solution=RingGrid.solution(Array.from({length:9},(_,i)=>RingGrid.choices(model,board,i)));
+ let state=RingGrid.start(board,'hardcore');const solution=RingGrid.solution(Array.from({length:9},(_,i)=>RingGrid.choices(model,board,i)));
  assert.equal(RingGrid.guess(model,state,0,null).state,state);
  const wrong=bank.roster.findIndex((_,id)=>!RingGrid.choices(model,board,0).includes(id));
  let r=RingGrid.guess(model,state,0,wrong);assert.equal(r.status,'wrong');state=r.state;
@@ -799,7 +799,7 @@ test('RingGrid accepts aliases and enforces distinct answers, nine guesses and n
  assert.equal(RingGrid.done(state),true);assert.equal(RingGrid.score(state),8);assert.equal(state.attempts.length,9);
  assert.equal(RingGrid.guess(model,state,8,solution[8]).state,state);
  const share=RingGrid.share(state);assert.match(share,/8\/9 · 9\/9 guesses/);assert.ok(!share.includes(bank.roster[solution[0]][0]));
- const saved={boardId:board.id,attempts:state.attempts.map(a=>({...a,correct:false})),ended:false};
+ const saved={boardId:board.id,mode:'hardcore',attempts:state.attempts.map(a=>({...a,correct:false})),ended:false};
  assert.deepEqual(RingGrid.restore(model,saved),state);
  assert.equal(RingGrid.restore(model,{...saved,attempts:[...state.attempts,{cell:8,id:solution[8]}]}),null);
  assert.equal(RingGrid.restore(model,{...saved,boardId:'missing'}),null);
@@ -834,4 +834,41 @@ test('RingGrid does not count teammates, Rumbles or known disputed promotion cla
  assert.equal(g.edges('John Cena','Becky Lynch').length,1);assert.ok(g.edges('Seth Rollins','Asuka').length===0);
  assert.equal(g.resolve('Other Wrestler'),null);
  const bank=buildGrid(g,{},'tiny');assert.equal(bank.boards.length,0);
+});
+
+test('RingGrid defaults to Standard, preserves difficulty and allows six/three/zero mistakes',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:3}),model=RingGrid.prepare(bank),board=bank.boards[0];
+ assert.equal(RingGrid.start(board).mode,'standard');assert.equal(RingGrid.limit(RingGrid.start(board)),12);
+ const solution=RingGrid.solution(Array.from({length:9},(_,i)=>RingGrid.choices(model,board,i)));
+ const bad=bank.roster.map((_,i)=>i).filter(id=>!RingGrid.choices(model,board,0).includes(id)).slice(0,6);
+ assert.equal(bad.length,6);
+ for(const [mode,limit] of [['hardcore',9],['standard',12],['casual',15]]){
+  let state=RingGrid.start(board,mode),mistakes=limit-9;
+  assert.equal(RingGrid.limit(state),limit);
+  for(const id of bad.slice(0,mistakes))state=RingGrid.guess(model,state,0,id).state;
+  const saved={boardId:board.id,mode,attempts:state.attempts,ended:false};
+  assert.deepEqual(RingGrid.restore(model,saved),state);
+  assert.equal(RingGrid.restore(model,{...saved,mode:'invalid'}),null);
+  for(let i=0;i<9;i++)state=RingGrid.guess(model,state,i,solution[i]).state;
+  assert.equal(RingGrid.score(state),9);assert.equal(state.attempts.length,limit);assert.equal(RingGrid.done(state),true);
+  assert.ok(RingGrid.share(state).includes(limit+'/'+limit+' guesses'));
+  assert.ok(RingGrid.share(state).includes(RingGrid.modes[mode].label));
+ }
+ const legacy=RingGrid.restore(model,{boardId:board.id,attempts:[],ended:false});
+ assert.equal(legacy.mode,'hardcore');assert.equal(RingGrid.limit(legacy),9);
+});
+test('RingGrid consumes grid-only rematch appearances and official Hangman Full Gear evidence',()=>{
+ const g=build(require('./data.json'));
+ const event={event:'AEW Full Gear 2023',date:'2023-11-18',promotion:'AEW',kind:'Singles',url:'https://example.com/rematch'};
+ // Synthetic membership fixture ensures Full Gear can occur in a full 3×3
+ // starter board; it is not production data.
+ const names=g.roster.filter(n=>n!=='Adam Page'&&n!=='Hangman Adam Page'&&n!=='Kenny Omega');
+ const careers=Object.fromEntries(names.map(n=>[n,{gridReferences:[event]}]));
+ const count=g.edgeCount,bank=buildGrid(g,careers,'fixture'),model=RingGrid.prepare(bank);
+ const category=model.categories.get('event-fullgear');assert.ok(category);
+ const id=model.resolve('Hangman Adam Page');assert.notEqual(id,null);
+ assert.equal(bank.witnesses[category.members.get(id)][4],'https://www.allelitewrestling.com/post/aew-full-gear-2021-results');
+ assert.equal(bank.witnesses[category.members.get(model.resolve('Kenny Omega'))][1],'2021-11-13');
+ const other=model.resolve(names[0]);assert.equal(bank.witnesses[category.members.get(other)][4],event.url);
+ assert.equal(g.edgeCount,count);assert.ok(!g.edges(g.resolve('Hangman Adam Page'),g.resolve('Kenny Omega')).some(x=>x.event==='AEW Full Gear 2021'));
 });
