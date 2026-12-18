@@ -1,11 +1,12 @@
 /* Build a compact positive-evidence grid index, separately from the connection archive. */
 const Grid=require('./ring-grid');
-const {special,promotions,historicalEvent}=require('./mystery-career-clues');
+const {special,promotions,historicalEvent,correctCard,wweEcw}=require('./mystery-career-clues');
 const {normalize}=Grid;
 const {readCatalog}=require('./career-catalog');
 const promoGroups={
  WWE:/^(?:WWE|WWF|WWWF|World Wrestling (?:Entertainment|Federation)|World Wide Wrestling Federation|NXT)(?=$|[\s:#/+–—-])/i,
  AEW:/^(?:AEW|All Elite Wrestling)(?=$|[\s:#/+–—-])/i,
+ WCPBTW:/^(?:WCP\s?BTW|World Classic Professional Big Time Wrestling)(?=$|[\s:#/+–—-])/i,
  WCW:/^(?:WCW|World Championship Wrestling)(?=$|[\s:#/+–—-])/i,
  ECW:/^(?:ECW|Extreme Championship Wrestling)(?=$|[\s:#/+–—-])/i,
  ROH:/^(?:ROH|Ring of Honor)(?=$|[\s:#/+–—-])/i,
@@ -39,21 +40,16 @@ const eligible=n=>/\p{L}/u.test(n)&&!shared.test(normalize(n))&&!/[,;]/.test(n);
 const disputed={shinsukenakamura:new Set(['AEW']),beckylynch:new Set(['AEW'])};
 // Only corroborated event branding or an unmistakable event family qualifies
 // a promotion. A bare source promotion ID is not enough for a grid answer.
-// WWE relaunched ECW as a brand in June 2006, not the original independent
-// promotion: https://corporate.wwe.com/about/news/2006/05-25-2006
-// Its last show was 2010-02-16: https://www.wwe.com/shows/ecw/archive/02162010/mainarticle
-function wweEcw(m){
- return /^\d{4}-\d{2}-\d{2}$/.test(String(m.date))&&m.date>='2006-06-11'&&m.date<='2010-02-16'&&/^(?:WWE\s+)?ECW(?=$|[\s:#-])/i.test(String(m.event).trim())&&promotions([m.promotion]).some(p=>p==='ECW'||p==='WWE');
-}
 function promotionAndSeries(m){
  if(wweEcw(m))return {promotions:['WWE'],series:[]};
+ m=correctCard(m);
  const event=String(m.event||'').trim(),raw=promotions([m.promotion]).filter(p=>Object.hasOwn(promoGroups,p));
  const branded=Object.entries(promoGroups).filter(([,re])=>re.test(event)).map(([p])=>p);
  const title=event.replace(seriesPrefix,'');
  const found=series.filter(([p,,re])=>re.test(title)&&!(p==='WCW'&&title.toLowerCase().startsWith('starrcade')&&Number(String(m.date).slice(0,4))<1988)&&(branded.includes(p)||raw.includes(p)||p==='WWE'&&['WrestleMania','SummerSlam','Survivor Series','Royal Rumble'].some(s=>title.toLowerCase().startsWith(s.toLowerCase()))));
  // Explicit leading brand must agree with corrected source label; uncertain
  // joint events are omitted from promotion categories rather than guessed.
- const joint=/^(?:WWE|WWF|AEW|WCW|ECW|ROH|NJPW|TNA|AAA|CMLL)\s*(?:x\s+|[&+/]\s*|vs\.?\s+)(?:WWE|WWF|AEW|WCW|ECW|ROH|NJPW|TNA|AAA|CMLL)\b/i.test(event);
+ const joint=/^(?:WWE|WWF|AEW|WCP\s?BTW|WCW|ECW|ROH|NJPW|TNA|AAA|CMLL)\s*(?:x\s+|[&+/]\s*|vs\.?\s+)(?:WWE|WWF|AEW|WCP\s?BTW|WCW|ECW|ROH|NJPW|TNA|AAA|CMLL)\b/i.test(event);
  const verified=joint?[]:branded.length?branded.filter(p=>raw.includes(p)):found.map(([p])=>p).filter(p=>raw.includes(p));
  return {promotions:[...new Set(verified)],series:found.filter(([p])=>verified.includes(p)).map(([,label])=>label)};
 }

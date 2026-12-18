@@ -13,6 +13,7 @@ GROUPS=(
     ("NXT",("WWE NXT","NXT"),("WWE","World Wrestling Entertainment")),
     ("WWE",("WWE","WWF","WWWF","World Wrestling Entertainment","World Wrestling Federation","World Wide Wrestling Federation"),()),
     ("AEW",("AEW","All Elite Wrestling"),()),
+    ("WCPBTW",("WCPBTW","WCP BTW","World Classic Professional Big Time Wrestling"),()),
     ("WCW",("WCW","World Championship Wrestling"),()),
     ("ECW",("ECW","Extreme Championship Wrestling"),()),
     ("ROH",("ROH","Ring of Honor"),()),

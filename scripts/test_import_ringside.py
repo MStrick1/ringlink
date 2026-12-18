@@ -489,6 +489,14 @@ class ImportTests(unittest.TestCase):
             self.assertNotIn(("series","WrestleMania","wwe"),keys_for_event(("WWE WrestleMania Backlash","2021-05-16","WWE","3")))
             self.assertNotIn(("series","Full Gear","wwe"),keys_for_event(("Full Gear","2021-11-13","WWE","4")))
 
+    def test_wcpbtw_fan_appreciation_night(self):
+        from event_promotions import correct_event_promotions
+        events={"1":("WCPBTW Fan Appreciation Night","2026-04-10","AEW","450848"),
+                "2":("WCP BTW Fan Appreciation Night","2026-04-10","AEW","450848"),
+                "3":("WCPBTW x AEW","2026-04-10","AEW","")}
+        fixed,_,_=correct_event_promotions(events)
+        self.assertEqual([fixed[k][2] for k in events],["WCPBTW","WCPBTW","AEW"])
+
     def test_explicit_event_brand_corrections_are_conservative(self):
         from event_promotions import correct_event_promotions
         events={"1":("WWE Friday Night SmackDown #1391","2026-04-17","AEW","1"),
