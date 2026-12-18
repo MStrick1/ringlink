@@ -951,9 +951,9 @@ test('Carlito gets WCPBTW and WWE without spurious AEW, independent ECW or champ
  const bank=buildGrid(g,careers,'test',{boardLimit:1}),lookupCareer=mysteryLookup(bank);
  const q=buildMysteryBank(g,[['Carlito']],{careers,lookupCareer})[0];
  assert.deepEqual(q.aliases,['Carlito Caribbean Cool']);
- assert.deepEqual(lookupCareer(q).promotions.map(f=>f.label),['WCPBTW','WWF / WWE']);
+ assert.deepEqual(lookupCareer(q).promotions.map(f=>f.label),['HOH','IGF','OVW','WCPBTW','WWC','WWF / WWE']);
  for(const item of [q,MysteryCareerClues.enrichDaily([q],g,careers,{},[],lookupCareer)[0]]){
-  assert.equal(item.clues[1].text,'I have wrestled for WWE, WCPBTW.');
+  assert.equal(item.clues[1].text,'I have wrestled for WWE, WCPBTW, OVW, HOH, IGF, WWC.');
   assert.ok(item.references.some(r=>r.label.startsWith('WCPBTW · WCPBTW Fan Appreciation Night')));
   assert.ok(item.references.every(r=>!/^AEW|^ECW/.test(r.label)));
   assert.equal(item.evidence[0].promotion,'WWE');
@@ -965,11 +965,40 @@ test('Mick Foley qualifies for Faced Sting × ECW via his Cactus Jack career',()
  // Synthetic opponents keep the category playable through grid compaction.
  const opponents=['Mick Foley','Ric Flair','Randy Savage','Hulk Hogan','Chris Jericho','Lex Luger'];
  const g=build({matches:opponents.map(name=>({...m,event:'WCW Fixture',promotion:'WCW',date:'1992-01-01',sides:[[name],['Sting']]}))});
- const model=RingGrid.prepare(buildGrid(g,{},'foley'));
+ const model=RingGrid.prepare(buildGrid(g,{},'foley',{boardLimit:500}));
  const id=model.resolve('Mick Foley');
  assert.equal(model.resolve('Cactus Jack'),id);
  assert.ok(RingGrid.pair(model,'opponent-facedsting','promotion-ecw').includes(id));
  const credit=RingGrid.profileFacts(model,'Mick Foley').promotions.find(f=>f.label==='ECW');
  assert.match(credit.record[0],/Cactus Jack/);
  assert.equal(g.edgeCount,opponents.length);
+});
+
+test('Every daily and random candidate has a sourced promotion review with unambiguous group aliases',()=>{
+ const {reviews,reviewFor}=require('./promotion-reviews');
+ assert.equal(reviews.length,require('./game-pairs').names.length);
+ for(const review of reviews)for(const name of review.group)assert.equal(reviewFor({name,aliases:[]}),review);
+ for(const q of mysteryDaily)assert.ok(reviewFor(q),q.name);
+ assert.equal(reviewFor({name:'The Great Muta',aliases:['Sting']}),null);
+});
+test('Muta keeps his Japanese career even in a WCW-only sample with a bad AEW credit',()=>{
+ const g=build({matches:[{...m,kind:'Singles',event:'WCW Clash of the Champions',promotion:'WCW',date:'1991-06-12',sides:[['The Great Muta'],['Lex Luger']]}],aliases:{'The Great Muta':['The Great Nita']}});
+ const careers={'The Great Muta':{promotions:['AEW'],promotionReferences:[{...m,event:'Local show',promotion:'AEW'}]}};
+ const lookupCareer=mysteryLookup(buildGrid(g,careers,'muta',{boardLimit:1}));
+ const q=buildMysteryBank(g,require('./game-pairs').names,{lookupCareer,careers}).find(q=>q.name==='The Great Muta');
+ assert.equal(q.name,'The Great Muta');
+ assert.ok(q.aliases.includes('Keiji Mutoh'));
+ assert.ok(!q.aliases.includes('The Great Nita'));
+ assert.match(q.clues[0].text,/1984/);
+ for(const name of ['WCW','NJPW','AJPW','NOAH','WRESTLE-1','TNA','Wrestle Kingdom'])assert.ok(q.clues[1].text.includes(name),name);
+ assert.doesNotMatch(q.clues[1].text,/AEW/);
+ assert.ok(q.references.some(r=>r.url.endsWith('/the-great-muta')));
+ assert.equal(g.edgeCount,1);
+});
+test('Split Foley gimmicks do not cost the canonical profile its ECW credit',()=>{
+ const g=build({matches:[{...m,sides:[['Mick Foley'],['Sting']]},{...m,sides:[['Cactus Jack'],['Vader']]}]});
+ const model=RingGrid.prepare(buildGrid(g,{},'split',{boardLimit:1}));
+ assert.ok(RingGrid.profileFacts(model,'Mick Foley').promotions.some(f=>f.label==='ECW'));
+ assert.notEqual(model.resolve('Mick Foley'),model.resolve('Cactus Jack'));
+ assert.equal(g.edges('Mick Foley','Vader').length,0);
 });

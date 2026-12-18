@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Improved",
+        "text": "Expand Mystery Wrestler promotion clues across the daily and random pools, including The Great Muta’s Japanese career. Use reviewed career histories and verified appearances to avoid misleading promotion labels."
+      },
+      {
         "type": "Fixed",
         "text": "Credit Mick Foley’s ECW run as Cactus Jack. Correct Carlito’s Fan Appreciation Night from AEW to WCPBTW, count WWE-era ECW tapings under WWE in Mystery Wrestler and hide champion markers from random puzzle aliases."
       },
