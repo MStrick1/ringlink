@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Fixed",
+        "text": "Credit Mick Foley’s ECW run as Cactus Jack. Correct Carlito’s Fan Appreciation Night from AEW to WCPBTW, count WWE-era ECW tapings under WWE in Mystery Wrestler and hide champion markers from random puzzle aliases."
+      },
+      {
         "type": "Improved",
         "text": "RingGrid, Mystery Wrestler and Wrestler Explorer now share sourced promotion and major event histories, including appearances missing from the connection archive."
       },

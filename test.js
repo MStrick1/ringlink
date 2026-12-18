@@ -942,3 +942,34 @@ test('Daily and random mysteries use source-only promotions and events without c
   for(const s of Object.values(catalog.sources))assert.ok(q.references.some(r=>r.url===s.url));
  }
 });
+
+test('Carlito gets WCPBTW and WWE without spurious AEW, independent ECW or champion aliases',()=>{
+ const card={...m,promotion:'AEW',event:'WCPBTW Fan Appreciation Night',date:'2026-04-10',sides:[['Carlito'],['Davey Boy Smith Jr.']]};
+ const taping={...m,promotion:'ECW',event:'ECW Taping',date:'2008-03-25',sides:[['Carlito'],['Shelton Benjamin']]};
+ const g=build({matches:[card,taping],aliases:{Carlito:['Carlito (c)','Carlito [C]','Carlito Caribbean Cool']}});
+ const careers={Carlito:{promotions:['AEW','ECW'],promotionReferences:[card,taping]}};
+ const bank=buildGrid(g,careers,'test',{boardLimit:1}),lookupCareer=mysteryLookup(bank);
+ const q=buildMysteryBank(g,[['Carlito']],{careers,lookupCareer})[0];
+ assert.deepEqual(q.aliases,['Carlito Caribbean Cool']);
+ assert.deepEqual(lookupCareer(q).promotions.map(f=>f.label),['WCPBTW','WWF / WWE']);
+ for(const item of [q,MysteryCareerClues.enrichDaily([q],g,careers,{},[],lookupCareer)[0]]){
+  assert.equal(item.clues[1].text,'I have wrestled for WWE, WCPBTW.');
+  assert.ok(item.references.some(r=>r.label.startsWith('WCPBTW · WCPBTW Fan Appreciation Night')));
+  assert.ok(item.references.every(r=>!/^AEW|^ECW/.test(r.label)));
+  assert.equal(item.evidence[0].promotion,'WWE');
+ }
+ const real={...card,event:'AEW Dynamite',date:'2025-01-01'};
+ assert.equal(MysteryCareerClues.historicalEvent(real).promotion,'AEW');
+});
+test('Mick Foley qualifies for Faced Sting × ECW via his Cactus Jack career',()=>{
+ // Synthetic opponents keep the category playable through grid compaction.
+ const opponents=['Mick Foley','Ric Flair','Randy Savage','Hulk Hogan','Chris Jericho','Lex Luger'];
+ const g=build({matches:opponents.map(name=>({...m,event:'WCW Fixture',promotion:'WCW',date:'1992-01-01',sides:[[name],['Sting']]}))});
+ const model=RingGrid.prepare(buildGrid(g,{},'foley'));
+ const id=model.resolve('Mick Foley');
+ assert.equal(model.resolve('Cactus Jack'),id);
+ assert.ok(RingGrid.pair(model,'opponent-facedsting','promotion-ecw').includes(id));
+ const credit=RingGrid.profileFacts(model,'Mick Foley').promotions.find(f=>f.label==='ECW');
+ assert.match(credit.record[0],/Cactus Jack/);
+ assert.equal(g.edgeCount,opponents.length);
+});

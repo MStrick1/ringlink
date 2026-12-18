@@ -2,7 +2,7 @@
 const {normalize,validate}=require('./mystery-wrestler');
 const {apply,eventClue}=require('./mystery-career-clues');
 const shared=/^(?:thebutcher|butcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico|reymysterio)$/;
-const allowed=n=>typeof n==='string'&&!!normalize(n)&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
+const allowed=n=>typeof n==='string'&&!!normalize(n)&&!/(?:\(\s*c\s*\)|\[\s*c\s*\])$/i.test(n.trim())&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
 function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={},careers={},lookupCareer}={}){
  const owners=new Map(),claims=new Map();
  function claim(map,name,owner){const k=normalize(name);if(!k)return;if(!map.has(k))map.set(k,new Set());map.get(k).add(owner);}
