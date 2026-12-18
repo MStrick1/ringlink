@@ -44,6 +44,10 @@
         "text": "Play Plot Twist, a standalone five-question wrestling storyline quiz inspired by reviewed alignment records, with shuffled choices, event references and spoiler-free score sharing."
       },
       {
+        "type": "Improved",
+        "text": "Expand Plot Twist from 8 to 62 sourced storyline questions across multiple wrestling promotions and eras. Replay draws unseen questions first and remembers question history in the same browser."
+      },
+      {
         "type": "Added",
         "text": "Play Never Say Never, a randomized matchup quiz using documented opposing-side matches and plausible pairs not found in the archive. Reveal historical match evidence and share spoiler-free scores."
       },
