@@ -872,3 +872,37 @@ test('RingGrid consumes grid-only rematch appearances and official Hangman Full 
  const other=model.resolve(names[0]);assert.equal(bank.witnesses[category.members.get(other)][4],event.url);
  assert.equal(g.edgeCount,count);assert.ok(!g.edges(g.resolve('Hangman Adam Page'),g.resolve('Kenny Omega')).some(x=>x.event==='AEW Full Gear 2021'));
 });
+test('RingGrid profile facts expose the exact same category membership and source even for categories unused on boards',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:1}),model=RingGrid.prepare(bank);
+ const p=RingGrid.profileFacts(model,'Hulk Hogan');assert.ok(p);
+ for(const [family,list] of [['promotion',p.promotions],['event',p.events]]){
+  const id=model.resolve('Hulk Hogan'),expected=[...model.categories.values()].filter(c=>c.family===family&&c.members.has(id));
+  assert.equal(list.length,expected.length);for(const fact of list){const c=expected.find(c=>c.label===fact.label);assert.deepEqual(fact.record,bank.witnesses[c.members.get(id)]);}
+ }
+ assert.equal(RingGrid.profileFacts(model,'Hollywood Hogan'),null); // canonical graph profile is required
+ assert.ok(bank.categories.some(c=>c.family==='promotion'&&!bank.boards.some(b=>[...b.rows,...b.cols].includes(c.id))));
+});
+test('Reviewed ROH and Full Gear appearances correct trivia/profile facts without inventing graph edges',()=>{
+ const fixture={matches:[
+  {...m,event:'WWE Raw',promotion:'WWE',kind:'Singles',sides:[['Kevin Owens'],['Sami Zayn']]},
+  {...m,event:'WWE Raw',promotion:'WWE',kind:'Singles',sides:[['Cody Rhodes'],['Jay Lethal']]},
+  {...m,event:'AEW Dynamite',promotion:'AEW',kind:'Singles',sides:[['Bandido'],['Brody King']]},
+  {...m,event:'AEW Dynamite',promotion:'AEW',kind:'Singles',sides:[['Cash Wheeler'],['Dax Harwood']]}
+ ],aliases:{'Kevin Owens':['Kevin Steen'],'Sami Zayn':['El Generico']}};
+ const g=build(fixture),n=g.edgeCount,bank=buildGrid(g,{},'fixture',{boardLimit:1}),model=RingGrid.prepare(bank);
+ for(const name of ['Kevin Owens','Sami Zayn','Cody Rhodes','Jay Lethal']){
+  const facts=RingGrid.profileFacts(model,name);assert.ok(facts.promotions.some(f=>f.label==='ROH'));
+ }
+ const kevin=RingGrid.profileFacts(model,'Kevin Owens').promotions.find(f=>f.label==='ROH');assert.equal(kevin.record[1],'2008-11-08');
+ assert.ok(kevin.record[5].includes('Kevin Steen'));
+ const cody=RingGrid.profileFacts(model,'Cody Rhodes');assert.ok(cody.events.some(f=>f.label==='Final Battle'&&f.record[1]==='2016-12-02'));
+ for(const name of ['Bandido','Brody King','Cash Wheeler','Dax Harwood']){
+  const f=RingGrid.profileFacts(model,name).events.find(f=>f.label==='Full Gear');assert.equal(f.record[1],'2025-11-22');assert.match(f.record[4],/allelitewrestling\.com/);
+ }
+ assert.equal(g.edgeCount,n);assert.equal(g.edges('Bandido','Cash Wheeler').length,0);
+ assert.equal(g.edges('Kevin Owens','Sami Zayn').length,1);
+});
+test('RingGrid separates WWE-era ECW brand from original ECW promotion',()=>{
+ assert.deepEqual(promotionAndSeries({event:'ECW Taping',promotion:'ECW',date:'2008-11-17'}).promotions,['WWE']);
+ assert.deepEqual(promotionAndSeries({event:'ECW Hardcore TV',promotion:'ECW',date:'1998-11-17'}).promotions,['ECW']);
+});

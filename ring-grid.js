@@ -26,6 +26,20 @@ const RingGrid=(()=>{
   }
   return {bank,categories,resolve,search};
  }
+ // Profile facts use exactly the category membership and witness that the
+ // game uses. Resolve only the canonical profile identity, never a shared alias.
+ function profileFacts(model,name){
+  const id=model.resolve(name);
+  if(id===null||model.bank.roster[id]?.[0]!==name)return null;
+  const out={promotions:[],events:[]};
+  for(const c of model.categories.values()){
+   if(c.family!=='promotion'&&c.family!=='event')continue;
+   const w=c.members.get(id);if(w===undefined)continue;
+   out[c.family==='promotion'?'promotions':'events'].push({label:c.label,record:model.bank.witnesses[w]});
+  }
+  for(const list of Object.values(out))list.sort((a,b)=>a.label.localeCompare(b.label));
+  return out;
+ }
  function pair(model,a,b){
   const x=model.categories.get(a)?.members,y=model.categories.get(b)?.members;
   if(!x||!y)return [];
@@ -114,6 +128,6 @@ const RingGrid=(()=>{
  function share(state){if(!done(state))return null;const cells=filled(state).map((id,i)=>id!==null?'🟩':state.attempts.some(a=>a.cell===i)?'🟥':'⬛');
   return 'RingLink · RingGrid · '+modes[mode(state.mode)].label+'\n'+[0,3,6].map(i=>cells.slice(i,i+3).join('')).join('\n')+'\n'+score(state)+'/9 · '+state.attempts.length+'/'+limit(state)+' guesses';
  }
- return {size,modes,defaultMode,mode,limit,normalize,prepare,validate,pair,categoriesAt,choices,solution,start,filled,score,done,guess,finish,evidence,restore,chooseBoard,share};
+ return {size,modes,defaultMode,mode,limit,normalize,prepare,profileFacts,validate,pair,categoriesAt,choices,solution,start,filled,score,done,guess,finish,evidence,restore,chooseBoard,share};
 })();
 if(typeof module!=='undefined')module.exports=RingGrid;
