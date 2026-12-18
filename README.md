@@ -181,6 +181,8 @@ The build generates up to 100 distinct layouts from documented appearance decade
 
 ### Reviewing Mystery Wrestler promotions
 
+Assign each new candidate’s primary ring name to a portrait in `mystery-silhouettes.json`. All aliases and both modes use that same portrait.
+
 Each group in `game-pairs.js` has one record in `mystery-promotions.json`, keyed by its first name. The profile slug links to The SmackDown Hotel's promotion history. Keep the in-ring credits under `promotions` and add independently sourced credits under `other`. Exclude commentary, managerial roles, contracts without matches and unrelated performers with similar names. These histories are curated and can still miss guest spots and regional appearances.
 
 The build checks both puzzle banks for a unique review and a source link. Reviewed credits supplement RingGrid and Explorer where the identity is clear. Mystery Wrestler also reads corroborated grid facts and the existing reviewed supplements. Raw promotion IDs alone are unreliable in the imported archive. Run `npm test` and `RINGLINK_IMPORT_RINGSIDE=1 npm run build` to check the full pool.

@@ -74,6 +74,7 @@ for(const puzzle of [...mysteryDaily,...mysteryRandom]){
  const review=reviewFor(puzzle);
  assert.ok(review,'Missing or ambiguous career review: '+puzzle.name);
  assert.ok(puzzle.references?.some(r=>r.url===review.sources[0].url),'Missing career citation: '+puzzle.name);
+ puzzle.silhouette=review.silhouette;
  reviewedMysteries.add(review.name);
 }
 console.log('Reviewed Mystery Wrestler identities:',reviewedMysteries.size);

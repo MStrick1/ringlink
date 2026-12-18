@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Added",
+        "text": "Start daily and random Mystery Wrestler puzzles with a male or female silhouette beside the opening question."
+      },
+      {
         "type": "Improved",
         "text": "Expand Mystery Wrestler promotion clues across the daily and random pools, including The Great Muta’s Japanese career. Use reviewed career histories and verified appearances to avoid misleading promotion labels."
       },
