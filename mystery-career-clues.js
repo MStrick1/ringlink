@@ -203,6 +203,7 @@ function apply(q,career={},witnesses=q.evidence,lookupCareer){
   if(!ref?.url&&fact&&!refs.some(r=>r.url===fact.record[4]))refs.push({label:name+' · '+fact.record[0],url:fact.record[4]});
   if(ref?.url){const m=historicalEvent(ref);refs.push({label:m.promotion+' · '+m.event+' ('+m.date+')',url:m.url});}
  }
+ if(p.length){clues[1].promotions=p;clues[1].events=events.map(f=>f.label);}
  const unique=[...new Map(refs.map(r=>[r.url+'|'+r.label,r])).values()];
  return {...q,clues,evidence,...(unique.length?{references:unique}:{})};
 }
