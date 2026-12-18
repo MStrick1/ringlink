@@ -2,6 +2,7 @@
 const Grid=require('./ring-grid');
 const {special,promotions,historicalEvent}=require('./mystery-career-clues');
 const {normalize}=Grid;
+const {readCatalog}=require('./career-catalog');
 const promoGroups={
  WWE:/^(?:WWE|WWF|WWWF|World Wrestling (?:Entertainment|Federation)|World Wide Wrestling Federation|NXT)(?=$|[\s:#/+–—-])/i,
  AEW:/^(?:AEW|All Elite Wrestling)(?=$|[\s:#/+–—-])/i,
@@ -56,7 +57,7 @@ function promotionAndSeries(m){
  const verified=joint?[]:branded.length?branded.filter(p=>raw.includes(p)):found.map(([p])=>p).filter(p=>raw.includes(p));
  return {promotions:[...new Set(verified)],series:found.filter(([p])=>verified.includes(p)).map(([,label])=>label)};
 }
-function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
+function buildBank(graph,careers={},archiveHash='',{boardLimit=100,catalog=require('./wrestler-careers.json')}={}){
  const owners=new Map();
  for(const name of graph.roster)for(const a of [name,...(graph.aliases.get(name)||[])]){
   const key=normalize(a);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(name);
@@ -64,6 +65,26 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
  // Reuse RingLink's reviewed name groups without changing graph identities.
  // Only groups with one uniquely identified owner may contribute extra aliases.
  const reviewedGroups=[...require('./game-pairs').names,...require('./mystery-wrestler-daily.json').map(q=>[q.name,...q.aliases])];
+ const entries=readCatalog(catalog);
+ const groups=new Map();
+ for(const group of reviewedGroups)for(const alias of group){
+  const k=normalize(alias);
+  if(!groups.has(k))groups.set(k,new Set());
+  for(const n of group)groups.get(k).add(n);
+ }
+ const names=graph.roster.slice(),credits=new Map();
+ for(const {name,records} of entries){
+  const aliases=groups.get(normalize(name))||[name];
+  const matches=new Set([...aliases].flatMap(a=>[...(owners.get(normalize(a))||[])]));
+  if(matches.size>1||!eligible(name))continue;
+  const owner=matches.size?[...matches][0]:name;
+  if(!matches.size){
+   names.push(name);
+   owners.set(normalize(name),new Set([name]));
+  }
+  if(credits.has(owner))throw Error('Duplicate career identity: '+owner);
+  credits.set(owner,records);
+ }
  const extra=new Map(),claims=new Map();
  for(const group of reviewedGroups){
   const resolved=new Set(group.flatMap(n=>[...(owners.get(normalize(n))||[])]));
@@ -71,7 +92,7 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
   const [name]=resolved;if(!extra.has(name))extra.set(name,new Set());
   for(const a of group){const k=normalize(a);if(!claims.has(k))claims.set(k,new Set());claims.get(k).add(name);extra.get(name).add(a);}
  }
- const roster=graph.roster.filter(eligible).map(n=>[n,...new Set([...(graph.aliases.get(n)||[]),...(extra.get(n)||[])])].filter((a,i)=>{
+ const roster=names.filter(eligible).map(n=>[n,...new Set([...(graph.aliases.get(n)||[]),...(extra.get(n)||[])])].filter((a,i)=>{
   if(i===0)return true;
   const k=normalize(a),source=owners.get(k),claim=claims.get(k);
   return typeof a==='string'&&a.trim()&&k!==normalize(n)&&!shared.test(k)&&!/\(\s*c\s*\)$|\[\s*c\s*\]$/i.test(a)&&(!source||source.size===1&&source.has(n))&&(!claim||claim.size===1&&claim.has(n));
@@ -131,23 +152,16 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
    if(m)add(id,'opponent','Faced '+name,m);
   }
  }
- // Existing reviewed career corrections supplement incomplete source data.
- // Each entry has its own already-reviewed event or career reference.
- const reviewed=[
-  [['Hulk Hogan','Hollywood Hogan'],'WCW','WCW World Championship history','https://www.wwe.com/titlehistory/wcw-world-championship'],
-  [['Hulk Hogan','Hollywood Hogan'],'NJPW','Hulk Hogan career history','https://wrestlingdb.org/wrestlers/hulk-hogan/'],
-  [['Hulk Hogan','Hollywood Hogan'],'TNA','Hulk Hogan career history','https://www.thesmackdownhotel.com/wrestlers/hulk-hogan'],
-  [['Shinsuke Nakamura'],'NJPW','WWE: NJPW career beginning in 2002','https://www.wwe.com/shows/wwenxt/article/shinsuke-nakamura-signs-wwe-nxt'],
-  [['Shinsuke Nakamura'],'NOAH','NOAH: Great Muta match (2023)','https://www.cagematch.net/?id=111&nr=65866'],
-  [['Shinsuke Nakamura'],'CMLL','CMLL: June 2013 match results','https://luchadb.com/events/201306cmll.php'],
-  [['Hangman Adam Page','Adam Page','Hangman Page'],'NJPW','NJPW G1 Climax 2018','https://www.prowrestlinghistory.com/supercards/japan/newjapan/climax.html'],
-  [['Hangman Adam Page','Adam Page','Hangman Page'],'PWG','PWG All Star Weekend 14 results','https://wrestlingrecaps.com/2018/06/15/pwg-all-star-weekend-14-night-one-4-20-2018/'],
-  [['Hangman Adam Page','Adam Page','Hangman Page'],'ROH','Career appearances including ROH','https://www.onlineworldofwrestling.com/profile/adam-page/'],
- ];
- for(const [names,p,event,url] of reviewed){
-  const resolved=[...new Set(names.map(n=>graph.resolve(n)).filter(Boolean))];
-  if(resolved.length!==1||!byName.has(resolved[0]))continue;
-  add(byName.get(resolved[0]),'promotion',p,{event,date:'',promotion:p,kind:'Reviewed career reference',url});
+ // Keep a specific match as the preferred citation when one exists.
+ for(const [name,records] of credits){
+  const id=byName.get(name);
+  if(id===undefined)continue;
+  for(const {promotion:p,event,label,url} of records){
+   if(disputed[normalize(name)]?.has(p))continue;
+   const ref={event:label||event,date:'',promotion:p,kind:'Reviewed career reference',url};
+   add(id,'promotion',p==='WWE'?'WWF / WWE':p,ref);
+   if(event)add(id,'event',event,ref);
+  }
  }
  const minimumChoices=graph.roster.length>=100?9:1;
  const profileFamily=c=>c.family==='promotion'||c.family==='event';

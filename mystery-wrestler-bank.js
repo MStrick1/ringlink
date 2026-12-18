@@ -3,7 +3,7 @@ const {normalize,validate}=require('./mystery-wrestler');
 const {apply,eventClue}=require('./mystery-career-clues');
 const shared=/^(?:thebutcher|butcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico|reymysterio)$/;
 const allowed=n=>typeof n==='string'&&!!normalize(n)&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
-function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={},careers={}}={}){
+function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={},careers={},lookupCareer}={}){
  const owners=new Map(),claims=new Map();
  function claim(map,name,owner){const k=normalize(name);if(!k)return;if(!map.has(k))map.set(k,new Set());map.get(k).add(owner);}
  for(const n of graph.roster){claim(owners,n,n);for(const a of graph.aliases.get(n)||[])claim(owners,a,n);}
@@ -48,7 +48,7 @@ function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]
    eventClue(witness),
    {label:'Match opponents',text:'At that event I faced '+opponents.join(', ')+(teammates.length?'; '+(teammates.length===1?'my teammate was ':'my teammates were ')+teammates.join(', '):'')+'.'}
   ];
-  questions.push(apply({id:namespace+'-'+normalize(name),name,aliases,clues,evidence:[record(witness),...(other?[record(alternative)]:[])]},Object.hasOwn(careers,name)?careers[name]:{},matches));
+  questions.push(apply({id:namespace+'-'+normalize(name),name,aliases,clues,evidence:[record(witness),...(other?[record(alternative)]:[])]},Object.hasOwn(careers,name)?careers[name]:{},matches,lookupCareer));
  }
  // A final clue collision can occur with duplicate source identities. Drop
  // ambiguous questions instead of assigning one arbitrary correct answer.
