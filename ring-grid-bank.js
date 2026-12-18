@@ -15,6 +15,19 @@ const promoGroups={
  GCW:/^(?:GCW|Game Changer Wrestling)(?=$|[\s:#/+–—-])/i,
  NOAH:/^(?:NOAH|Pro Wrestling NOAH)(?=$|[\s:#/+–—-])/i,
  PWG:/^(?:PWG|Pro Wrestling Guerrilla)(?=$|[\s:#/+–—-])/i,
+ AJPW:/^(?:AJPW|All Japan Pro Wrestling)(?=$|[\s:#/+–—-])/i,
+ DEFY:/^(?:DEFY|DEFY Wrestling)(?=$|[\s:#/+–—-])/i,
+ EVOLVE:/^EVOLVE(?=$|[\s:#/+–—-])/i,
+ TJPW:/^(?:TJPW|Tokyo Joshi Pro Wrestling)(?=$|[\s:#/+–—-])/i,
+ DDT:/^(?:DDT|DDT Pro Wrestling)(?=$|[\s:#/+–—-])/i,
+ RevPro:/^(?:RevPro|Revolution Pro Wrestling)(?=$|[\s:#/+–—-])/i,
+ MLW:/^(?:MLW|Major League Wrestling)(?=$|[\s:#/+–—-])/i,
+ OVW:/^(?:OVW|Ohio Valley Wrestling)(?=$|[\s:#/+–—-])/i,
+ STARDOM:/^(?:STARDOM|World Wonder Ring Stardom)(?=$|[\s:#/+–—-])/i,
+ CHIKARA:/^CHIKARA(?=$|[\s:#/+–—-])/i,
+ CZW:/^(?:CZW|Combat Zone Wrestling)(?=$|[\s:#/+–—-])/i,
+ NWA:/^(?:NWA|National Wrestling Alliance)(?=$|[\s:#/+–—-])/i,
+ AWA:/^(?:AWA|American Wrestling Association)(?=$|[\s:#/+–—-])/i,
 };
 const eventSeries=require('./ring-grid-event-series.json');
 const series=eventSeries.series.map(([p,label,pattern])=>[p,label,new RegExp(pattern,'i')]);
@@ -25,7 +38,14 @@ const eligible=n=>/\p{L}/u.test(n)&&!shared.test(normalize(n))&&!/[,;]/.test(n);
 const disputed={shinsukenakamura:new Set(['AEW']),beckylynch:new Set(['AEW'])};
 // Only corroborated event branding or an unmistakable event family qualifies
 // a promotion. A bare source promotion ID is not enough for a grid answer.
+// WWE relaunched ECW as a brand in June 2006, not the original independent
+// promotion: https://corporate.wwe.com/about/news/2006/05-25-2006
+// Its last show was 2010-02-16: https://www.wwe.com/shows/ecw/archive/02162010/mainarticle
+function wweEcw(m){
+ return /^\d{4}-\d{2}-\d{2}$/.test(String(m.date))&&m.date>='2006-06-11'&&m.date<='2010-02-16'&&/^(?:WWE\s+)?ECW(?=$|[\s:#-])/i.test(String(m.event).trim())&&promotions([m.promotion]).some(p=>p==='ECW'||p==='WWE');
+}
 function promotionAndSeries(m){
+ if(wweEcw(m))return {promotions:['WWE'],series:[]};
  const event=String(m.event||'').trim(),raw=promotions([m.promotion]).filter(p=>Object.hasOwn(promoGroups,p));
  const branded=Object.entries(promoGroups).filter(([,re])=>re.test(event)).map(([p])=>p);
  const title=event.replace(seriesPrefix,'');
@@ -77,7 +97,7 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
   const y=Number(String(m.date).match(/^(\d{4})(?:$|[-/.])/)?.[1]);
   if(y>=1950&&y<=2029)add(id,'decade',Math.floor(y/10)*10+'s',m);
   const f=promotionAndSeries(m);
-  for(const p of f.promotions)if(!blocked.has(p))add(id,'promotion',p==='WWE'?'WWF / WWE':p,m);
+  for(const p of f.promotions)if(!blocked.has(p))add(id,'promotion',p==='WWE'?'WWF / WWE':p,wweEcw(m)?{...m,promotion:'WWE (ECW brand)'}:m);
   for(const label of f.series)add(id,'event',label,m);
   const stip=special(m.kind);if(stip&&stip!=='Royal Rumble')add(id,'match',stip,m);
   // Broad formats are useful on the small starter archive only.
@@ -86,12 +106,15 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
    if(/\btag\b/i.test(m.kind))add(id,'match','Tag team match',m);
   }
  }
- // Official match results independently verify the reported missing appearance.
- // Apply to each uniquely resolved participant, but never modify graph edges.
- const fullGear={event:'AEW Full Gear 2021',date:'2021-11-13',promotion:'AEW',kind:'Singles',url:'https://www.allelitewrestling.com/post/aew-full-gear-2021-results',sides:[['Hangman Adam Page'],['Kenny Omega']]};
- for(const names of [['Hangman Adam Page','Adam Page','Hangman Page'],['Kenny Omega']]){
-  const resolved=new Set(names.flatMap(n=>[...(owners.get(normalize(n))||[])]));
-  if(resolved.size===1&&byName.has([...resolved][0]))appearance(byName.get([...resolved][0]),fullGear);
+ // Reviewed match appearances are positive trivia/profile evidence only.
+ // Resolve each explicitly named participant to one unique graph identity.
+ for(const m of require('./ring-grid-reviewed-matches.json')){
+  const participants=m.sides.flat().map(names=>{
+   const found=new Set(names.flatMap(n=>[...(owners.get(normalize(n))||[])]));
+   return found.size===1?byName.get([...found][0]):undefined;
+  });
+  const record={...m,sides:m.sides.map(side=>side.map(names=>names[0]))};
+  for(const id of participants)if(id!==undefined&&participants.filter(n=>n===id).length===1)appearance(id,record);
  }
  for(const [id,[name]] of roster.entries()){
   const matches=new Set();
@@ -127,12 +150,14 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
   add(byName.get(resolved[0]),'promotion',p,{event,date:'',promotion:p,kind:'Reviewed career reference',url});
  }
  const minimumChoices=graph.roster.length>=100?9:1;
- const categories=[...facts.values()].filter(c=>c.members.size>=minimumChoices).map(c=>({...c,members:[...c.members]})).sort((a,b)=>a.id.localeCompare(b.id));
+ const profileFamily=c=>c.family==='promotion'||c.family==='event';
+ const categories=[...facts.values()].filter(c=>c.members.size>=minimumChoices||profileFamily(c)).map(c=>({...c,members:[...c.members]})).sort((a,b)=>a.id.localeCompare(b.id));
  const bank={version:1,archiveHash,minimumChoices,roster,categories,witnesses,boards:[]};
  bank.boards=generateBoards(bank,boardLimit);
- // Compact the payload: keep only facts used by playable boards and re-index their witnesses.
+ // Keep the full promotion/event catalog for profiles, including small categories.
+ // Other facts are retained only if used in playable boards; re-index evidence.
  const usedCategories=new Set(bank.boards.flatMap(b=>[...b.rows,...b.cols])),usedWitness=new Map(),compact=[];
- bank.categories=bank.categories.filter(c=>usedCategories.has(c.id)).map(c=>({...c,members:c.members.map(([id,w])=>{
+ bank.categories=bank.categories.filter(c=>usedCategories.has(c.id)||profileFamily(c)).map(c=>({...c,members:c.members.map(([id,w])=>{
   if(!usedWitness.has(w)){usedWitness.set(w,compact.length);compact.push(witnesses[w]);}
   return [id,usedWitness.get(w)];
  })}));
@@ -140,7 +165,7 @@ function buildBank(graph,careers={},archiveHash='',{boardLimit=100}={}){
  return Grid.validate(bank);
 }
 function generateBoards(bank,limit){
- const model=Grid.prepare(bank),ids=bank.categories.map(c=>c.id),boards=[],seen=new Set(),cache=new Map();
+ const model=Grid.prepare(bank),ids=bank.categories.filter(c=>c.members.length>=bank.minimumChoices).map(c=>c.id),boards=[],seen=new Set(),cache=new Map();
  let seed=0x5e8c7fd1;for(const s of String(bank.archiveHash))seed=(Math.imul(seed,31)+s.charCodeAt(0))>>>0;
  function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  function shuffle(list){const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}

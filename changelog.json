@@ -53,6 +53,14 @@
       },
       {
         "type": "Added",
+        "text": "Explore a wrestler's verified promotion and named-event history, with expandable source references from the same category evidence as RingGrid."
+      },
+      {
+        "type": "Fixed",
+        "text": "Restore sourced ROH appearances for Kevin Owens, Cody Rhodes and other wrestlers, and Full Gear 2025 appearances including Bandido. Distinguish WWE-era ECW from the original promotion."
+      },
+      {
+        "type": "Added",
         "text": "Play Plot Twist, a standalone five-question wrestling storyline quiz inspired by reviewed alignment records, with shuffled choices, event references and spoiler-free score sharing."
       },
       {

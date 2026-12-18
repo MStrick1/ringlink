@@ -80,6 +80,31 @@
       "TNA",
       "Slammiversary",
       "^Slammiversary(?=$|[\\s:#-])"
+    ],
+    [
+      "ROH",
+      "Final Battle",
+      "^Final Battle(?=$|[\\s:#-])"
+    ],
+    [
+      "ROH",
+      "Death Before Dishonor",
+      "^Death Before Dishonor(?=$|[\\s:#-])"
+    ],
+    [
+      "ROH",
+      "Glory By Honor",
+      "^Glory By Honor(?=$|[\\s:#-])"
+    ],
+    [
+      "ROH",
+      "Supercard of Honor",
+      "^Supercard of Honor(?=$|[\\s:#-])"
+    ],
+    [
+      "ROH",
+      "Best in the World",
+      "^Best in the World(?=$|[\\s:#-])"
     ]
   ]
 }
