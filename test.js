@@ -1002,3 +1002,12 @@ test('Split Foley gimmicks do not cost the canonical profile its ECW credit',()=
  assert.notEqual(model.resolve('Mick Foley'),model.resolve('Cactus Jack'));
  assert.equal(g.edges('Mick Foley','Vader').length,0);
 });
+
+test('Mystery portraits cover all candidates and follow aliases in both modes',()=>{
+ const {reviews,reviewFor}=require('./promotion-reviews');
+ for(const r of reviews)assert.ok(['male','female'].includes(r.silhouette));
+ for(const q of mysteryDaily)assert.ok(reviewFor(q).silhouette);
+ for(const [name,type] of [['Keiji Muto','male'],['Trish Stratus','female'],['Mercedes Moné','female'],['Adam Page','male']]){
+  assert.equal(reviewFor({name,aliases:[]}).silhouette,type);
+ }
+});
