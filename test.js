@@ -705,6 +705,14 @@ test('RingName samples five distinct wrestlers and avoids replaying previous set
  for(let i=0;i<5;i++){s=RingName.move(s,s.rounds[i].name);if(i<4)s=RingName.next(s);}
  assert.equal(RingName.score(s),5);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n5/5');
 });
+test('RingName accepts Stunning Steve Austin when The Ringmaster is revealed',()=>{
+ const q=ringNameQuestions.find(q=>q.id==='austin'),s={rounds:[q],index:0,moves:[],results:[]};
+ assert.equal(q.clues[0],'The Ringmaster');
+ assert.equal(RingName.move(s,'The Ringmaster'),s);
+ for(const guess of ['Stunning Steve Austin','“Stunning” Steve Austin','Stone Cold']){
+  assert.deepEqual(RingName.move(s,guess).results,[{id:'austin',solved:true,attempts:1}]);
+ }
+});
 test('RingName source audit flags conflicting identity claims without rewriting reviewed questions',()=>{
  const q=ringNameQuestions[0],g=build({matches:[{...m,sides:[[q.name],['Other Wrestler']]}],aliases:{'Other Wrestler':[q.clues[0]]}});
  const audit=auditRingName(g,ringNameQuestions);
