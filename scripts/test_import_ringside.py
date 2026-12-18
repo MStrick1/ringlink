@@ -54,6 +54,19 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(mapping["3"],mapping["4"])
         self.assertEqual(audit["identityMerges"],3)
 
+    def test_hogan_reviewed_aliases_merge_without_weakening_conflict_guards(self):
+        from wrestler_identities import reconcile
+        records={"2643":{"ring_name":"Hulk Hogan"},"4818":{"ring_name":"Hollywood Hogan"},
+                 "11014":{"ring_name":"Hulk Hogan (c)"},"11718":{"ring_name":"Hollywood Hogan (c)"},
+                 "9":{"ring_name":"Horace Hogan"}}
+        mapping,labels,aliases,_=reconcile(records,{},[])
+        self.assertEqual({mapping[i] for i in ("2643","4818","11014","11718")},{mapping["2643"]})
+        self.assertEqual(labels[mapping["2643"]],"Hulk Hogan")
+        self.assertIn("Hollywood Hogan",aliases["Hulk Hogan"])
+        self.assertNotEqual(mapping["9"],mapping["2643"])
+        mapping,_,_,_=reconcile({i:records[i] for i in ("2643","4818")},{},[[('2643','1',''),('4818','2','')]])
+        self.assertNotEqual(mapping["2643"],mapping["4818"])
+
     def test_import_reunites_match_histories(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)
@@ -501,3 +514,4 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(bucket["corrected"],2)
         self.assertEqual(bucket["unbranded"],2)
         self.assertEqual(bucket["expected"],{"WWE":2})
+

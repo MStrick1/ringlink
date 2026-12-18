@@ -51,7 +51,9 @@ fs.writeFileSync(path.join(__dirname,'dist/plot-twist.html'),plotPage);
 const neverBank=require('./never-say-never-bank').buildBank(graph,require('./game-pairs').names,hash);
 const neverPage=read('frontend/never-say-never.html').replace('/*NEVER_SAY_NEVER*/',()=>read('never-say-never.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*NEVER_SAY_NEVER_BANK*/',()=>JSON.stringify(neverBank).replace(/</g,'\\u003c'));
 fs.writeFileSync(path.join(__dirname,'dist/never-say-never.html'),neverPage);
-const mysteryDaily=require('./mystery-career-clues').enrichDaily(require('./mystery-wrestler-daily.json'),graph,mysteryCareers);
+const mysteryDailyAudit=[];
+const mysteryDaily=require('./mystery-career-clues').enrichDaily(require('./mystery-wrestler-daily.json'),graph,mysteryCareers,original.meta?.mysteryDebutYears||{},mysteryDailyAudit);
+console.log('RingLink Mystery Wrestler daily career audit:',JSON.stringify(mysteryDailyAudit));
 const MysteryWrestler=require('./mystery-wrestler');
 MysteryWrestler.validate(mysteryDaily);
 assert.equal(mysteryDaily.length,40,'Preserve the v1 daily schedule; do not reorder or append');
@@ -69,3 +71,4 @@ console.log('RingLink Mystery Wrestler bank:',JSON.stringify({daily:mysteryDaily
 console.log('RingLink Never Say Never bank:',JSON.stringify({documented:neverBank.questions.filter(q=>q.documented).length,undocumented:neverBank.questions.filter(q=>!q.documented).length,bytes:Buffer.byteLength(neverPage)}));
 fs.writeFileSync(path.join(__dirname,'dist/config.js'),'window.RINGLINK_API_BASE='+JSON.stringify(base)+';\n');
 console.log('RingLink archive:',JSON.stringify({records:original.matches.length,originalJSONBytes:Buffer.byteLength(JSON.stringify(original)),originalGzipBytes:zlib.gzipSync(Buffer.from(JSON.stringify(original)),{level:9}).length,compactJSONBytes:compact.length,downloadBytes:compressed.length,homepageBytes:Buffer.byteLength(html),hash},null,2));
+

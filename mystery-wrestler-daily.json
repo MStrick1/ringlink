@@ -144,7 +144,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -156,7 +156,7 @@
         "id": "1",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -388,12 +388,12 @@
     ],
     "clues": [
       {
-        "label": "Match history",
-        "text": "I was already wrestling by 1992."
+        "label": "Career debut",
+        "text": "I made my in-ring debut in 1977."
       },
       {
         "label": "Promotions",
-        "text": "I have wrestled for WWE."
+        "text": "I have wrestled for WWE, WCW, NJPW, TNA, AWA."
       },
       {
         "label": "Another opponent",
@@ -401,7 +401,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -413,7 +413,7 @@
         "id": "1",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -429,7 +429,7 @@
         "id": "5",
         "event": "WrestleMania 18",
         "date": "2002-03-17",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/18/results",
         "sides": [
@@ -440,6 +440,20 @@
             "Hulk Hogan"
           ]
         ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Hulk Hogan: 1977 debut and AWA, WWF, WCW, NJPW and TNA career",
+        "url": "https://wrestlingdb.org/wrestlers/hulk-hogan/"
+      },
+      {
+        "label": "WCW World Championship history",
+        "url": "https://www.wwe.com/titlehistory/wcw-world-championship"
+      },
+      {
+        "label": "Hulk Hogan career and promotion history",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/hulk-hogan"
       }
     ]
   },
@@ -464,7 +478,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -476,7 +490,7 @@
         "id": "4",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -574,7 +588,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -586,7 +600,7 @@
         "id": "2",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -796,7 +810,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -808,7 +822,7 @@
         "id": "4",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -860,7 +874,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 18 (2002)."
+        "text": "I wrestled at WWF WrestleMania 18 (2002)."
       },
       {
         "label": "Match opponents",
@@ -872,7 +886,7 @@
         "id": "5",
         "event": "WrestleMania 18",
         "date": "2002-03-17",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/18/results",
         "sides": [
@@ -1100,7 +1114,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -1112,7 +1126,7 @@
         "id": "3",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -1833,7 +1847,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -1845,7 +1859,7 @@
         "id": "2",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
@@ -2171,7 +2185,7 @@
       },
       {
         "label": "Event",
-        "text": "I wrestled at WWE WrestleMania 8 (1992)."
+        "text": "I wrestled at WWF WrestleMania 8 (1992)."
       },
       {
         "label": "Match opponents",
@@ -2183,7 +2197,7 @@
         "id": "3",
         "event": "WrestleMania 8",
         "date": "1992-04-05",
-        "promotion": "WWE",
+        "promotion": "WWF",
         "kind": "Singles",
         "url": "https://www.wwe.com/shows/wrestlemania/8/results",
         "sides": [
