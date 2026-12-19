@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Improved",
+        "text": "RingName now rotates through 160 wrestlers with three guesses each, dated ring names, a final initials hint for two-name rounds and a count of first-clue solves."
+      },
+      {
         "type": "Fixed",
         "text": "Edge, Adam Copeland and Cope now share one wrestler profile, match history and career record across RingLink."
       },

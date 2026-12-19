@@ -3,52 +3,1642 @@
     "id": "kane",
     "name": "Kane",
     "clues": [
-      "Christmas Creature",
+      "The Christmas Creature",
       "Unabomb",
       "Isaac Yankem DDS"
+    ],
+    "years": [
+      1992,
+      1995,
+      1995
     ],
     "aliases": [
       "Demon Kane"
     ],
-    "source": "https://www.cagematch.net/?id=2&nr=379"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/kane"
   },
   {
-    "id": "undertaker",
-    "name": "The Undertaker",
+    "id": "aj-lee",
+    "name": "AJ Lee",
     "clues": [
-      "Master of Pain",
-      "Texas Red",
-      "Mean Mark Callous"
+      "April Lee",
+      "Miss April"
+    ],
+    "years": [
+      2009,
+      2008
     ],
     "aliases": [
-      "Undertaker"
+      "AJ Mendez"
     ],
-    "source": "https://cultaholic.com/posts/10-scrapped-wwe-ring-names"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/aj-lee"
   },
   {
-    "id": "tripleh",
-    "name": "Triple H",
+    "id": "abyss-chris-parks",
+    "name": "Abyss",
     "clues": [
-      "Terra Ryzing",
-      "Hunter Hearst Helmsley"
+      "Cleage",
+      "Prince Justice",
+      "Joseph Park"
+    ],
+    "years": [
+      2002,
+      1997,
+      2017
     ],
     "aliases": [
-      "HHH"
+      "Chris Park",
+      "Chris Justice"
     ],
-    "source": "https://itrwrestling.com/features/10-wrestlers-terrible-names-wwe/"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/abyss-chris-parks"
   },
   {
-    "id": "austin",
-    "name": "Stone Cold Steve Austin",
+    "id": "aja-kong",
+    "name": "Aja Kong",
     "clues": [
-      "The Ringmaster"
+      "AmeErika",
+      "Erika Shishido"
+    ],
+    "years": [
+      2005,
+      1986
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/aja-kong"
+  },
+  {
+    "id": "al-snow",
+    "name": "Al Snow",
+    "clues": [
+      "Shinobi",
+      "Avatar",
+      "Leif Cassidy"
+    ],
+    "years": [
+      1996,
+      1995,
+      1996
     ],
     "aliases": [
-      "Steve Austin",
-      "Stone Cold",
-      "Stunning Steve Austin"
+      "Steve Moore"
     ],
-    "source": "https://www.wwe.com/superstars/stone-cold-steve-austin?page=1"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/al-snow"
+  },
+  {
+    "id": "black",
+    "name": "Aleister Black",
+    "clues": [
+      "Thomas van Dyck",
+      "Tommy End",
+      "Malakai Black"
+    ],
+    "years": [
+      2009,
+      2002,
+      2021
+    ],
+    "aliases": [
+      "Tommy The End"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/aleister-black"
+  },
+  {
+    "id": "andrade",
+    "name": "Andrade",
+    "clues": [
+      "Brillante Jr.",
+      "La Sombra"
+    ],
+    "years": [
+      2003,
+      2007
+    ],
+    "aliases": [
+      "Andrade El Ídolo",
+      "Andrade Cien Almas",
+      "Manny Andrade"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/andrade"
+  },
+  {
+    "id": "andre-the-giant",
+    "name": "André the Giant",
+    "clues": [
+      "Jean Ferré",
+      "The Polish Giant",
+      "Giant Machine"
+    ],
+    "years": [
+      1966,
+      1972,
+      1985
+    ],
+    "aliases": [
+      "André Roussimoff",
+      "Monster Roussimoff"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/andre-the-giant"
+  },
+  {
+    "id": "antonio-inoki",
+    "name": "Antonio Inoki",
+    "clues": [
+      "Kazimoto",
+      "Tokyo Tom",
+      "Kanji Inoki"
+    ],
+    "years": [
+      1964,
+      1964,
+      1960
+    ],
+    "aliases": [
+      "Kinji Onoki"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/antonio-inoki"
+  },
+  {
+    "id": "asuka",
+    "name": "Asuka",
+    "clues": [
+      "Kanako Urai",
+      "Kana"
+    ],
+    "years": [
+      2004,
+      2004
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/asuka"
+  },
+  {
+    "id": "awesome-kong-kharma",
+    "name": "Awesome Kong",
+    "clues": [
+      "Margaret",
+      "Kharma"
+    ],
+    "years": [
+      2005,
+      2010
+    ],
+    "aliases": [
+      "Amazing Kong"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/awesome-kong-kharma"
+  },
+  {
+    "id": "bandido",
+    "name": "Bandido",
+    "clues": [
+      "Magnifico II",
+      "Cielito"
+    ],
+    "years": [
+      2011,
+      2015
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/bandido"
+  },
+  {
+    "id": "baron-corbin",
+    "name": "Baron Corbin",
+    "clues": [
+      "Tom Pestock",
+      "Bishop Dyer"
+    ],
+    "years": [
+      2024,
+      2025
+    ],
+    "aliases": [
+      "Happy Corbin",
+      "King Corbin"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/baron-corbin"
+  },
+  {
+    "id": "batista",
+    "name": "Batista",
+    "clues": [
+      "Khan",
+      "Leviathan"
+    ],
+    "years": [
+      1999,
+      2000
+    ],
+    "aliases": [
+      "Deacon Batista",
+      "Dave Bautista"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/batista"
+  },
+  {
+    "id": "lynch",
+    "name": "Becky Lynch",
+    "clues": [
+      "Komeera",
+      "Rebecca Knox"
+    ],
+    "years": [
+      2004,
+      2002
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/becky-lynch"
+  },
+  {
+    "id": "big-show",
+    "name": "Big Show",
+    "clues": [
+      "The Giant",
+      "Paul Wight"
+    ],
+    "years": [
+      1995,
+      1999
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/big-show"
+  },
+  {
+    "id": "bobby-fish",
+    "name": "Bobby Fish",
+    "clues": [
+      "Jerk Jackson",
+      "Madden Fisher"
+    ],
+    "years": [
+      2002,
+      2006
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/bobby-fish"
+  },
+  {
+    "id": "booker-t",
+    "name": "Booker T",
+    "clues": [
+      "Kole",
+      "G.I. Bro"
+    ],
+    "years": [
+      1993,
+      1989
+    ],
+    "aliases": [
+      "King Booker",
+      "Booker"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/booker-t"
+  },
+  {
+    "id": "bray-wyatt",
+    "name": "Bray Wyatt",
+    "clues": [
+      "Duke Rotundo",
+      "Husky Harris",
+      "The Fiend"
+    ],
+    "years": [
+      2009,
+      2010,
+      2021
+    ],
+    "aliases": [
+      "Axel Mulligan",
+      "Tank Mulligan",
+      "Tank Rotundo"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/bray-wyatt"
+  },
+  {
+    "id": "bubba-ray-dudley-bully-ray",
+    "name": "Bubba Ray Dudley",
+    "clues": [
+      "Mongo Vyle",
+      "Brother Ray",
+      "Bully Ray"
+    ],
+    "years": [
+      1991,
+      2005,
+      2010
+    ],
+    "aliases": [
+      "Buh Buh Ray Dudley"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/bubba-ray-dudley-bully-ray"
+  },
+  {
+    "id": "claudio",
+    "name": "Claudio Castagnoli",
+    "clues": [
+      "Tenshi Takami",
+      "Double C",
+      "Cesaro"
+    ],
+    "years": [
+      2003,
+      2000,
+      2014
+    ],
+    "aliases": [
+      "Antonio Cesaro"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/cesaro"
+  },
+  {
+    "id": "chad-gable",
+    "name": "Chad Gable",
+    "clues": [
+      "Chas Betts",
+      "Shorty G"
+    ],
+    "years": [
+      2003,
+      2019
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/chad-gable"
+  },
+  {
+    "id": "chavo-guerrero",
+    "name": "Chavo Guerrero",
+    "clues": [
+      "Lieutenant Loco",
+      "Kerwin White"
+    ],
+    "years": [
+      2000,
+      2005
+    ],
+    "aliases": [
+      "Chavo Guerrero Jr."
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/chavo-guerrero"
+  },
+  {
+    "id": "chelsea-green",
+    "name": "Chelsea Green",
+    "clues": [
+      "Jaida",
+      "Reklusa",
+      "Laurel Van Ness"
+    ],
+    "years": [
+      2014,
+      2018,
+      2016
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/chelsea-green"
+  },
+  {
+    "id": "chris-jericho",
+    "name": "Chris Jericho",
+    "clues": [
+      "Lion Do",
+      "Super Liger",
+      "Corazón de Leon"
+    ],
+    "years": [
+      1995,
+      1997,
+      1993
+    ],
+    "aliases": [
+      "Jericho"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/chris-jericho"
+  },
+  {
+    "id": "chyna",
+    "name": "Chyna",
+    "clues": [
+      "Joanie Lee",
+      "Joanie Laurer"
+    ],
+    "years": [
+      1995,
+      2002
+    ],
+    "aliases": [
+      "Chyna Doll"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/chyna"
+  },
+  {
+    "id": "cody-rhodes",
+    "name": "Cody Rhodes",
+    "clues": [
+      "Cody Runnels",
+      "Fuego II",
+      "Stardust"
+    ],
+    "years": [
+      2006,
+      2021,
+      2014
+    ],
+    "aliases": [
+      "Cody"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/cody-rhodes"
+  },
+  {
+    "id": "d-lo-brown",
+    "name": "D'Lo Brown",
+    "clues": [
+      "A.C. Corner",
+      "Ace the Animal"
+    ],
+    "years": [
+      1994,
+      1994
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/d-lo-brown"
+  },
+  {
+    "id": "d-von-dudley",
+    "name": "D-Von Dudley",
+    "clues": [
+      "Reverend D-Von",
+      "Brother Devon"
+    ],
+    "years": [
+      2002,
+      2005
+    ],
+    "aliases": [
+      "Devon",
+      "D-Von"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/d-von-dudley"
+  },
+  {
+    "id": "damian-priest",
+    "name": "Damian Priest",
+    "clues": [
+      "Luis Martinez",
+      "Punishment Martinez"
+    ],
+    "years": [
+      2005,
+      2017
+    ],
+    "aliases": [
+      "Damian Martinez",
+      "Punisher Martinez"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/damian-priest"
+  },
+  {
+    "id": "daniel-bryan",
+    "name": "Bryan Danielson",
+    "clues": [
+      "Daniel Wyatt",
+      "American Dragon",
+      "Daniel Bryan"
+    ],
+    "years": [
+      2014,
+      1999,
+      2010
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/daniel-bryan"
+  },
+  {
+    "id": "dash-wilder-cash-wheeler",
+    "name": "Cash Wheeler",
+    "clues": [
+      "Steven Walters",
+      "Dash Wilder"
+    ],
+    "years": [
+      2005,
+      2014
+    ],
+    "aliases": [
+      "Daniel Wheeler"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/dash-wilder-cash-wheeler"
+  },
+  {
+    "id": "dean-ambrose",
+    "name": "Jon Moxley",
+    "clues": [
+      "Moxley Moxx",
+      "Dean Ambrose"
+    ],
+    "years": [
+      2006,
+      2011
+    ],
+    "aliases": [
+      "Jonathan Moxley"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/dean-ambrose"
+  },
+  {
+    "id": "dolph-ziggler",
+    "name": "Dolph Ziggler",
+    "clues": [
+      "Nicky",
+      "Nic Nemeth"
+    ],
+    "years": [
+      2006,
+      2024
+    ],
+    "aliases": [
+      "Nick Nemeth"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/dolph-ziggler"
+  },
+  {
+    "id": "dusty-rhodes",
+    "name": "Dusty Rhodes",
+    "clues": [
+      "Uvalde Slim",
+      "Dusty Runnels"
+    ],
+    "years": [
+      1976,
+      1967
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/dusty-rhodes"
+  },
+  {
+    "id": "edge",
+    "name": "Edge",
+    "clues": [
+      "Damon Striker",
+      "Sexton Hardcastle",
+      "Adam Copeland"
+    ],
+    "years": [
+      1996,
+      1995,
+      1992
+    ],
+    "aliases": [
+      "Cope",
+      "Adam Impact"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/edge"
+  },
+  {
+    "id": "ember-moon-athena",
+    "name": "Athena",
+    "clues": [
+      "Adrienne Reese",
+      "Ember Moon"
+    ],
+    "years": [
+      2015,
+      2016
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ember-moon-athena"
+  },
+  {
+    "id": "erick-rowan",
+    "name": "Erick Rowan",
+    "clues": [
+      "Thoruf Marius",
+      "Erick Redbeard"
+    ],
+    "years": [
+      2003,
+      2020
+    ],
+    "aliases": [
+      "Rowan"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/erick-rowan"
+  },
+  {
+    "id": "ethan-page",
+    "name": "Ethan Page",
+    "clues": [
+      "Julian Logan",
+      "Ethan Gabriel Owens",
+      "Chandler Park"
+    ],
+    "years": [
+      2006,
+      2014,
+      2017
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ethan-page"
+  },
+  {
+    "id": "balor",
+    "name": "Finn Bálor",
+    "clues": [
+      "Fergal Devitt",
+      "Prince Devitt"
+    ],
+    "years": [
+      2000,
+      2006
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/finn-balor"
+  },
+  {
+    "id": "fit-finlay",
+    "name": "Fit Finlay",
+    "clues": [
+      "Belfast Bruiser",
+      "Dave Finlay"
+    ],
+    "years": [
+      1996,
+      1974
+    ],
+    "aliases": [
+      "Finlay",
+      "Sir Finlay"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/fit-finlay"
+  },
+  {
+    "id": "gangrel",
+    "name": "Gangrel",
+    "clues": [
+      "Blackheart Destruction",
+      "David Heath",
+      "Vampire Warrior"
+    ],
+    "years": [
+      1989,
+      1988,
+      1993
+    ],
+    "aliases": [
+      "Black Phantom"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/gangrel"
+  },
+  {
+    "id": "goldust-dustin-rhodes",
+    "name": "Dustin Rhodes",
+    "clues": [
+      "Seven",
+      "Black Reign",
+      "Goldust"
+    ],
+    "years": [
+      1999,
+      2007,
+      1995
+    ],
+    "aliases": [
+      "Dustin Runnels"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/goldust-dustin-rhodes"
+  },
+  {
+    "id": "gregory-helms",
+    "name": "The Hurricane",
+    "clues": [
+      "Kid Vicious",
+      "Shane Helms"
+    ],
+    "years": [
+      1993,
+      1998
+    ],
+    "aliases": [
+      "Hurricane Helms",
+      "Gregory Helms",
+      "Gregory Shane Helms",
+      "Hurricane"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/gregory-helms"
+  },
+  {
+    "id": "hardcore-holly",
+    "name": "Hardcore Holly",
+    "clues": [
+      "Bob Howard",
+      "Bombastic Bob",
+      "Thurman Sparky Plugg"
+    ],
+    "years": [
+      1987,
+      1998,
+      1994
+    ],
+    "aliases": [
+      "Bob Holly",
+      "Bob Spark Plugg Holly"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/hardcore-holly"
+  },
+  {
+    "id": "harley-race",
+    "name": "Harley Race",
+    "clues": [
+      "The Great Mortimer",
+      "Jack Long"
+    ],
+    "years": [
+      1963,
+      1961
+    ],
+    "aliases": [
+      "King Harley Race"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/harley-race"
+  },
+  {
+    "id": "henry-o-godwinn",
+    "name": "Henry O. Godwinn",
+    "clues": [
+      "Mark Canterbury",
+      "Shanghai Pierce"
+    ],
+    "years": [
+      1989,
+      1992
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/henry-o-godwinn"
+  },
+  {
+    "id": "hiroshi-tanahashi",
+    "name": "Hiroshi Tanahashi",
+    "clues": [
+      "Gokiburi Mask",
+      "Masked Devilock",
+      "Super Strong Machine Ace"
+    ],
+    "years": [
+      2019,
+      2004,
+      2018
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/hiroshi-tanahashi"
+  },
+  {
+    "id": "hulk-hogan",
+    "name": "Hulk Hogan",
+    "clues": [
+      "Sterling Golden",
+      "Terry Boulder",
+      "Mr. America"
+    ],
+    "years": [
+      1979,
+      1979,
+      2003
+    ],
+    "aliases": [
+      "Hollywood Hulk Hogan",
+      "Hollywood Hogan"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/hulk-hogan"
+  },
+  {
+    "id": "robert-roode",
+    "name": "Bobby Roode",
+    "clues": [
+      "Rudy Cooper",
+      "Lee Awesome"
+    ],
+    "years": [
+      2004,
+      1998
+    ],
+    "aliases": [
+      "Robert Roode",
+      "Bobby Rude"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/robert-roode"
+  },
+  {
+    "id": "ron-simmons-faarooq",
+    "name": "Ron Simmons",
+    "clues": [
+      "Doom #1",
+      "Faarooq"
+    ],
+    "years": [
+      1989,
+      1996
+    ],
+    "aliases": [
+      "Faarooq Asaad"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ron-simmons-faarooq"
+  },
+  {
+    "id": "scott-dawson-dax-harwood",
+    "name": "Dax Harwood",
+    "clues": [
+      "KC McKnight",
+      "Scott Dawson"
+    ],
+    "years": [
+      2004,
+      2012
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/scott-dawson-dax-harwood"
+  },
+  {
+    "id": "the-blue-meanie",
+    "name": "The Blue Meanie",
+    "clues": [
+      "Brian Rollins",
+      "Bluedust",
+      "The Blue Boy"
+    ],
+    "years": [
+      1994,
+      1996,
+      2000
+    ],
+    "aliases": [
+      "Da Blue Guy"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-blue-meanie"
+  },
+  {
+    "id": "the-british-bulldog",
+    "name": "The British Bulldog",
+    "clues": [
+      "Young David",
+      "Davey Boy Smith"
+    ],
+    "years": [
+      1978,
+      1981
+    ],
+    "aliases": [
+      "British Bulldog"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-british-bulldog"
+  },
+  {
+    "id": "tony-atlas",
+    "name": "Tony Atlas",
+    "clues": [
+      "Black Atlas",
+      "Saba Simba"
+    ],
+    "years": [
+      1976,
+      1990
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/tony-atlas"
+  },
+  {
+    "id": "gunther",
+    "name": "Gunther",
+    "clues": [
+      "Gha-cha-ping",
+      "WALTER"
+    ],
+    "years": [
+      2007,
+      2016
+    ],
+    "aliases": [
+      "Big Daddy Walter",
+      "Big Van Walter"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/walter-gunther"
+  },
+  {
+    "id": "earthquake",
+    "name": "Earthquake",
+    "clues": [
+      "The Shark",
+      "Avalanche",
+      "Golga"
+    ],
+    "years": [
+      1995,
+      1994,
+      1998
+    ],
+    "aliases": [
+      "John Tenta"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/earthquake"
+  },
+  {
+    "id": "albert",
+    "name": "Albert",
+    "clues": [
+      "Giant Bernard",
+      "Tensai",
+      "A-Train"
+    ],
+    "years": [
+      2005,
+      2012,
+      2002
+    ],
+    "aliases": [
+      "Matt Bloom",
+      "Jason Albert",
+      "Lord Tensai",
+      "Prince Albert",
+      "Baldo"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/albert"
+  },
+  {
+    "id": "big-boss-man",
+    "name": "Big Boss Man",
+    "clues": [
+      "The Guardian Angel",
+      "Big Bubba Rogers",
+      "Ray Traylor"
+    ],
+    "years": [
+      1994,
+      1986,
+      1986
+    ],
+    "aliases": [
+      "The Boss Man",
+      "Big Bubba"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/big-boss-man"
+  },
+  {
+    "id": "viscera",
+    "name": "Viscera",
+    "clues": [
+      "Nelson Knight",
+      "Big Daddy V",
+      "Mabel"
+    ],
+    "years": [
+      1991,
+      2007,
+      1993
+    ],
+    "aliases": [
+      "King Mabel"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/viscera"
+  },
+  {
+    "id": "crash-holly",
+    "name": "Crash Holly",
+    "clues": [
+      "The Green Ghost",
+      "Erin O'Grady",
+      "Mad Mikey"
+    ],
+    "years": [
+      1999,
+      1995,
+      2003
+    ],
+    "aliases": [
+      "Crash"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/crash-holly"
+  },
+  {
+    "id": "haku",
+    "name": "Haku",
+    "clues": [
+      "Tonga Fifty",
+      "King Tonga",
+      "Meng"
+    ],
+    "years": [
+      1978,
+      1982,
+      1995
+    ],
+    "aliases": [
+      "King Haku",
+      "Prince Tonga"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/haku"
+  },
+  {
+    "id": "sky",
+    "name": "IYO SKY",
+    "clues": [
+      "Biba Kasai",
+      "Hitokiri",
+      "Io Shirai"
+    ],
+    "years": [
+      2010,
+      2016,
+      2007
+    ],
+    "aliases": [
+      "Oyuki"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/io-shirai"
+  },
+  {
+    "id": "jamie-noble",
+    "name": "Jamie Noble",
+    "clues": [
+      "Jamie Howard",
+      "Jamie-San",
+      "James Gibson"
+    ],
+    "years": [
+      1995,
+      2000,
+      2004
+    ],
+    "aliases": [
+      "Jamie Knoble"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jamie-noble"
+  },
+  {
+    "id": "jbl-bradshaw",
+    "name": "JBL",
+    "clues": [
+      "Vampiro Americano",
+      "Johnny Hawk",
+      "Bradshaw"
+    ],
+    "years": [
+      1993,
+      1992,
+      1997
+    ],
+    "aliases": [
+      "John Bradshaw Layfield",
+      "Blackjack Bradshaw",
+      "Justin Bradshaw",
+      "Texas Hawk",
+      "John Layfield"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jbl-bradshaw"
+  },
+  {
+    "id": "jeff-hardy",
+    "name": "Jeff Hardy",
+    "clues": [
+      "Ingus Jynx",
+      "Willow",
+      "Brother Nero"
+    ],
+    "years": [
+      1996,
+      2014,
+      2016
+    ],
+    "aliases": [
+      "Willow the Wisp",
+      "Itchweeed"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jeff-hardy"
+  },
+  {
+    "id": "john-cena",
+    "name": "John Cena",
+    "clues": [
+      "Juan Cena",
+      "The Prototype"
+    ],
+    "years": [
+      2010,
+      1999
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/john-cena"
+  },
+  {
+    "id": "jungle-boy-jack-perry",
+    "name": "Jack Perry",
+    "clues": [
+      "Johnny Drake",
+      "Nate Coy",
+      "Jungle Boy"
+    ],
+    "years": [
+      2009,
+      2015,
+      2018
+    ],
+    "aliases": [
+      "Jungle Jack Perry",
+      "Jungle Boy Jack Perry"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jungle-boy-jack-perry"
+  },
+  {
+    "id": "jushin-thunder-liger",
+    "name": "Jushin Thunder Liger",
+    "clues": [
+      "C.T.U Ranger Yellow",
+      "Fuji Yamada",
+      "Keiichi Yamada"
+    ],
+    "years": [
+      2005,
+      1986,
+      1984
+    ],
+    "aliases": [
+      "Jushin Liger",
+      "Kishin Liger"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jushin-thunder-liger"
+  },
+  {
+    "id": "justin-credible",
+    "name": "Justin Credible",
+    "clues": [
+      "PG-187",
+      "P.J. Walker",
+      "Aldo Montoya"
+    ],
+    "years": [
+      1997,
+      1992,
+      1994
+    ],
+    "aliases": [
+      "P.J. Polaco",
+      "Justin Time"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/justin-credible"
+  },
+  {
+    "id": "kairi-sane",
+    "name": "Kairi Sane",
+    "clues": [
+      "Doku",
+      "Kairi Hojo"
+    ],
+    "years": [
+      2016,
+      2012
+    ],
+    "aliases": [
+      "KAIRI"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/kairi-sane"
+  },
+  {
+    "id": "nash",
+    "name": "Kevin Nash",
+    "clues": [
+      "Master Blaster Steel",
+      "Oz",
+      "Vinnie Vegas"
+    ],
+    "years": [
+      1990,
+      1991,
+      1992
+    ],
+    "aliases": [
+      "Great Oz"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/kevin-nash"
+  },
+  {
+    "id": "kevin-sullivan",
+    "name": "Kevin Sullivan",
+    "clues": [
+      "Masked Lucifer",
+      "The Boston Battler",
+      "The Taskmaster"
+    ],
+    "years": [
+      1983,
+      1982,
+      1995
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/kevin-sullivan"
+  },
+  {
+    "id": "kota-ibushi",
+    "name": "Kota Ibushi",
+    "clues": [
+      "Hustle Kamen Orange",
+      "Tiger Mask W"
+    ],
+    "years": [
+      2006,
+      2016
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/kota-ibushi"
+  },
+  {
+    "id": "la-knight",
+    "name": "LA Knight",
+    "clues": [
+      "Slate Randall",
+      "Max Dupri",
+      "Eli Drake"
+    ],
+    "years": [
+      2013,
+      2022,
+      2015
+    ],
+    "aliases": [
+      "Shaun Ricker"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/la-knight"
+  },
+  {
+    "id": "lita",
+    "name": "Lita",
+    "clues": [
+      "Angelica",
+      "Miss Congeniality"
+    ],
+    "years": [
+      1998,
+      1999
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/lita"
+  },
+  {
+    "id": "liv-morgan",
+    "name": "Liv Morgan",
+    "clues": [
+      "Marley",
+      "Gionna Daddio"
+    ],
+    "years": [
+      2015,
+      2015
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/liv-morgan"
+  },
+  {
+    "id": "luke-harper-brodie-lee",
+    "name": "Brodie Lee",
+    "clues": [
+      "Huberboy #2",
+      "Luke Harper"
+    ],
+    "years": [
+      2003,
+      2012
+    ],
+    "aliases": [
+      "Mr. Brodie Lee",
+      "Harper"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/luke-harper-brodie-lee"
+  },
+  {
+    "id": "mjf",
+    "name": "MJF",
+    "clues": [
+      "Pete Lightning",
+      "Sandy Bunker"
+    ],
+    "years": [
+      2015,
+      2018
+    ],
+    "aliases": [
+      "Maxwell Jacob Friedman",
+      "Maxwell Jacob Feinstein"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/mjf"
+  },
+  {
+    "id": "mvp",
+    "name": "MVP",
+    "clues": [
+      "Assad",
+      "Antonio Bank$"
+    ],
+    "years": [
+      2003,
+      2001
+    ],
+    "aliases": [
+      "Montel Vontavious Porter",
+      "Lord of War"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/mvp"
+  },
+  {
+    "id": "rikishi",
+    "name": "Rikishi",
+    "clues": [
+      "Prince Alofa",
+      "The Sultan",
+      "Fatu"
+    ],
+    "years": [
+      1985,
+      1996,
+      1998
+    ],
+    "aliases": [
+      "Solofa Fatu Jr.",
+      "Kishi Fatu"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/rikishi"
+  },
+  {
+    "id": "sean-waltman",
+    "name": "X-Pac",
+    "clues": [
+      "The Kamikaze Kid",
+      "Syxx",
+      "The 1-2-3 Kid"
+    ],
+    "years": [
+      1993,
+      1996,
+      1993
+    ],
+    "aliases": [
+      "Sean Waltman",
+      "Syxx-Pac",
+      "The Cannonball Kid",
+      "The Lightning Kid",
+      "123 Kid"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/sean-waltman"
+  },
+  {
+    "id": "victoria-tara",
+    "name": "Victoria",
+    "clues": [
+      "Lisa Marie Varon",
+      "Tara"
+    ],
+    "years": [
+      2016,
+      2009
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/victoria-tara"
+  },
+  {
+    "id": "taya-valkyrie",
+    "name": "Taya Valkyrie",
+    "clues": [
+      "Kira Forster",
+      "Franky Monet"
+    ],
+    "years": [
+      2010,
+      2021
+    ],
+    "aliases": [
+      "Taya"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/taya-valkyrie"
+  },
+  {
+    "id": "terry-taylor",
+    "name": "Terry Taylor",
+    "clues": [
+      "The Taylor Made Man",
+      "The Red Rooster"
+    ],
+    "years": [
+      1992,
+      1988
+    ],
+    "aliases": [
+      "Terrence Taylor"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/terry-taylor"
+  },
+  {
+    "id": "test",
+    "name": "Test",
+    "clues": [
+      "Martin Kane",
+      "TJ Thunder",
+      "Andrew Martin"
+    ],
+    "years": [
+      1997,
+      1998,
+      1998
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/test"
+  },
+  {
+    "id": "the-barbarian",
+    "name": "The Barbarian",
+    "clues": [
+      "Super Assassin #1",
+      "Tonga John",
+      "Sione"
+    ],
+    "years": [
+      1995,
+      1983,
+      1994
+    ],
+    "aliases": [
+      "Headshrinker Seone",
+      "King Konga"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-barbarian"
+  },
+  {
+    "id": "the-berzerker",
+    "name": "The Berzerker",
+    "clues": [
+      "The Viking",
+      "Nord the Barbarian",
+      "John Nord"
+    ],
+    "years": [
+      1991,
+      1985,
+      1985
+    ],
+    "aliases": [
+      "“Yukon” John Nord"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-berzerker"
+  },
+  {
+    "id": "val-venis",
+    "name": "Val Venis",
+    "clues": [
+      "Scott Borders",
+      "Glamour Boy Sean",
+      "Chief Morley"
+    ],
+    "years": [
+      1994,
+      1995,
+      2003
+    ],
+    "aliases": [
+      "Sean Morley",
+      "The Big Valbowski",
+      "Sean Morgan"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/val-venis"
+  },
+  {
+    "id": "zack-ryder",
+    "name": "Matt Cardona",
+    "clues": [
+      "Brett Matthews",
+      "Brett Major",
+      "Zack Ryder"
+    ],
+    "years": [
+      2004,
+      2007,
+      2007
+    ],
+    "aliases": [
+      "Brett Majors"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/zack-ryder"
+  },
+  {
+    "id": "dakota-kai",
+    "name": "Dakota Kai",
+    "clues": [
+      "King Kota",
+      "Evie"
+    ],
+    "years": [
+      2022,
+      2007
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/dakota-kai"
+  },
+  {
+    "id": "emma-tenille-dashwood",
+    "name": "Emma",
+    "clues": [
+      "Valentine",
+      "Tenille Dashwood"
+    ],
+    "years": [
+      2005,
+      2011
+    ],
+    "aliases": [
+      "Tenille Tayla",
+      "Emmalina"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/emma-tenille-dashwood"
+  },
+  {
+    "id": "ivory",
+    "name": "Ivory",
+    "clues": [
+      "Lisa Moretti",
+      "Tina Ferrari"
+    ],
+    "years": [
+      2005,
+      1985
+    ],
+    "aliases": [
+      "Tina Moretti",
+      "Nina"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ivory"
+  },
+  {
+    "id": "jacqueline",
+    "name": "Jacqueline",
+    "clues": [
+      "Sweet Georgia Brown",
+      "Sgt. Rock",
+      "Miss Texas"
+    ],
+    "years": [
+      1988,
+      1995,
+      1991
+    ],
+    "aliases": [
+      "Jacqueline Moore",
+      "Jackie Moore"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jacqueline"
+  },
+  {
+    "id": "matt-hardy",
+    "name": "Matt Hardy",
+    "clues": [
+      "Wildo Jynx",
+      "Rahway Reaper",
+      "Surge"
+    ],
+    "years": [
+      1996,
+      2012,
+      1993
+    ],
+    "aliases": [
+      "Broken Matt Hardy",
+      "Matt Hardy Version 1.0"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/matt-hardy"
+  },
+  {
+    "id": "matt-jackson",
+    "name": "Matt Jackson",
+    "clues": [
+      "Mr. Instant Replay",
+      "Max Buck"
+    ],
+    "years": [
+      2004,
+      2010
+    ],
+    "aliases": [
+      "Matthew Jackson"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/matt-jackson"
+  },
+  {
+    "id": "mia-yim",
+    "name": "Mia Yim",
+    "clues": [
+      "Jade",
+      "RECKONING",
+      "Michin"
+    ],
+    "years": [
+      2015,
+      2020,
+      2022
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/mia-yim"
   },
   {
     "id": "foley",
@@ -58,119 +1648,858 @@
       "Dude Love",
       "Mankind"
     ],
-    "aliases": [
-      "Cactus Jack"
+    "years": [
+      1988,
+      1997,
+      1996
     ],
-    "source": "https://onlineworldofwrestling.com/profiles_old/c/cactus-jack.html"
+    "aliases": [
+      "Cactus Jack",
+      "Jack Foley"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/mick-foley"
   },
   {
-    "id": "nash",
-    "name": "Kevin Nash",
+    "id": "molly-holly",
+    "name": "Molly Holly",
     "clues": [
-      "Oz",
-      "Vinnie Vegas"
+      "Lady Ophelia",
+      "Miss Madness",
+      "Mona"
+    ],
+    "years": [
+      2000,
+      1999,
+      1999
+    ],
+    "aliases": [
+      "Starla Saxton",
+      "Mighty Molly"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/molly-holly"
+  },
+  {
+    "id": "nia-jax",
+    "name": "Nia Jax",
+    "clues": [
+      "Zada",
+      "Lina Fanene"
+    ],
+    "years": [
+      2015,
+      2021
+    ],
+    "aliases": [
+      "Lina"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/nia-jax"
+  },
+  {
+    "id": "nick-jackson",
+    "name": "Nick Jackson",
+    "clues": [
+      "Galinero I",
+      "Jeremy Buck"
+    ],
+    "years": [
+      2004,
+      2010
+    ],
+    "aliases": [
+      "Nicholas Jackson"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/nick-jackson"
+  },
+  {
+    "id": "nikki-cross",
+    "name": "Nikki Cross",
+    "clues": [
+      "Nicola Glencross",
+      "Nikki Storm"
+    ],
+    "years": [
+      2016,
+      2008
+    ],
+    "aliases": [
+      "Nikki A.S.H."
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/nikki-cross"
+  },
+  {
+    "id": "orange-cassidy",
+    "name": "Orange Cassidy",
+    "clues": [
+      "JC Ryder",
+      "Fire Ant"
+    ],
+    "years": [
+      2004,
+      2006
     ],
     "aliases": [],
-    "source": "https://en.wikipedia.org/wiki/Kevin_Nash"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/orange-cassidy"
+  },
+  {
+    "id": "paige",
+    "name": "Paige",
+    "clues": [
+      "Britani Knight",
+      "Saraya"
+    ],
+    "years": [
+      2005,
+      2012
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/paige"
+  },
+  {
+    "id": "pentagon-jr",
+    "name": "Penta",
+    "clues": [
+      "Zairus",
+      "Dark Dragon",
+      "Pentagón Jr."
+    ],
+    "years": [
+      2007,
+      2011,
+      2012
+    ],
+    "aliases": [
+      "Penta Oscuro",
+      "Penta El Zero Miedo",
+      "Penta El Zero M",
+      "Pentagón Dark",
+      "Penta el 0M"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/pentagon-jr"
+  },
+  {
+    "id": "piper-niven",
+    "name": "Piper Niven",
+    "clues": [
+      "Viper",
+      "Doudrop"
+    ],
+    "years": [
+      2009,
+      2021
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/piper-niven"
+  },
+  {
+    "id": "r-truth",
+    "name": "R-Truth",
+    "clues": [
+      "K-Malik Shabazz",
+      "K-Kwik",
+      "Ron Killings"
+    ],
+    "years": [
+      2002,
+      2000,
+      2002
+    ],
+    "aliases": [
+      "K-Krush"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/r-truth"
+  },
+  {
+    "id": "ruby-riott",
+    "name": "Ruby Soho",
+    "clues": [
+      "Sally Stitches",
+      "Heidi Lovelace",
+      "Ruby Riott"
+    ],
+    "years": [
+      2015,
+      2012,
+      2017
+    ],
+    "aliases": [
+      "Ruby Riot",
+      "Dori Prange",
+      "Heidi The Riveter"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ruby-riott"
+  },
+  {
+    "id": "tjp",
+    "name": "TJP",
+    "clues": [
+      "El Bombero",
+      "Puma",
+      "Manik"
+    ],
+    "years": [
+      2009,
+      2003,
+      2013
+    ],
+    "aliases": [
+      "TJ Perkins"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/tjp"
+  },
+  {
+    "id": "will-hobbs",
+    "name": "Powerhouse Hobbs",
+    "clues": [
+      "Will Rood",
+      "Royce Keys"
+    ],
+    "years": [
+      2009,
+      2026
+    ],
+    "aliases": [
+      "Will Hobbs"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/will-hobbs"
+  },
+  {
+    "id": "barry-windham",
+    "name": "Barry Windham",
+    "clues": [
+      "Dirty Yellow Dog",
+      "The Widowmaker",
+      "The Stalker"
+    ],
+    "years": [
+      1983,
+      1989,
+      1996
+    ],
+    "aliases": [
+      "Blackjack Windham"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/barry-windham"
+  },
+  {
+    "id": "brian-kendrick",
+    "name": "Brian Kendrick",
+    "clues": [
+      "The River Rat",
+      "Spanky"
+    ],
+    "years": [
+      2003,
+      2000
+    ],
+    "aliases": [
+      "The Brian Kendrick"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/brian-kendrick"
+  },
+  {
+    "id": "matt-sydal",
+    "name": "Matt Sydal",
+    "clues": [
+      "Neo-Shaman",
+      "Evan Bourne"
+    ],
+    "years": [
+      2023,
+      2008
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/matt-sydal"
+  },
+  {
+    "id": "mike-rotunda",
+    "name": "Mike Rotunda",
+    "clues": [
+      "V.K. Wallstreet",
+      "Irwin R. Schyster"
+    ],
+    "years": [
+      1995,
+      1991
+    ],
+    "aliases": [
+      "Mike Rotundo",
+      "Mr. Wallstreet",
+      "IRS"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/mike-rotunda"
+  },
+  {
+    "id": "randy-savage",
+    "name": "Randy Savage",
+    "clues": [
+      "The Spider",
+      "Randy Poffo"
+    ],
+    "years": [
+      1973,
+      1975
+    ],
+    "aliases": [
+      "Macho Man Randy Savage",
+      "Macho King Randy Savage",
+      "Mr. Madness",
+      "Macho Man"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/randy-savage"
+  },
+  {
+    "id": "raven",
+    "name": "Raven",
+    "clues": [
+      "Scott Anthony",
+      "Scotty Flamingo",
+      "Johnny Polo"
+    ],
+    "years": [
+      1991,
+      1992,
+      1993
+    ],
+    "aliases": [
+      "Scotty the Body",
+      "Scott Levy"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/raven"
+  },
+  {
+    "id": "ricky-steamboat",
+    "name": "Ricky Steamboat",
+    "clues": [
+      "Rick Blood",
+      "The Dragon"
+    ],
+    "years": [
+      1976,
+      1991
+    ],
+    "aliases": [
+      "Ricky The Dragon Steamboat"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ricky-steamboat"
+  },
+  {
+    "id": "ricochet",
+    "name": "Ricochet",
+    "clues": [
+      "Cameron Locke",
+      "Helios",
+      "Prince Puma"
+    ],
+    "years": [
+      2010,
+      2007,
+      2014
+    ],
+    "aliases": [
+      "Ric O'Shea"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ricochet"
+  },
+  {
+    "id": "road-dogg",
+    "name": "Road Dogg",
+    "clues": [
+      "The Dark Secret",
+      "The Roadie",
+      "B.G. James"
+    ],
+    "years": [
+      1992,
+      1994,
+      2002
+    ],
+    "aliases": [
+      "Road Dogg Jesse James",
+      "Jesse James",
+      "Jesse James Armstrong",
+      "Brian Armstrong"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/road-dogg"
+  },
+  {
+    "id": "rob-van-dam",
+    "name": "Rob Van Dam",
+    "clues": [
+      "Rob Zakowski",
+      "Robbie V"
+    ],
+    "years": [
+      1991,
+      1993
+    ],
+    "aliases": [
+      "Rob Szat",
+      "RVD"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/rob-van-dam"
+  },
+  {
+    "id": "roddy-piper",
+    "name": "Roddy Piper",
+    "clues": [
+      "The Super Scorpion",
+      "The Masked Canadian"
+    ],
+    "years": [
+      1976,
+      1977
+    ],
+    "aliases": [
+      "Rowdy Roddy Piper"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/roddy-piper"
   },
   {
     "id": "hall",
     "name": "Scott Hall",
     "clues": [
+      "American Starship Coyote",
+      "Texas Scott",
       "The Diamond Studd"
+    ],
+    "years": [
+      1984,
+      1989,
+      1991
     ],
     "aliases": [
       "Razor Ramon"
     ],
-    "source": "https://en.wikipedia.org/wiki/Scott_Hall"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/scott-hall-razor-ramon"
   },
   {
-    "id": "claudio",
-    "name": "Claudio Castagnoli",
+    "id": "bo-dallas",
+    "name": "Bo Dallas",
     "clues": [
-      "Double C",
-      "Antonio Cesaro",
-      "Cesaro"
+      "Mr. Florida",
+      "Taylor Rotunda",
+      "Uncle Howdy"
+    ],
+    "years": [
+      2011,
+      2008,
+      2022
+    ],
+    "aliases": [
+      "Bo Rotundo"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/bo-dallas"
+  },
+  {
+    "id": "curtis-axel",
+    "name": "Curtis Axel",
+    "clues": [
+      "Joe Hennig",
+      "Michael McGillicutty"
+    ],
+    "years": [
+      2007,
+      2010
     ],
     "aliases": [],
-    "source": "https://www.onlineworldofwrestling.com/profile/claudio-castagnoli/"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/curtis-axel"
+  },
+  {
+    "id": "rusev",
+    "name": "Rusev",
+    "clues": [
+      "Miroslav Makarov",
+      "Miro"
+    ],
+    "years": [
+      2008,
+      2020
+    ],
+    "aliases": [
+      "Alexander Rusev"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/rusev"
   },
   {
     "id": "zayn",
     "name": "Sami Zayn",
     "clues": [
+      "Stevie McFly",
       "El Generico"
     ],
-    "aliases": [],
-    "source": "https://www.wwe.com/videos/full-episode-zayn-talks-el-generico-owens-knoxville-match-with-austin-broken-skull-sessions"
-  },
-  {
-    "id": "owens",
-    "name": "Kevin Owens",
-    "clues": [
-      "Kevin Steen"
-    ],
-    "aliases": [],
-    "source": "https://en.wikipedia.org/wiki/Kevin_Owens_and_Sami_Zayn"
-  },
-  {
-    "id": "rollins",
-    "name": "Seth Rollins",
-    "clues": [
-      "Tyler Black"
+    "years": [
+      2002,
+      2002
     ],
     "aliases": [
-      "Seth Freakin Rollins"
+      "Rami Sebei",
+      "Big Larry"
     ],
-    "source": "https://www.wwe.com/inside/seth-rollins-interview"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/sami-zayn"
   },
   {
-    "id": "black",
-    "name": "Tommy End",
+    "id": "santino-marella",
+    "name": "Santino Marella",
     "clues": [
-      "Tommy The End",
-      "Aleister Black",
-      "Malakai Black"
+      "Johnny Geo Basco",
+      "Boris Alexiev"
     ],
-    "aliases": [],
-    "source": "https://www.thesmackdownhotel.com/wrestlers/aleister-black"
-  },
-  {
-    "id": "balor",
-    "name": "Finn Bálor",
-    "clues": [
-      "Fergal Devitt",
-      "Prince Devitt"
+    "years": [
+      2003,
+      2006
     ],
     "aliases": [
-      "Finn Balor"
+      "Santina Marella"
     ],
-    "source": "https://www.thesmackdownhotel.com/wrestlers/finn-balor"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/santino-marella"
   },
   {
-    "id": "lynch",
-    "name": "Becky Lynch",
+    "id": "santos-escobar-el-hijo-del-fantasma-king-cuerno",
+    "name": "Santos Escobar",
     "clues": [
-      "Komeera",
-      "Rebecca Knox"
+      "Romeo Malverde",
+      "King Cuerno",
+      "El Hijo del Fantasma"
     ],
-    "aliases": [],
-    "source": "https://www.thesmackdownhotel.com/wrestlers/becky-lynch"
+    "years": [
+      2026,
+      2014,
+      2003
+    ],
+    "aliases": [
+      "Jorge Bolly"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/santos-escobar-el-hijo-del-fantasma-king-cuerno"
   },
   {
-    "id": "sky",
-    "name": "IYO SKY",
+    "id": "sasha-banks",
+    "name": "Sasha Banks",
     "clues": [
-      "Io Shirai"
+      "Mercedes KV",
+      "Mercedes Moné"
+    ],
+    "years": [
+      2010,
+      2023
+    ],
+    "aliases": [
+      "Miss Mercedes",
+      "Mercedes Varnado"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/sasha-banks"
+  },
+  {
+    "id": "scotty-2-hotty",
+    "name": "Scotty 2 Hotty",
+    "clues": [
+      "Scott Garland",
+      "Scott Taylor"
+    ],
+    "years": [
+      2016,
+      1989
     ],
     "aliases": [],
-    "source": "https://www.thesmackdownhotel.com/wrestlers/io-shirai"
+    "source": "https://www.thesmackdownhotel.com/wrestlers/scotty-2-hotty"
+  },
+  {
+    "id": "the-iron-sheik",
+    "name": "The Iron Sheik",
+    "clues": [
+      "Ali Vaziri",
+      "The Great Hossein Arab",
+      "Col. Mustafa"
+    ],
+    "years": [
+      1973,
+      1980,
+      1991
+    ],
+    "aliases": [
+      "Hossein Arab",
+      "Khosrow Vaziri",
+      "Iron Sheik"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-iron-sheik"
+  },
+  {
+    "id": "brian-christopher",
+    "name": "Grandmaster Sexay",
+    "clues": [
+      "Nebula",
+      "Brian Christopher"
+    ],
+    "years": [
+      1988,
+      1990
+    ],
+    "aliases": [
+      "Brian Lawler"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/brian-christopher"
+  },
+  {
+    "id": "don-callis",
+    "name": "Don Callis",
+    "clues": [
+      "The Jackal",
+      "Cyrus"
+    ],
+    "years": [
+      1997,
+      1999
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/don-callis"
+  },
+  {
+    "id": "isaiah-scott-shane-strickland",
+    "name": "Swerve Strickland",
+    "clues": [
+      "Killshot",
+      "Isaiah Swerve Scott"
+    ],
+    "years": [
+      2015,
+      2019
+    ],
+    "aliases": [
+      "SW3RVE",
+      "Shane Strickland"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/isaiah-scott-shane-strickland"
+  },
+  {
+    "id": "jerry-lynn",
+    "name": "Jerry Lynn",
+    "clues": [
+      "Gorgon Cross",
+      "Mr. JL"
+    ],
+    "years": [
+      1995,
+      1995
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/jerry-lynn"
+  },
+  {
+    "id": "robert-stone",
+    "name": "Robert Stone",
+    "clues": [
+      "Rob Eckos",
+      "Robbie E"
+    ],
+    "years": [
+      2000,
+      2010
+    ],
+    "aliases": [
+      "Robert Strauss"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/robert-stone"
+  },
+  {
+    "id": "rosey",
+    "name": "Rosey",
+    "clues": [
+      "Matt E. Smalls",
+      "Kimo",
+      "RO-Z"
+    ],
+    "years": [
+      1996,
+      2001,
+      2006
+    ],
+    "aliases": [
+      "Matty Samu",
+      "Matty Smalls"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/rosey"
+  },
+  {
+    "id": "sheamus",
+    "name": "Sheamus",
+    "clues": [
+      "Galldubh",
+      "S. Farrelly"
+    ],
+    "years": [
+      2004,
+      2026
+    ],
+    "aliases": [
+      "King Sheamus",
+      "Sheamus O'Shaunessy"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/sheamus"
+  },
+  {
+    "id": "austin",
+    "name": "Stone Cold Steve Austin",
+    "clues": [
+      "The Ringmaster",
+      "Stunning Steve"
+    ],
+    "years": [
+      1996,
+      1992
+    ],
+    "aliases": [
+      "Stunning Steve Austin",
+      "Steve Austin",
+      "Superstar Steve Austin",
+      "Stone Cold"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/stone-cold-steve-austin"
+  },
+  {
+    "id": "tajiri",
+    "name": "TAJIRI",
+    "clues": [
+      "Kikkoman",
+      "Aquarius"
+    ],
+    "years": [
+      2009,
+      1996
+    ],
+    "aliases": [
+      "Yoshihiro Tajiri"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/tajiri"
+  },
+  {
+    "id": "tazz",
+    "name": "Taz",
+    "clues": [
+      "Kid Krush",
+      "Pete Tazello",
+      "The Tazmaniac"
+    ],
+    "years": [
+      1987,
+      1994,
+      1989
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/tazz"
+  },
+  {
+    "id": "the-godfather-papa-shango-kama-mustafa",
+    "name": "The Godfather",
+    "clues": [
+      "The Soultaker",
+      "Kama Mustafa",
+      "Papa Shango"
+    ],
+    "years": [
+      1989,
+      1997,
+      1992
+    ],
+    "aliases": [
+      "Kama",
+      "The Goodfather",
+      "Godfather"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-godfather-papa-shango-kama-mustafa"
+  },
+  {
+    "id": "the-great-khali",
+    "name": "The Great Khali",
+    "clues": [
+      "Dalip Singh",
+      "Giant Singh"
+    ],
+    "years": [
+      2000,
+      2001
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-great-khali"
+  },
+  {
+    "id": "the-great-muta",
+    "name": "The Great Muta",
+    "clues": [
+      "Kokushi Muso",
+      "The Super Black Ninja",
+      "Keiji Muto"
+    ],
+    "years": [
+      2001,
+      1988,
+      1984
+    ],
+    "aliases": [
+      "The White Ninja",
+      "Great Muta",
+      "Keiji Mutoh"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-great-muta"
+  },
+  {
+    "id": "the-rock",
+    "name": "The Rock",
+    "clues": [
+      "Flex Kavana",
+      "Rocky Maivia"
+    ],
+    "years": [
+      1996,
+      1996
+    ],
+    "aliases": [
+      "Dwayne Johnson",
+      "Rock"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-rock"
+  },
+  {
+    "id": "undertaker",
+    "name": "The Undertaker",
+    "clues": [
+      "The Master of Pain",
+      "Texas Red",
+      "Mean Mark Callous"
+    ],
+    "years": [
+      1989,
+      1987,
+      1990
+    ],
+    "aliases": [
+      "Punisher Dice Morgan",
+      "Undertaker"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-undertaker"
+  },
+  {
+    "id": "thunder-rosa",
+    "name": "Thunder Rosa",
+    "clues": [
+      "Serpiente",
+      "Kobra Moon"
+    ],
+    "years": [
+      2019,
+      2015
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/thunder-rosa"
   },
   {
     "id": "ciampa",
     "name": "Tommaso Ciampa",
     "clues": [
+      "Prodigy",
       "Tommy Penmanship"
+    ],
+    "years": [
+      2007,
+      2005
     ],
     "aliases": [
       "Ciampa"
@@ -178,30 +2507,199 @@
     "source": "https://www.thesmackdownhotel.com/wrestlers/tommaso-ciampa"
   },
   {
+    "id": "toshiaki-kawada",
+    "name": "Toshiaki Kawada",
+    "clues": [
+      "Kio Kawata",
+      "Black Mephisto"
+    ],
+    "years": [
+      1986,
+      1986
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/toshiaki-kawada"
+  },
+  {
+    "id": "ultimo-dragon",
+    "name": "Último Dragón",
+    "clues": [
+      "Tiger Dragon",
+      "Yoshihiro Asai"
+    ],
+    "years": [
+      2005,
+      1987
+    ],
+    "aliases": [
+      "Ultimate Dragon"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/ultimo-dragon"
+  },
+  {
+    "id": "austin-aries",
+    "name": "Austin Aries",
+    "clues": [
+      "Dan Sexon",
+      "Austin Starr"
+    ],
+    "years": [
+      2003,
+      2006
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/austin-aries"
+  },
+  {
+    "id": "serpentico",
+    "name": "Serpentico",
+    "clues": [
+      "Ben Dejo",
+      "Jon Cruz"
+    ],
+    "years": [
+      2008,
+      2014
+    ],
+    "aliases": [
+      "Jay Cruz",
+      "Eddie Cruz"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/serpentico"
+  },
+  {
+    "id": "the-ultimate-warrior",
+    "name": "The Ultimate Warrior",
+    "clues": [
+      "Blade Runner Rock",
+      "Dingo Warrior"
+    ],
+    "years": [
+      1986,
+      1986
+    ],
+    "aliases": [
+      "Ultimate Warrior"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/the-ultimate-warrior"
+  },
+  {
+    "id": "tripleh",
+    "name": "Triple H",
+    "clues": [
+      "Terra Ryzing",
+      "Jean-Paul Levesque",
+      "Hunter Hearst Helmsley"
+    ],
+    "years": [
+      1992,
+      1994,
+      1995
+    ],
+    "aliases": [
+      "Paul Triple H Levesque",
+      "HHH",
+      "Paul Levesque"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/triple-h"
+  },
+  {
+    "id": "tyler-bate",
+    "name": "Tyler Bate",
+    "clues": [
+      "Arthur Klauser-Saxon",
+      "Elephant Mask"
+    ],
+    "years": [
+      2013,
+      2015
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/tyler-bate"
+  },
+  {
+    "id": "umaga",
+    "name": "Umaga",
+    "clues": [
+      "Armageddon #1",
+      "Ekmo",
+      "Jamal"
+    ],
+    "years": [
+      1999,
+      2001,
+      2002
+    ],
+    "aliases": [
+      "Ekmo Fatu",
+      "Eddie Fatu"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/umaga"
+  },
+  {
+    "id": "will-ospreay",
+    "name": "Will Ospreay",
+    "clues": [
+      "Jason Artem",
+      "Neo Britannico"
+    ],
+    "years": [
+      2011,
+      2015
+    ],
+    "aliases": [
+      "Dark Britannico"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/will-ospreay"
+  },
+  {
+    "id": "xavier-woods",
+    "name": "Xavier Woods",
+    "clues": [
+      "Austin Watson",
+      "Consequences Creed"
+    ],
+    "years": [
+      2010,
+      2008
+    ],
+    "aliases": [
+      "Austin Creed",
+      "King Woods"
+    ],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/xavier-woods"
+  },
+  {
+    "id": "yuji-nagata",
+    "name": "Yuji Nagata",
+    "clues": [
+      "Lion Maru",
+      "Maybach Blue Justice"
+    ],
+    "years": [
+      2004,
+      2015
+    ],
+    "aliases": [],
+    "source": "https://www.thesmackdownhotel.com/wrestlers/yuji-nagata"
+  },
+  {
     "id": "vega",
     "name": "Zelina Vega",
     "clues": [
+      "Divina Fly",
+      "Thea Trinidad",
       "Rosita"
     ],
-    "aliases": [],
+    "years": [
+      2010,
+      2015,
+      2011
+    ],
+    "aliases": [
+      "Zelina",
+      "Queen Zelina"
+    ],
     "source": "https://www.thesmackdownhotel.com/wrestlers/zelina-vega-rosita"
-  },
-  {
-    "id": "gunther",
-    "name": "Gunther",
-    "clues": [
-      "WALTER"
-    ],
-    "aliases": [],
-    "source": "https://www.thesmackdownhotel.com/wrestlers/walter-gunther"
-  },
-  {
-    "id": "fire",
-    "name": "Kay Lee Ray",
-    "clues": [
-      "Alba Fyre"
-    ],
-    "aliases": [],
-    "source": "https://www.thesmackdownhotel.com/wrestlers/kay-lee-ray"
   }
 ]

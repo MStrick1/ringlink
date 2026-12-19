@@ -722,11 +722,56 @@ test('Mystery Wrestler Becky Lynch career clue rejects disputed AEW evidence and
 
 const RingName=require('./ringname'),ringNameQuestions=require('./ringname-questions.json'),{auditBank: auditRingName}=require('./ringname-audit');
 test('RingName reviewed questions exclude shared gimmicks, title markers and duplicate clue names',()=>{
- assert.equal(RingName.validate(ringNameQuestions).length,19);
+ assert.ok(RingName.validate(ringNameQuestions).length>=160);
  const q=ringNameQuestions[0];
- assert.throws(()=>RingName.validate([{...q,clues:['Diesel']},...ringNameQuestions.slice(1)]),/Invalid/);
- assert.throws(()=>RingName.validate([{...q,clues:[q.name]},...ringNameQuestions.slice(1)]),/revealed answer/);
- assert.throws(()=>RingName.validate([{...q,clues:[ringNameQuestions[1].clues[0]]},...ringNameQuestions.slice(1)]),/Shared ring name/);
+ assert.throws(()=>RingName.validate([{...q,clues:['Diesel',...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/Invalid/);
+ assert.throws(()=>RingName.validate([{...q,clues:[q.name,...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/revealed answer/);
+ assert.throws(()=>RingName.validate([{...q,clues:[ringNameQuestions[1].clues[0],...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/Shared ring name/);
+});
+test('RingName suggestions show one entry per wrestler and never map clues to answers',()=>{
+ const names=RingName.suggestions(ringNameQuestions,'');
+ assert.equal(names.length,ringNameQuestions.length);
+ assert.ok(ringNameQuestions.every(q=>names.includes(q.name)));
+ assert.deepEqual(RingName.suggestions(ringNameQuestions,'Razor Ramon'),['Razor Ramon']);
+ assert.deepEqual(RingName.suggestions(ringNameQuestions,'Sexton Hardcastle'),[]);
+ assert.deepEqual(RingName.suggestions(ringNameQuestions,'Steve Austin'),['Stone Cold Steve Austin']);
+});
+test('RingName requires multiple dated names and allows three tries on every card',()=>{
+ const [q,...rest]=ringNameQuestions;
+ assert.throws(()=>RingName.validate([{...q,clues:['Alone'],years:[2000]},...rest]),/Invalid/);
+ assert.throws(()=>RingName.validate([{...q,years:[]},...rest]),/Invalid/);
+ for(const card of ringNameQuestions){
+  let s={rounds:[card],index:0,results:[],moves:[]};
+  for(let i=0;i<3;i++){
+   assert.equal(s.results.length,0);
+   assert.equal(RingName.move(s,card.clues[0]),s);
+   assert.equal(RingName.score(RingName.move(s,card.name)),1);
+   s=RingName.move(s,null);
+  }
+  assert.equal(s.results[0].solved,false);
+ }
+ assert.equal(RingName.pattern('LA Knight'),'L• K•••••');
+ assert.equal(RingName.pattern('R-Truth'),'R-T••••');
+});
+test('RingName exhausts the bank across games, reloads and partial refills',()=>{
+ for(const bank of [ringNameQuestions,ringNameQuestions.slice(0,13),ringNameQuestions.slice(0,5)]){
+  let history=[],previous=[];
+  for(let i=0;i<bank.length;i++){
+   const game=RingName.start(bank,()=>.51,JSON.parse(JSON.stringify(history)));
+   const ids=game.rounds.map(q=>q.id);
+   assert.equal(new Set(ids).size,5);
+   if(bank.length>=10&&history.length===bank.length)assert.ok(ids.every(id=>!previous.includes(id)));
+   for(const id of ids){
+    if(history.length<bank.length)assert.ok(!history.includes(id));
+    history=RingName.remember(history,id);
+   }
+   previous=ids;
+  }
+ }
+ const id=ringNameQuestions[0].id;
+ const partial=RingName.start(ringNameQuestions,()=>0,['removed',id,id]);
+ assert.deepEqual(partial.seen,[id]);
+ assert.equal(RingName.start(ringNameQuestions,Math.random,{}).seen.length,0);
 });
 test('RingName rejects revealed guesses, unlocks harder round clues and scores only distinct identities',()=>{
  const q=ringNameQuestions[0],s={rounds:[q],index:0,moves:[],results:[]};
@@ -761,7 +806,7 @@ test('RingName source audit flags conflicting identity claims without rewriting 
  const q=ringNameQuestions[0],g=build({matches:[{...m,sides:[[q.name],['Other Wrestler']]}],aliases:{'Other Wrestler':[q.clues[0]]}});
  const audit=auditRingName(g,ringNameQuestions);
  assert.ok(audit.conflicts.some(c=>c.id===q.id&&c.name===q.clues[0]));
- assert.equal(q.clues[0],'Christmas Creature');
+ assert.equal(q.clues[0],'The Christmas Creature');
 });
 
 
