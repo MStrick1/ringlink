@@ -5,6 +5,10 @@
     "changes": [
       {
         "type": "Improved",
+        "text": "RingName now rewards earlier solves with up to 15 points per game. See each wrestler’s score and share a spoiler-free color breakdown."
+      },
+      {
+        "type": "Improved",
         "text": "RingName now rotates through 160 wrestlers with three guesses each, dated ring names, a final initials hint for two-name rounds and a count of first-clue solves."
       },
       {

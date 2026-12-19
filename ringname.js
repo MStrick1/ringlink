@@ -61,8 +61,16 @@ const RingName=(()=>{
   return {...s,moves,results:finished?[...s.results,{id:q.id,solved,attempts:moves.length}]:s.results};
  }
  function next(s){return s.results.length!==s.index+1||s.index+1>=s.rounds.length?s:{...s,index:s.index+1,moves:[]};}
- function score(s){return s.results.filter(r=>r.solved).length;}
- function share(s){return s.results.length!==s.rounds.length?null:'RingLink · RingName\n'+s.results.map(r=>r.solved?'🟩':'⬛').join('')+'\n'+score(s)+'/'+s.rounds.length;}
- return {attempts,pattern,remember,suggestions,normalize,safe,validate,start,revealed,move,next,score,share,correct};
+ function points(result){return result.solved?attempts+1-result.attempts:0;}
+ function score(s){return s.results.reduce((sum,r)=>sum+points(r),0);}
+ function solvedCount(s){return s.results.filter(r=>r.solved).length;}
+ function maxScore(s){return attempts*s.rounds.length;}
+ function share(s){
+  if(s.results.length!==s.rounds.length)return null;
+  const marks=['🟥','🟧','🟨','🟩'];
+  return ['RingLink · RingName',s.results.map(r=>marks[points(r)]).join(''),
+   score(s)+'/'+maxScore(s)+' points · '+solvedCount(s)+'/'+s.rounds.length+' wrestlers'].join('\n');
+ }
+ return {attempts,pattern,remember,suggestions,normalize,safe,validate,start,revealed,move,next,points,score,solvedCount,maxScore,share,correct};
 })();
 if(typeof module!=='undefined')module.exports=RingName;
