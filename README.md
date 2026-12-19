@@ -164,7 +164,7 @@ The daily bank's reviewed accepted names are matched against unique canonical/al
 
 Open RingName from Games or visit `/ringname.html`. Each game deals five wrestlers from a roster of 160. The browser remembers only the IDs of wrestlers shown in the current cycle. If local storage is unavailable, the rotation lasts until the page closes.
 
-Each wrestler gets three attempts. In `ringname-questions.json`, provide two or three distinct ring names in clue order, their listed start years in the same order, and the career source. A two-name card ends with an answer pattern. The answer and any unrevealed reviewed name are accepted. A successful guess earns one point. The results also show first-clue solves.
+Each wrestler gets three attempts. In `ringname-questions.json`, provide two or three distinct ring names in clue order, their listed start years in the same order, and the career source. A two-name card ends with an answer pattern. The answer and any unrevealed reviewed name are accepted. Solving on clues one, two or three awards 3, 2 or 1 points respectively. Skips and wrong guesses cost the same. A miss earns zero. The scorecard shows points out of 15, wrestlers solved and a per-wrestler breakdown. Shared results omit names.
 
 Use one card per person. Avoid shared characters, title markers and spelling variants as extra clues. The build logs a RingName audit against archive identities. Career sources can connect names that remain separate in the match archive. The quiz never merges graph profiles.
 

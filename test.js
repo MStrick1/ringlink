@@ -745,7 +745,7 @@ test('RingName requires multiple dated names and allows three tries on every car
   for(let i=0;i<3;i++){
    assert.equal(s.results.length,0);
    assert.equal(RingName.move(s,card.clues[0]),s);
-   assert.equal(RingName.score(RingName.move(s,card.name)),1);
+   assert.equal(RingName.score(RingName.move(s,card.name)),3-i);
    s=RingName.move(s,null);
   }
   assert.equal(s.results[0].solved,false);
@@ -780,11 +780,11 @@ test('RingName rejects revealed guesses, unlocks harder round clues and scores o
  assert.equal(RingName.revealed(wrong),2);
  assert.equal(RingName.move(wrong,'wrong-wrestler'),wrong);
  assert.equal(RingName.move(wrong,q.clues[1]),wrong);
- const solved=RingName.move(wrong,q.name.toUpperCase());assert.equal(RingName.score(solved),1);
- assert.equal(RingName.move(solved,null),solved);assert.match(RingName.share(solved),/1\/1$/);
- const alt=RingName.move(s,q.clues[1]);assert.equal(RingName.score(alt),1);
+ const solved=RingName.move(wrong,q.name.toUpperCase());assert.equal(RingName.score(solved),2);
+ assert.equal(RingName.move(solved,null),solved);assert.match(RingName.share(solved),/2\/3 points · 1\/1 wrestlers$/);
+ const alt=RingName.move(s,q.clues[1]);assert.equal(RingName.score(alt),3);
  let failed=s;for(let i=0;i<q.clues.length;i++)failed=RingName.move(failed,null);
- assert.equal(RingName.score(failed),0);assert.match(RingName.share(failed),/0\/1$/);
+ assert.equal(RingName.score(failed),0);assert.match(RingName.share(failed),/0\/3 points · 0\/1 wrestlers$/);
 });
 test('RingName samples five distinct wrestlers and avoids replaying previous set',()=>{
  let s=RingName.start(ringNameQuestions,()=>0.37);
@@ -792,7 +792,20 @@ test('RingName samples five distinct wrestlers and avoids replaying previous set
  const first=s.rounds.map(q=>q.id);
  assert.ok(RingName.start(ringNameQuestions,()=>0.37,first).rounds.every(q=>!first.includes(q.id)));
  for(let i=0;i<5;i++){s=RingName.move(s,s.rounds[i].name);if(i<4)s=RingName.next(s);}
- assert.equal(RingName.score(s),5);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n5/5');
+ assert.equal(RingName.score(s),15);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n15/15 points · 5/5 wrestlers');
+});
+test('RingName awards equal points after skips and misses and shares no answers',()=>{
+ let s=RingName.start(ringNameQuestions,()=>.3);
+ assert.equal(RingName.share(s),null);
+ for(const [i,moves] of [[],[null],['Wrong'],[null,'Wrong'],[null,null,null]].entries()){
+  for(const guess of moves)s=RingName.move(s,guess);
+  if(i!==4)s=RingName.move(s,s.rounds[i].name);
+  s=RingName.next(s);
+ }
+ assert.deepEqual(s.results.map(RingName.points),[3,2,2,1,0]);
+ assert.equal(RingName.solvedCount(s),4);
+ assert.equal(RingName.score(s),8);
+ assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟨🟨🟧🟥\n8/15 points · 4/5 wrestlers');
 });
 test('RingName accepts Stunning Steve Austin when The Ringmaster is revealed',()=>{
  const q=ringNameQuestions.find(q=>q.id==='austin'),s={rounds:[q],index:0,moves:[],results:[]};

@@ -11,12 +11,28 @@
 #remaining{color:var(--muted);font-size:14px}
 #roster{font-size:14px;color:var(--muted);margin:10px 0}
 #skip{min-width:105px}
+[data-points="3"]{--rating:#81d6a1}
+[data-points="2"]{--rating:#ffda67}
+[data-points="1"]{--rating:#ffab64}
+[data-points="0"]{--rating:#ff9292}
+.progress span[data-points]{background:var(--rating)}
+#feedback #verdict[data-points]{color:var(--rating)}
+#finalScore small{font-size:18px;letter-spacing:0}
+#early{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.breakdown{width:100%;border-collapse:collapse;text-align:left;margin:0 0 20px;font-size:14px;font-variant-numeric:tabular-nums}
+.breakdown th,.breakdown td{padding:9px 0;border-bottom:1px solid var(--line)}
+.breakdown thead{color:var(--muted);font-size:12px}
+.breakdown tbody th{overflow-wrap:anywhere;padding-right:8px}
+.breakdown td,.breakdown thead th+th{text-align:center;white-space:nowrap;padding-left:8px}
+.breakdown tr>:last-child{text-align:right}
+.breakdown b{display:inline-block;background:color-mix(in srgb,var(--rating) 12%,transparent);color:var(--rating);border-radius:6px;padding:4px 8px;min-width:30px;text-align:center}
 </style><!--ARCADE--></head><body><main><!--GAME_HEADER--><h1><!--GAME_MARK-->RingName</h1><p>Five wrestlers. Three guesses each. How early can you spot them?</p>
 <section class="panel" id="quiz"><div class="meta"><span id="round"></span><span id="score"></span></div><div id="progress" class="progress" aria-hidden="true"></div><h2 id="prompt" tabindex="-1">Who wrestled as…?</h2><ol id="clues" class="clues"></ol><p id="remaining" class="notice"></p><div id="guesses" class="guesses"></div>
 <form id="guessForm"><label for="guess">Another ring name for this wrestler</label><input id="guess" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" maxlength="160" required autocomplete="off" placeholder="Enter a wrestler name" list="names"><datalist id="names"></datalist><div class="guess-actions"><button type="submit" class="primary">Lock in guess</button><button id="skip" type="button">Skip</button></div></form><p id="status" role="status" class="status"></p>
 <div id="feedback" class="feedback" hidden><div id="verdict" class="eyebrow" role="status"></div><h2 id="answer" class="result-name" tabindex="-1"></h2><p id="otherNames"></p><a id="source" target="_blank" rel="noopener noreferrer">View career name reference ↗</a><button id="next" class="primary" type="button">Next wrestler</button></div></section>
-<section id="result" class="panel" hidden><!--SCORE_LABEL--><h2 id="resultTitle" tabindex="-1">Final bell.</h2><div id="finalScore" class="result-score"></div><p id="early"></p><div class="result-actions"><button id="again" class="primary" type="button">Play again</button><button id="copy" type="button">Copy spoiler-free result</button><p id="copyStatus" class="status" role="status"></p><textarea id="copyFallback" hidden readonly rows="4" style="width:100%;font:inherit"></textarea></div></section>
-<p id="roster"></p><details class="note"><summary>How to play</summary><p>Guess the wrestler using any accepted name that hasn’t been shown. A miss or skip reveals the next clue. Each wrestler has two or three alternate ring names. When there are two, the last clue shows the first letter and length of each word in the answer. Years refer to the listed start of each name. You earn one point per wrestler, with three chances each. This browser remembers which wrestlers you’ve seen until the roster cycles, if storage is available.</p></details><footer><p>Inspired by <a href="https://huggingface.co/datasets/datamatters24/ringside-analytics">Ringside Analytics</a> alias data. Ring names and years from <a href="https://www.thesmackdownhotel.com/wrestlers/">The SmackDown Hotel</a>.</p><p><a href="/mystery-wrestler.html">Mystery Wrestler</a> · <a href="/plot-twist.html">Plot Twist</a> · <a href="/never-say-never.html">Never Say Never</a></p></footer></main>
+<section id="result" class="panel" hidden><!--SCORE_LABEL--><h2 id="resultTitle" tabindex="-1">Final bell.</h2><div id="finalScore" class="result-score"></div><div id="accuracy"></div><p id="early"></p>
+<table class="breakdown" aria-label="Score by wrestler"><thead><tr><th scope="col">Wrestler</th><th scope="col">Clues</th><th scope="col">Rating</th><th scope="col">Pts</th></tr></thead><tbody id="breakdown"></tbody></table><div class="result-actions"><button id="again" class="primary" type="button">Play again</button><button id="copy" type="button">Copy spoiler-free result</button><p id="copyStatus" class="status" role="status"></p><textarea id="copyFallback" hidden readonly rows="4" style="width:100%;font:inherit"></textarea></div></section>
+<p id="roster"></p><details class="note"><summary>How to play</summary><p>Guess the wrestler using any accepted name that hasn’t been shown. A miss or skip reveals the next clue. Each wrestler has two or three alternate ring names. When there are two, the last clue shows the first letter and length of each word in the answer. Years refer to the listed start of each name. Solve on the first clue for 3 points, the second for 2 or the third for 1. Skips and incorrect guesses each use one chance. An unsolved wrestler earns 0. A perfect game is 15 points. This browser remembers which wrestlers you’ve seen until the roster cycles, if storage is available.</p></details><footer><p>Inspired by <a href="https://huggingface.co/datasets/datamatters24/ringside-analytics">Ringside Analytics</a> alias data. Ring names and years from <a href="https://www.thesmackdownhotel.com/wrestlers/">The SmackDown Hotel</a>.</p><p><a href="/mystery-wrestler.html">Mystery Wrestler</a> · <a href="/plot-twist.html">Plot Twist</a> · <a href="/never-say-never.html">Never Say Never</a></p></footer></main>
 <script>/*RINGNAME_CORE*/</script><script>const BANK=/*RINGNAME_BANK*/;</script><script>
 const R=RingName,$=id=>document.getElementById(id);let state;
 function updateSuggestions(){
@@ -26,6 +42,7 @@ function updateSuggestions(){
  $('names').replaceChildren(...options);
 }
 $('guess').addEventListener('input',updateSuggestions);
+const ratings=['Miss','Close','Good','Perfect'];
 const historyKey='ringlink-ringname-seen-v1';
 let seen=[];
 try{seen=JSON.parse(localStorage.getItem(historyKey)||'[]');}catch{}
@@ -43,11 +60,11 @@ function begin(){
 }
 function render(){
  const q=state.rounds[state.index],done=state.results.length>state.index;
- $('round').textContent='Wrestler '+(state.index+1)+' of '+state.rounds.length;$('score').textContent='Score: '+R.score(state);$('status').textContent='';
+ $('round').textContent='Wrestler '+(state.index+1)+' of '+state.rounds.length;$('score').textContent=R.score(state)+'/'+R.maxScore(state)+' pts · '+R.solvedCount(state)+' solved';$('status').textContent='';
  const left=R.attempts-state.moves.length;
- $('remaining').textContent=done?'':left+' guess'+(left===1?'':'es')+' remaining';
+ $('remaining').textContent=done?'':left+' guess'+(left===1?'':'es')+' remaining · '+left+' point'+(left===1?'':'s')+' available';
  $('skip').textContent=left===1?'Reveal answer':'Next clue';
- const progress=$('progress');progress.replaceChildren();state.rounds.forEach((_,i)=>{const b=document.createElement('span');b.className=i<state.results.length?(state.results[i].solved?'correct':'wrong'):i===state.index?'current':'';progress.append(b);});
+ const progress=$('progress');progress.replaceChildren();state.rounds.forEach((_,i)=>{const b=document.createElement('span');if(state.results[i])b.dataset.points=R.points(state.results[i]);else if(i===state.index)b.className='current';progress.append(b);});
  const root=$('clues');root.replaceChildren();
  const slots=done?q.clues.length:R.attempts;
  for(let i=0;i<slots;i++){
@@ -68,11 +85,38 @@ function render(){
  const history=$('guesses');history.replaceChildren();state.moves.forEach(g=>{const chip=document.createElement('span');chip.className='guess-chip '+(g===null?'':R.correct(q,g)?'correct':'wrong');chip.textContent=g===null?'Skipped':g+(R.correct(q,g)?' ✓':' ×');history.append(chip);});
  $('guessForm').hidden=done;$('feedback').hidden=!done;$('guess').value='';
  if(!done)updateSuggestions();
- if(done){Arcade.pulse($('feedback'),state.results[state.index].solved);$('verdict').textContent=state.results[state.index].solved?'Correct on clue '+state.moves.length+'!':'The answer was';$('answer').textContent=q.name;$('otherNames').textContent=q.aliases.length?'Also accepted: '+q.aliases.join(', '):'';$('source').href=q.source;$('next').textContent=state.index+1===state.rounds.length?'See result':'Next wrestler';Arcade.showFeedback($('next'),$('feedback'));}
+ if(done){
+  const result=state.results[state.index],points=R.points(result);
+  Arcade.pulse($('feedback'),result.solved);
+  $('verdict').dataset.points=points;
+  $('verdict').textContent=ratings[points]+' · '+points+' point'+(points===1?'':'s');
+  $('answer').textContent=q.name;$('otherNames').textContent=q.aliases.length?'Also accepted: '+q.aliases.join(', '):'';$('source').href=q.source;$('next').textContent=state.index+1===state.rounds.length?'See result':'Next wrestler';Arcade.showFeedback($('next'),$('feedback'));}
 }
 function attempt(g){const updated=R.move(state,g);if(updated===state){$('status').textContent='Enter a different name, not one already revealed or guessed.';return;}state=updated;render();if(state.results.length===state.index){Arcade.showClue($('guess'),$('clues').children[state.moves.length]);}}
 $('guessForm').onsubmit=e=>{e.preventDefault();attempt($('guess').value);};$('skip').onclick=()=>attempt(null);
-$('next').onclick=()=>{if(state.results.length!==state.index+1)return;if(state.index+1===state.rounds.length){$('quiz').hidden=true;$('result').hidden=false;$('finalScore').textContent=R.score(state)+'/'+state.rounds.length;$('early').textContent='Solved on the first clue · '+state.results.filter(r=>r.solved&&r.attempts===1).length+' of '+state.rounds.length;Arcade.result($('result'),state.results.map(r=>r.solved),state.rounds.map(q=>q.profile));$('resultTitle').focus();return;}state=R.next(state);startRound();$('prompt').focus();};
+function finish(){
+ $('quiz').hidden=true;$('result').hidden=false;
+ const unit=document.createElement('small');unit.textContent=' points';
+ $('finalScore').replaceChildren(R.score(state)+'/'+R.maxScore(state),unit);
+ $('accuracy').textContent=R.solvedCount(state)+'/'+state.rounds.length+' wrestlers solved';
+ $('early').textContent='Solved on the first clue · '+state.results.filter(r=>R.points(r)===R.attempts).length;
+ const body=$('breakdown');body.replaceChildren();
+ state.results.forEach((r,i)=>{
+  const row=body.insertRow(),name=document.createElement('th'),points=R.points(r);
+  name.scope='row';name.textContent=state.rounds[i].name;row.append(name);
+  row.insertCell().textContent=r.attempts;
+  row.insertCell().textContent=ratings[points];
+  const badge=document.createElement('b');badge.dataset.points=points;badge.textContent=points;
+  row.insertCell().append(badge);
+ });
+ Arcade.profiles($('result'),state.rounds.map(q=>q.profile));
+ $('resultTitle').focus();
+}
+$('next').onclick=()=>{
+ if(state.results.length!==state.index+1)return;
+ if(state.index+1===state.rounds.length){finish();return;}
+ state=R.next(state);startRound();$('prompt').focus();
+};
 $('again').onclick=()=>{begin();$('prompt').focus();};
 Arcade.resultActions(()=>{const value=R.share(state);if(!value)return;return value+'\n'+location.origin+'/ringname.html';});
 begin();
