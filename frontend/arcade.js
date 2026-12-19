@@ -55,5 +55,54 @@ const Arcade=(()=>{
   node.classList.add('revealing');
   node.scrollIntoView({block:'nearest'});
  }
- return {badge,eventTitle,profiles,result,pulse,reveal};
+ const phone=()=>matchMedia('(max-width: 600px)').matches;
+ function showClue(input,clue){
+  // Keep focus for desktop keyboard play. Leave a phone keyboard closed after a skip.
+  if(phone())input.blur();
+  else input.focus();
+  reveal(clue);
+ }
+ function showFeedback(next,feedback){
+  next.focus({preventScroll:true});
+  if(phone())feedback.scrollIntoView({block:feedback.offsetHeight>innerHeight?'start':'nearest'});
+  else next.scrollIntoView({block:'nearest'});
+ }
+ // Only adjust the active field when the keyboard resizes the visible viewport.
+ function fitKeyboard(){
+  const viewport=window.visualViewport;
+  if(!viewport||!phone())return;
+  const style=document.documentElement.style;
+  style.setProperty('--visible-height',Math.floor(viewport.height*.9)+'px');
+  style.setProperty('--keyboard-space',Math.max(90,Math.floor(viewport.height*.45))+'px');
+  const input=document.activeElement;
+  if(!input?.matches('input,textarea'))return;
+  const rect=input.getBoundingClientRect(),top=viewport.offsetTop;
+  if(rect.top<top+8||rect.bottom>top+viewport.height-80)input.scrollIntoView({block:'center'});
+ }
+ window.visualViewport?.addEventListener('resize',fitKeyboard);
+ function nativeShare(copy,status,getText){
+  if(typeof navigator.share!=='function')return;
+  const button=el('button','native-share','Share result');
+  button.type='button';
+  button.onclick=async()=>{
+   const text=getText();
+   if(!text)return;
+   status.textContent='';
+   try{await navigator.share({text});}
+   catch(e){if(e.name!=='AbortError')status.textContent='Sharing unavailable. Use the copy button instead.';}
+  };
+  copy.before(button);
+ }
+ function resultActions(getText,label='Result'){
+  const byId=id=>document.getElementById(id);
+  const copy=byId('copy'),status=byId('copyStatus'),fallback=byId('copyFallback');
+  nativeShare(copy,status,getText);
+  copy.onclick=async()=>{
+   const text=getText();
+   if(!text)return;
+   try{await navigator.clipboard.writeText(text);status.textContent=label+' copied.';fallback.hidden=true;}
+   catch(e){fallback.hidden=false;fallback.value=text;fallback.focus();fallback.select();status.textContent='Select and copy your '+label.toLowerCase()+'.';}
+  };
+ }
+ return {badge,eventTitle,profiles,result,pulse,reveal,phone,showClue,showFeedback,nativeShare,resultActions};
 })();

@@ -26,7 +26,7 @@ test('random pairs hide all answer details until explicitly revealed',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
  const start=html.indexOf('function resetFinder('),end=html.indexOf('function updateGame()',start);
  assert.ok(start>=0&&end>start);
- const fixture="\nconst els=Object.fromEntries(['from','to','result','finderSubmit','finderForm','swap','random'].map(id=>[id,{value:'',textContent:'',hidden:false,children:[],replaceChildren(){this.children=[]},addEventListener(type,fn){this[type]=fn},nextElementSibling:{replaceChildren(){},classList:{add(){}}}}]));\nconst $=id=>els[id];let randomChallenge=false, pathCalls=0, rendered=0, msg='', chosen=['A','B'];\nconst graph={resolve:s=>s,path:(a,b)=>{pathCalls++;return [a,'X',b]}};\nconst pair=()=>chosen;\nconst message=(id,s)=>{msg=s};\nconst renderPath=(p,r)=>{rendered++;r.children=p};\n";
+ const fixture="\nconst Arcade={phone:()=>false};const els=Object.fromEntries(['from','to','result','finderSubmit','finderForm','swap','random'].map(id=>[id,{value:'',textContent:'',hidden:false,children:[],replaceChildren(){this.children=[]},addEventListener(type,fn){this[type]=fn},nextElementSibling:{replaceChildren(){},classList:{add(){}}}}]));\nconst $=id=>els[id];let randomChallenge=false, pathCalls=0, rendered=0, msg='', chosen=['A','B'];\nconst graph={resolve:s=>s,path:(a,b)=>{pathCalls++;return [a,'X',b]}};\nconst pair=()=>chosen;\nconst message=(id,s)=>{msg=s};\nconst renderPath=(p,r)=>{rendered++;r.children=p};\n";
  const checks="\nfunction check(ok,label){if(!ok)throw Error(label)}\nels.from.value='Old';els.to.value='Pair';els.result.children=['old answer'];\nels.random.onclick();\ncheck(els.from.value==='A'&&els.to.value==='B','random fills names');\ncheck(els.result.hidden&&els.result.children.length===0&&pathCalls===0&&rendered===0,'no spoilers');\ncheck(els.finderSubmit.textContent==='Reveal answer','explicit reveal button');\nels.finderForm.onsubmit({preventDefault(){}});\ncheck(!els.result.hidden&&rendered===1&&pathCalls===1&&els.result.children.length===3,'reveal works');\nchosen=['C','D'];els.random.onclick();\ncheck(els.result.hidden&&els.result.children.length===0&&rendered===1,'new random hides old answer');\nels.swap.onclick();check(els.result.hidden&&els.from.value==='D'&&els.finderSubmit.textContent==='Reveal answer','swap keeps challenge hidden');\nels.from.input();check(els.result.hidden&&els.finderSubmit.textContent==='Find connection','manual edit restores normal lookup');\nels.finderForm.onsubmit({preventDefault(){}});check(rendered===2&&!els.result.hidden,'manual search works');\nreturn '7 finder interaction checks passed';\n";
  assert.equal(new Function(fixture+html.slice(start,end)+checks)(),'7 finder interaction checks passed');
 });
@@ -1050,4 +1050,37 @@ test('Mystery Wrestler portraits have local WebP files, attribution and reviewed
  }
  assert.deepEqual([...files].sort(),fs.readdirSync('portraits').filter(f=>f.endsWith('.webp')).sort());
  for(const q of mysteryDaily)assert.ok(photos[reviewFor(q).name],q.name);
+});
+
+test('native result sharing reads the current score, handles cancellation and keeps copy available',async()=>{
+ const source=require('node:fs').readFileSync('frontend/arcade.js','utf8');
+ const document={addEventListener(){},createElement(){return {}}};
+ const navigator={},arcade=new Function('document','window','navigator',source+';return Arcade;')(document,{},navigator);
+ let button,text='first round',shared;
+ const copy={before(b){button=b;}},status={};
+ arcade.nativeShare(copy,status,()=>text);
+ assert.equal(button,undefined);
+ navigator.share=async data=>{shared=data;};
+ arcade.nativeShare(copy,status,()=>text);
+ text='next round';
+ await button.onclick();
+ assert.deepEqual(shared,{text});
+ navigator.share=async()=>{throw {name:'AbortError'};};
+ await button.onclick();
+ assert.equal(status.textContent,'');
+ navigator.share=async()=>{throw Error('unsupported');};
+ await button.onclick();
+ assert.match(status.textContent,/copy button/);
+});
+
+test('skipping a clue does not summon the mobile keyboard',()=>{
+ const source=require('node:fs').readFileSync('frontend/arcade.js','utf8');
+ let mobile=true,focused=true;
+ const arcade=new Function('document','window','matchMedia',source+';return Arcade;')({addEventListener(){}},{},()=>({matches:mobile}));
+ const field={focus(){focused=true;},blur(){focused=false;}};
+ arcade.showClue(field,null);
+ assert.equal(focused,false);
+ mobile=false;
+ arcade.showClue(field,null);
+ assert.equal(focused,true);
 });

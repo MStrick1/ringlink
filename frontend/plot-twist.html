@@ -18,10 +18,10 @@ function select(choice){
  if(locked)return;const updated=PlotTwist.answer(game,choice);if(updated===game)return;locked=true;game=updated;const q=game.rounds[index];
  for(const b of $('choices').children){b.disabled=true;if(b.textContent===q.answer)b.classList.add('correct');else if(b.textContent===choice)b.classList.add('wrong');}
  $('verdict').textContent=choice===q.answer?'Correct — '+q.answer:'Not quite — '+q.answer;
- $('explanation').textContent=q.date+' · '+(q.direction==='face'?'Face turn (fan favorite)':'Heel turn (villain)');$('source').href=q.source;$('feedback').hidden=false;Arcade.pulse($('feedback'),choice===q.answer);$('score').textContent='Score: '+PlotTwist.score(game);$('next').textContent=index===game.rounds.length-1?'See result':'Next question';progress();$('next').focus();
+ $('explanation').textContent=q.date+' · '+(q.direction==='face'?'Face turn (fan favorite)':'Heel turn (villain)');$('source').href=q.source;$('feedback').hidden=false;Arcade.pulse($('feedback'),choice===q.answer);$('score').textContent='Score: '+PlotTwist.score(game);$('next').textContent=index===game.rounds.length-1?'See result':'Next question';progress();Arcade.showFeedback($('next'),$('feedback'));
 }
 $('next').onclick=()=>{if(!locked)return;if(index+1<game.rounds.length){index++;render();return;}$('quiz').hidden=true;$('result').hidden=false;$('finalScore').textContent=PlotTwist.score(game)+'/'+game.rounds.length;$('summary').textContent=PlotTwist.score(game)===game.rounds.length?'You saw every twist coming.':'How many can you get next time?';Arcade.result($('result'),game.answers.map((a,i)=>a===game.rounds[i].answer),game.rounds.map(q=>q.profile));$('resultTitle').focus();};
 $('again').onclick=()=>{begin();$('clue').focus();};
-$('copy').onclick=async()=>{const value=PlotTwist.result(game);if(!value)return;const text=value+'\n'+location.origin+'/plot-twist.html';try{await navigator.clipboard.writeText(text);$('copyStatus').textContent='Score copied.';}catch(e){$('copyFallback').hidden=false;$('copyFallback').value=text;$('copyFallback').focus();$('copyFallback').select();$('copyStatus').textContent='Select and copy your score.';}};
+Arcade.resultActions(()=>{const value=PlotTwist.result(game);if(!value)return;return value+'\n'+location.origin+'/plot-twist.html';},'Score');
 begin();
 </script></body></html>
