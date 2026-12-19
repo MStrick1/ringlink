@@ -77,12 +77,24 @@ const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('
 // Every shipped puzzle should resolve to exactly one reviewed career.
 const {reviewFor}=require('./promotion-reviews');
 const reviewedMysteries=new Set();
+const portraits=require('./mystery-portraits.json');
+const portraitDir=path.join(__dirname,'dist','portraits');
+fs.rmSync(portraitDir,{recursive:true,force:true});
+fs.mkdirSync(portraitDir,{recursive:true});
 for(const puzzle of [...mysteryDaily,...mysteryRandom]){
  const review=reviewFor(puzzle);
  assert.ok(review,'Missing or ambiguous career review: '+puzzle.name);
  assert.ok(puzzle.references?.some(r=>r.url===review.sources[0].url),'Missing career citation: '+puzzle.name);
  puzzle.profile=withProfile(puzzle).profile;
  puzzle.silhouette=review.silhouette;
+ const photo=portraits[review.name];
+ if(photo){
+  puzzle.portrait=photo;
+  if(!reviewedMysteries.has(review.name)){
+   assert.match(photo.file,/^[a-z0-9-]+[.]webp$/);
+   fs.copyFileSync(path.join(__dirname,'portraits',photo.file),path.join(portraitDir,photo.file));
+  }
+ }
  reviewedMysteries.add(review.name);
 }
 console.log('Reviewed Mystery Wrestler identities:',reviewedMysteries.size);

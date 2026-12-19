@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Added",
+        "text": "Mystery Wrestler now reveals a portrait and photo credit after you solve a puzzle or use all five attempts."
+      },
+      {
         "type": "Improved",
         "text": "Switch games from a shared menu, spot promotions on badges and open wrestler profiles from results. New game icons, scorecards, compact clues and answer feedback make the games easier to follow on phones."
       },

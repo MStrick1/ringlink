@@ -1025,3 +1025,29 @@ test('each game menu links to all six games and marks the current page',()=>{
   assert.equal(menu.match(/aria-current="page"><svg.*?<\/svg>([^<]+)/)[1],name);
  }
 });
+
+test('Mystery Wrestler portraits have local WebP files, attribution and reviewed identities',()=>{
+ const fs=require('node:fs'),photos=require('./mystery-portraits.json');
+ const {reviews,reviewFor}=require('./promotion-reviews');
+ assert.deepEqual(Object.keys(photos).sort(),reviews.map(r=>r.name).sort());
+ const files=new Set();
+ for(const [name,photo] of Object.entries(photos)){
+  assert.match(photo.file,/^[a-z0-9-]+[.]webp$/);
+  assert.ok(!files.has(photo.file),name);
+  files.add(photo.file);
+  const data=fs.readFileSync('portraits/'+photo.file);
+  assert.equal(data.toString('ascii',0,4),'RIFF');
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.equal(data.readUInt32LE(4)+8,data.length);
+  assert.ok(photo.credit.trim()&&photo.title.trim(),name);
+  assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  if(!photo.license.startsWith('Public domain')){
+   const url=new URL(photo.terms);
+   assert.equal(url.origin,'https://creativecommons.org');
+   const expected=photo.license==='CC0'?'/publicdomain/zero/1.0':('/licenses/'+photo.license.slice(3).toLowerCase().replace(' ','/'));
+   assert.ok(url.pathname.startsWith(expected),name);
+  }
+ }
+ assert.deepEqual([...files].sort(),fs.readdirSync('portraits').filter(f=>f.endsWith('.webp')).sort());
+ for(const q of mysteryDaily)assert.ok(photos[reviewFor(q).name],q.name);
+});
