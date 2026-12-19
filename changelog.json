@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Fixed",
+        "text": "Edge, Adam Copeland and Cope now share one wrestler profile, match history and career record across RingLink."
+      },
+      {
         "type": "Improved",
         "text": "Phone layouts keep clues and guesses closer together, make it easier to return to RingGrid and offer spoiler-free sharing through your device’s share menu when available."
       },

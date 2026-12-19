@@ -67,6 +67,19 @@ class ImportTests(unittest.TestCase):
         mapping,_,_,_=reconcile({i:records[i] for i in ("2643","4818")},{},[[('2643','1',''),('4818','2','')]])
         self.assertNotEqual(mapping["2643"],mapping["4818"])
 
+    def test_edge_and_cope_merge_without_external_profile_ids(self):
+        from wrestler_identities import reconcile
+        records = {i: {"ring_name": name} for i, name in [
+            ("1237", "Edge"), ("9897", "Edge (c)"), ("177", "Adam Copeland"),
+            ("781", "Adam Copeland (c)"), ("12209", "Cope"), ("9", "Cutting Edge"),
+        ]}
+        mapping, labels, aliases, _ = reconcile(records, {}, [])
+        owner = mapping["177"]
+        self.assertEqual({mapping[i] for i in records if i != "9"}, {owner})
+        self.assertEqual(labels[owner], "Adam Copeland")
+        self.assertTrue({"Edge", "Cope"}.issubset(aliases["Adam Copeland"]))
+        self.assertNotEqual(mapping["9"], owner)
+
     def test_adam_page_reviewed_ring_name_reunites_daily_identity(self):
         from wrestler_identities import reconcile
         records={"178":{"ring_name":"Adam Page"},"2110":{"ring_name":"Hangman Page"},
