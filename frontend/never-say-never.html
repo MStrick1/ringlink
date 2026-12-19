@@ -29,11 +29,11 @@ function select(choice){
   Arcade.eventTitle(title,m.promotion,m.event);info.textContent=m.date+' · '+m.kind;sides.textContent=m.sides.map(s=>s.join(' & ')).join(' vs. ');root.append(title,info,sides);
   for(const link of MatchLinks.forMatch(m,...q.pair)){const a=document.createElement('a');a.textContent=link.label+' ↗';a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';root.append(a);}
  }
- $('feedback').hidden=false;Arcade.pulse($('feedback'),choice===q.documented);$('score').textContent='Score: '+NeverSayNever.score(game);$('next').textContent=index===game.rounds.length-1?'See result':'Next matchup';progress();$('next').focus();
+ $('feedback').hidden=false;Arcade.pulse($('feedback'),choice===q.documented);$('score').textContent='Score: '+NeverSayNever.score(game);$('next').textContent=index===game.rounds.length-1?'See result':'Next matchup';progress();Arcade.showFeedback($('next'),$('feedback'));
 }
 $('yes').onclick=()=>select(true);$('no').onclick=()=>select(false);
 $('next').onclick=()=>{if(!locked)return;if(index+1<game.rounds.length){index++;render();return;}$('quiz').hidden=true;$('result').hidden=false;$('finalScore').textContent=NeverSayNever.score(game)+'/'+game.rounds.length;$('summary').textContent=NeverSayNever.score(game)===game.rounds.length?'You know your wrestling history.':'There is always another surprising matchup.';Arcade.result($('result'),game.answers.map((a,i)=>a===game.rounds[i].documented),game.rounds.flatMap(q=>q.pair));$('resultTitle').focus();};
 $('again').onclick=()=>{begin();if(game)$('question').focus();};
-$('copy').onclick=async()=>{const value=NeverSayNever.result(game);if(!value)return;const text=value+'\n'+location.origin+'/never-say-never.html';try{await navigator.clipboard.writeText(text);$('copyStatus').textContent='Score copied.';}catch(e){$('copyFallback').hidden=false;$('copyFallback').value=text;$('copyFallback').focus();$('copyFallback').select();$('copyStatus').textContent='Select and copy your score.';}};
+Arcade.resultActions(()=>{const value=NeverSayNever.result(game);if(!value)return;return value+'\n'+location.origin+'/never-say-never.html';},'Score');
 begin();
 </script></body></html>
