@@ -59,6 +59,12 @@ function withProfile(q){
 }
 const html=page('frontend/template.html').replace('/*ENGINE*/',()=>read('engine.js')).replace('/*RING_GRID_CORE*/',()=>read('ring-grid.js')).replace('/*CODEC*/',()=>read('archive-codec.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*GAME_PAIRS*/',()=>read('game-pairs.js')).replace('/*CHALLENGES*/',()=>read('challenges.js')).replace('/*PLAYER_RECORDS*/',()=>read('player-records.js')).replace('/*DATABASE_REPORTS*/',()=>read('database-reports.js')).replace('/*ARCHIVE_CONFIG*/',()=>JSON.stringify(config)).replace('<!--CHANGELOG-->',()=>releaseNotes);
 fs.writeFileSync(path.join(__dirname,'dist/index.html'),html);
+const timeline=require('./before-the-bell-events.json');
+require('./before-the-bell').validate(timeline);
+const bellPage=page('frontend/before-the-bell.html')
+ .replace('/*BELL_CORE*/',()=>read('before-the-bell.js'))
+ .replace('/*BELL_BANK*/',()=>safeJSON(timeline));
+fs.writeFileSync(path.join(__dirname,'dist','before-the-bell.html'),bellPage);
 const plotBank=require('./plot-twist-questions.json');
 require('./plot-twist').validate(plotBank);
 const plotPage=page('frontend/plot-twist.html').replace('/*PLOT_TWIST*/',()=>read('plot-twist.js')).replace('/*PLOT_TWIST_BANK*/',()=>JSON.stringify(plotBank.map(withProfile)).replace(/</g,'\\u003c'));

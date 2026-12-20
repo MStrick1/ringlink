@@ -4,6 +4,10 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Added",
+        "text": "Play Before the Bell. Put five wrestling moments in order, score up to 10 points and check the exact dates and sources after you lock in."
+      },
+      {
         "type": "Improved",
         "text": "RingName now rewards earlier solves with up to 15 points per game. See each wrestler’s score and share a spoiler-free color breakdown."
       },
