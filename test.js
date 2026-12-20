@@ -1072,14 +1072,14 @@ test('Mystery portraits cover all candidates and follow aliases in both modes',(
  }
 });
 
-test('each game menu links to all six games and marks the current page',()=>{
+test('each game menu links to all seven games and marks the current page',()=>{
  const {decorate,games}=require('./arcade'), read=path=>require('node:fs').readFileSync(path,'utf8');
  for(const [id,[name]] of Object.entries(games)){
   const html=decorate(read('frontend/'+(id==='index'?'template':id)+'.html'),id,read);
   assert.ok(!/<!--(?:ARCADE|GAME_\w+|SCORE_LABEL)-->/.test(html),id);
   const menu=html.match(/<nav aria-label="Games">([\s\S]*?)<\/nav>/)[1];
   assert.equal(menu.match(/aria-current="page"/g).length,1);
-  assert.equal(menu.match(/<a /g).length,6);
+  assert.equal(menu.match(/<a /g).length,7);
   assert.equal(menu.match(/aria-current="page"><svg.*?<\/svg>([^<]+)/)[1],name);
  }
 });
@@ -1141,4 +1141,53 @@ test('skipping a clue does not summon the mobile keyboard',()=>{
  mobile=false;
  arcade.showClue(field,null);
  assert.equal(focused,true);
+});
+
+const Bell=require('./before-the-bell'),bellBank=require('./before-the-bell-events.json');
+test('Before the Bell has a dated, sourced, unique bank',()=>{
+ assert.ok(Bell.validate(bellBank).length>=100);
+ const first=bellBank[0];
+ for(const patch of [{date:'2025-02-29'},{date:bellBank[1].date},{title:bellBank[1].title},{brand:''},{source:''}]){
+  assert.throws(()=>Bell.validate([{...first,...patch},...bellBank.slice(1)]));
+ }
+});
+test('Before the Bell deals a full cycle without repeats or solved puzzles',()=>{
+ let history=['retired'],previous=[];
+ for(let i=0;i<=20;i++){
+  const round=Bell.deal(bellBank.slice(0,100),history,()=>0.99999);
+  const dates=round.order.map(q=>q.date);
+  assert.equal(new Set(dates).size,5);
+  assert.ok(dates.every(d=>!previous.includes(d)));
+  if(i<20)assert.ok(dates.every(d=>!history.includes(d)));
+  assert.ok(Bell.score(round.order)<10);
+  history=round.history;previous=dates;
+  assert.equal(history.length,(i%20+1)*5);
+ }
+ const partial=Bell.deal(bellBank.slice(0,12),history,()=>0);
+ const next=Bell.deal(bellBank.slice(0,12),partial.history,()=>0);
+ assert.equal(new Set([...partial.order,...next.order]).size,10);
+});
+test('Before the Bell scores all 120 permutations and preserves picks in the reveal',()=>{
+ const sorted=bellBank.slice(0,5).sort((a,b)=>a.date.localeCompare(b.date));
+ let count=0;
+ function check(picks,remaining){
+  if(remaining.length){
+   for(const q of remaining)check([...picks,q],remaining.filter(x=>x!==q));
+   return;
+  }
+  count++;
+  const positions=sorted.map(q=>picks.indexOf(q)+1);
+  const missed=positions.reduce((n,p,i)=>n+positions.slice(i+1).filter(x=>x<p).length,0);
+  const result=Bell.finish(Object.freeze(picks));
+  assert.equal(result.points,10-missed);
+  assert.deepEqual(result.timeline,sorted.map((q,i)=>({...q,picked:positions[i]})));
+ }
+ check([],sorted);
+ assert.equal(count,120);
+ assert.throws(()=>Bell.finish(sorted.slice(1)));
+ assert.equal(Bell.move(sorted,0,-1),sorted);
+ const swap=Bell.move(Object.freeze(sorted),0,1);
+ assert.deepEqual(Bell.move(swap,1,0),sorted);
+ assert.equal(Bell.share(null),null);
+ assert.equal(Bell.share(Bell.finish(swap)),'RingLink · Before the Bell\n9/10 pairs in order\n3/5 exact placements');
 });

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the Bell · RingLink</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--line:#353840;--text:#f5f2eb;--muted:#b0b3bc;--accent:#f4c653}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:22px 16px 40px}
+header{border-bottom:1px solid var(--line)}
+p{color:var(--muted);margin:6px 0 14px}
+a{color:var(--accent);text-underline-offset:3px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;padding:10px;background:#272a31;border:1px solid var(--line);border-radius:10px;font-weight:750}
+button.primary{background:var(--accent);color:#17130a;border:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus:not(:focus-visible),h2:focus{outline:none}
+#lock{width:100%;margin:4px 0}
+ol{list-style:none;margin:0;padding:0}
+#order{display:grid;gap:7px}
+.axis{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin:12px 0 8px}
+.axis::after{content:'';flex:1;height:1px;background:var(--line)}
+.card{display:flex;align-items:stretch;min-height:68px;border-radius:12px;background:var(--panel);border:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.grip{cursor:grab;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;width:44px;flex:none;touch-action:none;background:#ffffff04;border-right:1px solid var(--line);border-radius:12px 0 0 12px;color:var(--ink);font:bold 16px system-ui}
+.grip::after{content:'';width:14px;height:8px;background:radial-gradient(circle,#9ca1ab 1px,transparent 1.5px) 0 0/5px 4px}
+.title{flex:1;align-self:center;line-height:1.29;font-weight:630;padding:11px 12px;overflow-wrap:anywhere}
+.controls{display:flex;align-items:center;padding-right:6px}
+.controls button{width:44px;min-height:44px;padding:0;border:none;background:transparent;display:grid;place-items:center;color:var(--text)}
+.controls button:disabled{opacity:.2;cursor:default}
+.controls button:not(:disabled):hover{background:#343840}
+.controls button::before{content:'';width:10px;height:10px;transform:rotate(45deg);border-top:2px solid;border-left:2px solid;margin-top:5px}
+.controls button:last-child::before{transform:rotate(225deg);margin-top:-5px}
+.card.moved{border-color:var(--ink)}
+.card.slot{opacity:.28;border:2px dashed var(--ink)}
+.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 10px 24px #0009;border-color:var(--ink);background:#282e26}
+.sr{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
+.note,.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+summary{color:var(--text);cursor:pointer}
+#timeline{margin:12px 0 18px}
+#timeline li{border-top:1px solid var(--line);padding:11px 0}
+.when{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;color:var(--ink);font-size:13px;font-weight:750;margin-bottom:4px}
+.off{color:#ffbc85}
+.exact{color:#81d6a1}
+#timeline a{display:inline-block;font-size:13px;padding:7px 0}
+textarea{width:100%}
+@media(max-width:520px){
+ .title{font-size:14px;padding:9px 7px}
+ .controls{padding:0}
+ .card{min-height:64px}
+ .axis{margin:9px 0}
+ #order{gap:6px}
+}
+@media(max-width:360px){.controls{flex-direction:column;justify-content:center}}
+</style><!--ARCADE--></head>
+<body><main><!--GAME_HEADER-->
+<h1><!--GAME_MARK-->Before the Bell</h1>
+<section id="play" aria-label="Arrange the timeline">
+<p id="instructions">Order five wrestling moments from earliest to latest. Drag the numbered handles or tap the arrows.</p>
+<div class="axis">Earliest</div>
+<ol id="order" aria-label="Your order" aria-describedby="instructions"></ol>
+<div class="axis">Latest</div>
+<div id="notice" class="sr" role="status"></div>
+<button id="lock" class="primary" type="button">Lock in order</button>
+</section>
+<section id="result" hidden><!--SCORE_LABEL-->
+<h2 id="headline" tabindex="-1"></h2>
+<div id="finalScore"></div><p id="summary"></p>
+<div class="result-actions">
+<button type="button" id="again" class="primary">New timeline</button>
+<button type="button" id="copy">Copy spoiler-free score</button>
+<p id="copyStatus" role="status"></p><textarea id="copyFallback" readonly hidden aria-label="Result to copy"></textarea>
+</div>
+<h3>Correct timeline</h3><ol id="timeline"></ol>
+</section>
+<details class="note"><summary>How to play</summary>
+<p>Start with the oldest moment at the top. Move events with the arrows, or focus a move button and press ↑ or ↓. Drag by the numbers on the left. You can rearrange as often as you like before locking in.</p>
+<p>Each of the ten pairs scores one point if the earlier moment comes first. Swap just two neighboring moments and you’ll still earn 9/10. Exact placements are counted separately.</p>
+<p>Dates use the day of the event or the TV air date. You can check the sources after locking in.</p>
+</details>
+<p class="foot" id="coverage"></p>
+</main>
+<script>/*BELL_CORE*/</script>
+<script>
+const bank=/*BELL_BANK*/;
+const B=BeforeTheBell,$=id=>document.getElementById(id),list=$('order'),key='ringlink-bell-history-v1';
+let historyIds=[],order=[],result=null,drag=null;
+try{historyIds=JSON.parse(localStorage.getItem(key)||'[]');}catch{}
+function make(tag,cls,text){
+ const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;
+}
+function update(){
+ [...list.children].forEach((row,i)=>{
+  row.firstChild.textContent=i+1;
+  row.querySelector('.up').disabled=i===0;
+  row.querySelector('.down').disabled=i===order.length-1;
+ });
+}
+function announce(i){
+ $('notice').textContent=order[i].title+', position '+(i+1)+' of '+order.length;
+}
+function move(from,to){
+ const next=B.move(order,from,to);
+ if(next===order)return;
+ const row=list.children[from];
+ list.querySelector('.moved')?.classList.remove('moved');
+ list.insertBefore(row,list.children[to+(from<to?1:0)]||null);
+ row.classList.add('moved');order=next;update();
+}
+function step(row,delta){
+ if(drag||result)return;
+ const from=[...list.children].indexOf(row),to=from+delta;
+ if(to<0||to>=order.length)return;
+ move(from,to);announce(to);
+ const button=row.querySelector(delta<0?'.up':'.down');
+ (button.disabled?row.querySelector('button:enabled'):button).focus({preventScroll:true});
+ row.scrollIntoView({block:'nearest'});
+}
+function begin(){
+ const deal=B.deal(bank,historyIds);
+ order=deal.order;historyIds=deal.history;result=null;
+ try{localStorage.setItem(key,JSON.stringify(historyIds));}catch{}
+ $('result').hidden=true;$('play').hidden=false;$('timeline').replaceChildren();
+ $('copyStatus').textContent='';$('copyFallback').hidden=true;$('copyFallback').value='';
+ $('notice').textContent='';
+ list.replaceChildren();
+ for(const q of order){
+  const row=make('li','card',''),grip=make('span','grip',''),controls=make('div','controls','');
+  grip.setAttribute('aria-hidden','true');
+  for(const [dir,delta] of [['up',-1],['down',1]]){
+   const btn=make('button',dir,'');btn.type='button';
+   btn.setAttribute('aria-label','Move '+q.title+' '+dir);
+   btn.onclick=()=>step(row,delta);
+   btn.onkeydown=e=>{
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();step(row,e.key==='ArrowUp'?-1:1);}
+   };
+   controls.append(btn);
+  }
+  row.append(grip,make('span','title',q.title),controls);list.append(row);
+ }
+ update();
+}
+// Keep pointer capture on the stationary list while the dragged row changes places.
+list.onpointerdown=e=>{
+ if(drag||!e.isPrimary||e.button!==0||!e.target.closest('.grip'))return;
+ e.preventDefault();
+ const row=e.target.closest('li'),rect=row.getBoundingClientRect(),ghost=row.cloneNode(true);
+ list.setPointerCapture(e.pointerId);
+ ghost.classList.add('ghost');ghost.setAttribute('aria-hidden','true');ghost.inert=true;
+ Object.assign(ghost.style,{left:rect.left+'px',width:rect.width+'px',top:rect.top+'px'});
+ document.body.append(ghost);row.classList.add('slot');
+ drag={id:e.pointerId,row,ghost,y:e.clientY,offset:e.clientY-rect.top,start:[...list.children].indexOf(row)};
+ drag.frame=requestAnimationFrame(track);
+};
+function track(){
+ const d=drag;
+ if(!d)return;
+ const speed=d.y<48?-9:d.y>innerHeight-48?9:0;
+ if(speed)window.scrollBy(0,speed);
+ d.ghost.style.top=(d.y-d.offset)+'px';
+ const rows=[...list.children],from=rows.indexOf(d.row);
+ let to=from;
+ rows.forEach((row,i)=>{
+  const rect=row.getBoundingClientRect(),mid=(rect.top+rect.bottom)/2;
+  if(i<from&&d.y<mid+rect.height*0.1)to=Math.min(to,i);
+  if(i>from&&d.y>mid-rect.height*0.1)to=Math.max(to,i);
+ });
+ move(from,to);
+ d.frame=requestAnimationFrame(track);
+}
+list.onpointermove=e=>{if(drag?.id===e.pointerId)drag.y=e.clientY;};
+function drop(cancel){
+ const d=drag;if(!d)return;
+ drag=null;cancelAnimationFrame(d.frame);d.ghost.remove();d.row.classList.remove('slot');
+ if(list.hasPointerCapture(d.id))list.releasePointerCapture(d.id);
+ if(cancel)move([...list.children].indexOf(d.row),d.start);
+ announce([...list.children].indexOf(d.row));
+}
+list.onpointerup=e=>{if(drag?.id===e.pointerId){drag.y=e.clientY;cancelAnimationFrame(drag.frame);track();drop(false);}};
+list.onpointercancel=list.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drop(true);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drop(true);});
+window.addEventListener('blur',()=>drop(true));
+const format=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'});
+$('lock').onclick=()=>{
+ if(result||drag)return;
+ result=B.finish(order);
+ $('play').hidden=true;$('result').hidden=false;
+ $('headline').textContent=result.points===B.max?'Perfect timeline!':'Final bell';
+ $('finalScore').textContent=result.points+'/'+B.max;
+ let exact=0;
+ result.timeline.forEach((q,i)=>{
+  const right=q.picked===i+1;if(right)exact++;
+  const row=make('li','',''),when=make('div','when','');
+  const date=make('time','',format.format(new Date(q.date)));date.dateTime=q.date;
+  when.append(date,make('span',right?'exact':'off',right?'✓ Exact':'Your pick #'+q.picked));
+  const link=make('a','','Source ↗');link.href=q.source;link.rel='noopener noreferrer';link.target='_blank';
+  link.setAttribute('aria-label','Source for '+q.title);
+  row.append(when,make('strong','',(i+1)+'. '+q.title),document.createElement('br'),Arcade.badge(q.brand),' ',link);
+  $('timeline').append(row);
+ });
+ $('summary').textContent='Pairs in order · '+exact+'/'+B.size+' exact placements';
+ $('headline').focus({preventScroll:true});$('result').scrollIntoView({block:'start'});
+};
+$('again').onclick=()=>{begin();list.querySelector('button:enabled').focus({preventScroll:true});window.scrollTo(0,0);};
+Arcade.resultActions(()=>result?B.share(result)+'\n'+location.origin+'/before-the-bell.html':null,'Score');
+$('coverage').textContent=bank.length+' moments · '+bank[0].date.slice(0,4)+'–'+bank.at(-1).date.slice(0,4);
+begin();
+</script></body></html>

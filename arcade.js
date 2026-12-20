@@ -2,6 +2,7 @@
 const games={
  index:['Connections','#f4c653','M13 7l4-4a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7 0 M15 21l-4 4a5 5 0 0 1-7-7l5-5a5 5 0 0 1 7 0 M10 18l8-8'],
  'mystery-wrestler':['Mystery Wrestler','#c5a4ff','M3 25v-2q0-5 8-6l-1-3Q7 12 8 7a6 6 0 0 1 12 0q1 5-2 7l-1 3q8 1 8 6v2Z M12 7a2 2 0 1 1 3 2l-1 1v1 M14 14h.01'],
+ 'before-the-bell':['Before the Bell','#a6df77','M3 22h22v3H3z M6 20v-4a8 8 0 0 1 16 0v4 M12 8V5h4v3 M3 6l-1 4 M24 5l2 4 M10 16a4 4 0 0 1 3-4'],
  'ring-grid':['RingGrid','#5edac4','M3 3h22v22H3z M10 3v22 M18 3v22 M3 10h22 M3 18h22 M12.5 14l1 1 2-2'],
  ringname:['RingName','#ff8982','M4 10Q4 2 14 2t10 8v8l-4 6-6 2-6-2-4-6z M10 3l4 6 4-6 M7 10l5 3-1 2-4-1z M21 10l-5 3 1 2 4-1z M11 22v-3h6v3'],
  'plot-twist':['Plot Twist','#ffad66','M2 9h6l3-4h6l3 4h6v10h-6l-3 4h-6l-3-4H2z M8 9v10 M20 9v10 M14 10l2.5 4-2.5 4-2.5-4z'],
