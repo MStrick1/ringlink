@@ -1,9 +1,33 @@
 [
   {
+    "date": "1983-11-24",
+    "title": "Ric Flair beats Harley Race in a cage at the first Starrcade",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1983)"
+  },
+  {
+    "date": "1984-11-22",
+    "title": "Joe Frazier stops Dusty Rhodes’ title fight with Ric Flair",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1984)"
+  },
+  {
     "date": "1985-03-31",
     "title": "Hulk Hogan and Mr. T headline the first WrestleMania",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_I"
+  },
+  {
+    "date": "1985-11-28",
+    "title": "Magnum T.A. and Tully Blanchard battle in an I Quit cage match",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1985)"
+  },
+  {
+    "date": "1986-11-27",
+    "title": "The Road Warriors fight the Midnight Express on a scaffold at Starrcade",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1986)"
   },
   {
     "date": "1987-03-29",
@@ -12,10 +36,34 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_III"
   },
   {
+    "date": "1987-11-26",
+    "title": "Ric Flair takes the NWA title back from Ron Garvin",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1987)"
+  },
+  {
     "date": "1988-01-24",
     "title": "Jim Duggan wins the first televised Royal Rumble",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/Royal_Rumble_(1988)"
+  },
+  {
+    "date": "1988-03-27",
+    "title": "Sting takes Ric Flair to a time-limit draw at the first Clash",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Clash_of_the_Champions"
+  },
+  {
+    "date": "1988-12-26",
+    "title": "Ric Flair survives Lex Luger’s challenge at Starrcade in Norfolk",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1988)"
+  },
+  {
+    "date": "1989-02-20",
+    "title": "Ricky Steamboat takes the NWA world title from Ric Flair in Chicago",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Chi-Town_Rumble"
   },
   {
     "date": "1989-04-02",
@@ -24,10 +72,28 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_V"
   },
   {
+    "date": "1989-05-07",
+    "title": "Terry Funk piledrives Ric Flair through a table after the Steamboat rematch",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/WrestleWar_(1989)"
+  },
+  {
+    "date": "1989-07-23",
+    "title": "Sting and The Great Muta clash for the TV title at the Great American Bash",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/The_Great_American_Bash_(1989)"
+  },
+  {
     "date": "1990-04-01",
     "title": "André the Giant slaps Bobby Heenan after losing the tag titles",
     "brand": "WWF",
     "source": "https://www.wwe.com/videos/demolition-vs-andre-the-giant-and-haku-wrestlemania-6-world-tag-team-championship-match"
+  },
+  {
+    "date": "1990-07-07",
+    "title": "Sting wins his first NWA world title against Ric Flair",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/The_Great_American_Bash_(1990)"
   },
   {
     "date": "1990-11-22",
@@ -36,10 +102,28 @@
     "source": "https://en.wikipedia.org/wiki/Survivor_Series_(1990)"
   },
   {
+    "date": "1990-12-16",
+    "title": "Sting unmasks the Black Scorpion at Starrcade",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1990)"
+  },
+  {
+    "date": "1991-03-21",
+    "title": "The Steiner Brothers beat Hiroshi Hase and Kensuke Sasaki in Tokyo",
+    "brand": "NJPW × WCW",
+    "source": "https://en.wikipedia.org/wiki/WCW/New_Japan_Supershow_I"
+  },
+  {
     "date": "1991-03-24",
     "title": "Randy Savage reunites with Miss Elizabeth after losing to Ultimate Warrior",
     "brand": "WWF",
     "source": "https://www.wwe.com/shows/wrestlemania/7"
+  },
+  {
+    "date": "1991-07-14",
+    "title": "Lex Luger beats Barry Windham for the vacant WCW world title",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/The_Great_American_Bash_(1991)"
   },
   {
     "date": "1991-08-26",
@@ -48,16 +132,52 @@
     "source": "https://en.wikipedia.org/wiki/SummerSlam_(1991)"
   },
   {
+    "date": "1992-01-04",
+    "title": "Sting and The Great Muta team against the Steiner Brothers",
+    "brand": "NJPW × WCW",
+    "source": "https://en.wikipedia.org/wiki/Super_Warriors_in_Tokyo_Dome"
+  },
+  {
     "date": "1992-01-19",
     "title": "Ric Flair wins the vacant WWF title in the Royal Rumble",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/Royal_Rumble_(1992)"
   },
   {
+    "date": "1992-02-29",
+    "title": "Sting takes the WCW world title from Lex Luger",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/SuperBrawl_II"
+  },
+  {
+    "date": "1992-05-17",
+    "title": "Sting’s Squadron battles the Dangerous Alliance in WarGames",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/WrestleWar_(1992)"
+  },
+  {
+    "date": "1992-07-12",
+    "title": "Vader beats Sting for his first WCW world title",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/The_Great_American_Bash_(1992)"
+  },
+  {
     "date": "1992-08-29",
     "title": "The British Bulldog beats Bret Hart at Wembley",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/SummerSlam_(1992)"
+  },
+  {
+    "date": "1993-01-04",
+    "title": "The Great Muta beats Masahiro Chono to hold the NWA and IWGP titles together",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Fantastic_Story_in_Tokyo_Dome"
+  },
+  {
+    "date": "1993-02-21",
+    "title": "Sting and Vader fight in a White Castle of Fear strap match",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/SuperBrawl_III"
   },
   {
     "date": "1993-04-04",
@@ -72,6 +192,18 @@
     "source": "https://www.wwe.com/inside/news/archive/starsandstripes"
   },
   {
+    "date": "1993-12-27",
+    "title": "Ric Flair puts his career on the line against Vader in Charlotte",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1993)"
+  },
+  {
+    "date": "1994-01-04",
+    "title": "Genichiro Tenryu beats Antonio Inoki at the Tokyo Dome",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Battlefield_(professional_wrestling)"
+  },
+  {
     "date": "1994-01-22",
     "title": "Owen Hart kicks Bret’s injured leg after a failed tag title challenge",
     "brand": "WWF",
@@ -84,16 +216,82 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_X"
   },
   {
+    "date": "1994-07-17",
+    "title": "Hulk Hogan wins the WCW title in his first match for the company",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Bash_at_the_Beach_(1994)"
+  },
+  {
+    "date": "1994-08-27",
+    "title": "Shane Douglas throws down the NWA championship belt",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/NWA_World_Title_Tournament"
+  },
+  {
+    "date": "1994-10-23",
+    "title": "Mr. T referees Hogan and Flair’s retirement cage match",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Halloween_Havoc_(1994)"
+  },
+  {
+    "date": "1994-11-06",
+    "title": "Eddie Guerrero and Art Barr risk their hair against Octagón and El Hijo del Santo",
+    "brand": "AAA",
+    "source": "https://en.wikipedia.org/wiki/AAA_When_Worlds_Collide"
+  },
+  {
+    "date": "1994-11-20",
+    "title": "Akira Hokuto wins the V*TOP tournament at the Tokyo Dome",
+    "brand": "AJW",
+    "source": "https://en.wikipedia.org/wiki/Big_Egg_Wrestling_Universe"
+  },
+  {
+    "date": "1995-01-04",
+    "title": "Shinya Hashimoto defends the IWGP title against Kensuke Sasaki at Battle 7",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Battle_7"
+  },
+  {
     "date": "1995-03-19",
     "title": "Dustin Rhodes and the Blacktop Bully fight on a moving truck",
     "brand": "WCW",
     "source": "https://en.wikipedia.org/wiki/Uncensored_(1995)"
   },
   {
+    "date": "1995-09-04",
+    "title": "Lex Luger walks into the first Nitro at the Mall of America",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/WCW_Monday_Nitro"
+  },
+  {
+    "date": "1995-10-29",
+    "title": "Hogan and The Giant square off in a monster truck sumo match",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Halloween_Havoc_(1995)"
+  },
+  {
+    "date": "1995-12-27",
+    "title": "WCW and New Japan compete for the World Cup of Wrestling",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1995)"
+  },
+  {
+    "date": "1996-01-04",
+    "title": "Nobuhiko Takada takes the IWGP heavyweight title from Keiji Muto",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestling_World_1996"
+  },
+  {
     "date": "1996-03-31",
     "title": "Shawn Michaels wins his first WWF title in sudden death",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XII"
+  },
+  {
+    "date": "1996-05-19",
+    "title": "Diamond Dallas Page wins Battlebowl at Slamboree",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Slamboree_(1996)"
   },
   {
     "date": "1996-06-23",
@@ -108,6 +306,18 @@
     "source": "https://www.wwe.com/article/wwe-celebrates-nwo-week"
   },
   {
+    "date": "1996-08-10",
+    "title": "Hollywood Hogan defeats The Giant for the WCW title in Sturgis",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/WCW_Hog_Wild"
+  },
+  {
+    "date": "1996-12-29",
+    "title": "Roddy Piper puts Hollywood Hogan to sleep at Starrcade",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1996)"
+  },
+  {
     "date": "1997-03-23",
     "title": "Steve Austin passes out in Bret Hart’s Sharpshooter at WrestleMania",
     "brand": "WWF",
@@ -118,6 +328,12 @@
     "title": "Terry Funk wins the world title at ECW’s first pay-per-view",
     "brand": "ECW",
     "source": "https://en.wikipedia.org/wiki/ECW_Barely_Legal"
+  },
+  {
+    "date": "1997-08-17",
+    "title": "Shane Douglas wins a three-way dance against Terry Funk and Sabu",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/Hardcore_Heaven_(1997)"
   },
   {
     "date": "1997-09-14",
@@ -132,10 +348,28 @@
     "source": "https://en.wikipedia.org/wiki/Badd_Blood:_In_Your_House"
   },
   {
+    "date": "1997-10-26",
+    "title": "Rey Mysterio Jr. risks his mask against Eddie Guerrero’s cruiserweight title",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Halloween_Havoc_(1997)"
+  },
+  {
     "date": "1997-11-09",
     "title": "The Montreal Screwjob ends Bret Hart’s title reign",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/Survivor_Series_(1997)"
+  },
+  {
+    "date": "1997-11-30",
+    "title": "Shane Douglas takes the ECW world title from Bam Bam Bigelow",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/November_to_Remember_(1997)"
+  },
+  {
+    "date": "1997-12-28",
+    "title": "Bret Hart intervenes in Sting’s Starrcade showdown with Hogan",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1997)"
   },
   {
     "date": "1998-02-22",
@@ -144,10 +378,34 @@
     "source": "https://www.wwe.com/videos/scott-steiner-turns-on-his-tag-team-partner-and-brother-rick-joining-the-nwo-superbrawl-viii"
   },
   {
+    "date": "1998-03-01",
+    "title": "Bam Bam Bigelow sends Taz through the ring in Asbury Park",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/Living_Dangerously_(1998)"
+  },
+  {
     "date": "1998-06-28",
     "title": "The Undertaker throws Mankind off Hell in a Cell",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/King_of_the_Ring_(1998)"
+  },
+  {
+    "date": "1998-07-12",
+    "title": "Dennis Rodman and Karl Malone face off in a WCW tag match",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Bash_at_the_Beach_(1998)"
+  },
+  {
+    "date": "1998-08-02",
+    "title": "Mike Awesome faces Masato Tanaka at Heat Wave in Dayton",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/Heat_Wave_(1998)"
+  },
+  {
+    "date": "1998-10-25",
+    "title": "Hogan gets his rematch with The Warrior at Halloween Havoc",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Halloween_Havoc_(1998)"
   },
   {
     "date": "1998-11-15",
@@ -156,10 +414,40 @@
     "source": "https://www.wwe.com/videos/the-rock-becomes-the-corporate-champion-30-years-of-the-rock"
   },
   {
+    "date": "1998-12-27",
+    "title": "Kevin Nash ends Goldberg’s streak with help from a stun gun",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1998)"
+  },
+  {
+    "date": "1999-01-04",
+    "title": "Hiroyoshi Tenzan and Satoshi Kojima win the IWGP tag titles at the Tokyo Dome",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestling_World_1999"
+  },
+  {
+    "date": "1999-01-10",
+    "title": "Taz beats Shane Douglas for the ECW world title",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/Guilty_as_Charged_(1999)"
+  },
+  {
+    "date": "1999-02-21",
+    "title": "Rey Mysterio Jr. loses his mask after facing the Outsiders",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/SuperBrawl_IX"
+  },
+  {
     "date": "1999-04-11",
     "title": "DDP wins his first WCW world title",
     "brand": "WCW",
     "source": "https://en.wikipedia.org/wiki/Spring_Stampede_(1999)"
+  },
+  {
+    "date": "1999-09-19",
+    "title": "Mike Awesome captures the ECW title in a three-way with Taz and Tanaka",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/Anarchy_Rulz_(1999)"
   },
   {
     "date": "1999-11-14",
@@ -168,16 +456,58 @@
     "source": "https://en.wikipedia.org/wiki/Survivor_Series_(1999)"
   },
   {
+    "date": "1999-12-19",
+    "title": "Bret Hart defends the WCW title against Goldberg at Starrcade",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Starrcade_(1999)"
+  },
+  {
+    "date": "2000-01-04",
+    "title": "Kensuke Sasaki takes the IWGP title from Genichiro Tenryu",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestling_World_2000"
+  },
+  {
     "date": "2000-01-23",
     "title": "Triple H and Cactus Jack fight in a street fight at MSG",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/Royal_Rumble_(2000)"
   },
   {
+    "date": "2000-04-22",
+    "title": "Tommy Dreamer wins the ECW title and loses it to Justin Credible",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/CyberSlam_(2000)"
+  },
+  {
     "date": "2000-06-11",
     "title": "Goldberg helps Jeff Jarrett keep the WCW title at the Great American Bash",
     "brand": "WCW",
     "source": "https://www.pwtorch.com/artman2/publish/Torch_Flashbacks_19/article_78946.shtml"
+  },
+  {
+    "date": "2000-07-09",
+    "title": "Booker T wins his first WCW world title against Jeff Jarrett",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/Bash_at_the_Beach_(2000)"
+  },
+  {
+    "date": "2000-11-05",
+    "title": "Steve Corino wins the ECW championship in a Double Jeopardy match",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/November_to_Remember_(2000)"
+  },
+  {
+    "date": "2001-01-07",
+    "title": "Rhino beats The Sandman to become the last original ECW world champion",
+    "brand": "ECW",
+    "source": "https://en.wikipedia.org/wiki/Guilty_as_Charged_(2001)"
+  },
+  {
+    "date": "2001-03-18",
+    "title": "Scott Steiner faces DDP in the last WCW pay-per-view main event",
+    "brand": "WCW",
+    "source": "https://en.wikipedia.org/wiki/WCW_Greed"
   },
   {
     "date": "2001-04-01",
@@ -198,6 +528,12 @@
     "source": "https://www.wwe.com/classics/classic-lists/10-days-we-want-to-relive"
   },
   {
+    "date": "2002-06-19",
+    "title": "Ken Shamrock wins the NWA world title at TNA’s first show",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/List_of_NWA_World_Heavyweight_Champions"
+  },
+  {
     "date": "2002-07-22",
     "title": "Triple H ruins a DX reunion by giving Shawn Michaels a Pedigree",
     "brand": "WWE",
@@ -216,16 +552,40 @@
     "source": "https://en.wikipedia.org/wiki/Survivor_Series_(2002)"
   },
   {
+    "date": "2003-03-22",
+    "title": "Samoa Joe takes the ROH title from Xavier",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/List_of_ROH_World_Champions"
+  },
+  {
     "date": "2003-03-30",
     "title": "The Rock finally beats Steve Austin at WrestleMania",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XIX"
   },
   {
+    "date": "2003-08-20",
+    "title": "Michael Shane wins the first Ultimate X match",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Ultimate_X_match"
+  },
+  {
     "date": "2004-02-15",
     "title": "Eddie Guerrero defeats Brock Lesnar for the WWE title",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/No_Way_Out_(2004)"
+  },
+  {
+    "date": "2004-11-07",
+    "title": "Jeff Hardy challenges Jeff Jarrett in a ladder match at Victory Road",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Victory_Road_(2004)"
+  },
+  {
+    "date": "2004-12-26",
+    "title": "Austin Aries ends Samoa Joe’s record ROH title reign",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2004)"
   },
   {
     "date": "2005-02-21",
@@ -240,10 +600,34 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_21"
   },
   {
+    "date": "2005-04-24",
+    "title": "AJ Styles and Abyss headline the first all-cage Lockdown",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Lockdown_(2005)"
+  },
+  {
     "date": "2005-06-18",
     "title": "CM Punk wins the ROH world title at Death Before Dishonor",
     "brand": "ROH",
     "source": "https://www.theringer.com/2023/04/21/mma/cm-punk-aew-return-rumors-explained"
+  },
+  {
+    "date": "2005-09-11",
+    "title": "AJ Styles, Samoa Joe and Christopher Daniels headline Unbreakable",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/TNA_Unbreakable_(2005)"
+  },
+  {
+    "date": "2005-09-17",
+    "title": "Bryan Danielson beats James Gibson for the ROH title",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Glory_By_Honor_IV"
+  },
+  {
+    "date": "2005-10-23",
+    "title": "Rhino wins the NWA world title from Jeff Jarrett at Bound for Glory",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2005)"
   },
   {
     "date": "2006-03-18",
@@ -258,10 +642,46 @@
     "source": "https://en.wikipedia.org/wiki/ECW_One_Night_Stand_(2006)"
   },
   {
+    "date": "2006-11-19",
+    "title": "Kurt Angle and Samoa Joe meet for the first time at Genesis",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/TNA_Genesis"
+  },
+  {
+    "date": "2006-12-23",
+    "title": "Homicide takes the ROH title from Bryan Danielson in New York",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2006)"
+  },
+  {
+    "date": "2007-01-04",
+    "title": "Keiji Muto and Masahiro Chono reunite in the first Wrestle Kingdom main event",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_I"
+  },
+  {
     "date": "2007-04-01",
     "title": "Vince McMahon gets his head shaved after the Battle of the Billionaires",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_23"
+  },
+  {
+    "date": "2007-05-13",
+    "title": "Kurt Angle, Sting and Christian Cage clash in the Sacrifice main event",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Sacrifice_(2007)"
+  },
+  {
+    "date": "2007-10-14",
+    "title": "Gail Kim becomes the inaugural Knockouts champion",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2007)"
+  },
+  {
+    "date": "2008-01-04",
+    "title": "Kurt Angle defends his version of the IWGP title against Yuji Nagata",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_II"
   },
   {
     "date": "2008-03-30",
@@ -270,10 +690,52 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XXIV"
   },
   {
+    "date": "2008-04-13",
+    "title": "Samoa Joe risks his career and wins the TNA world title from Kurt Angle",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Lockdown_(2008)"
+  },
+  {
+    "date": "2008-09-14",
+    "title": "Taylor Wilde beats Angelina Love to retain the Knockouts title in Canada",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/No_Surrender_(2008)"
+  },
+  {
+    "date": "2008-12-27",
+    "title": "Bryan Danielson and Takeshi Morishima fight without honor at Final Battle",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2008)"
+  },
+  {
     "date": "2009-01-04",
     "title": "Hiroshi Tanahashi takes the IWGP title from Keiji Muto",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_III"
+  },
+  {
+    "date": "2009-09-20",
+    "title": "AJ Styles wins his first TNA world title in a five-way match",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/No_Surrender_(2009)"
+  },
+  {
+    "date": "2009-10-18",
+    "title": "AJ Styles defends the TNA world title against Sting at Bound for Glory",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2009)"
+  },
+  {
+    "date": "2009-12-19",
+    "title": "Austin Aries and Tyler Black go to a one-hour draw at Final Battle",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2009)"
+  },
+  {
+    "date": "2010-01-04",
+    "title": "Shinsuke Nakamura defends the IWGP title against Yoshihiro Takayama",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_IV"
   },
   {
     "date": "2010-03-28",
@@ -282,10 +744,40 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XXVI"
   },
   {
+    "date": "2010-08-08",
+    "title": "Rob Van Dam faces Sabu in the main event of Hardcore Justice",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Hardcore_Justice_(2010)"
+  },
+  {
     "date": "2010-10-10",
     "title": "Jeff Hardy joins Immortal at Bound for Glory",
     "brand": "TNA",
     "source": "https://www.pwtorch.com/artman2/publish/TNA_News_1/article_44420.shtml"
+  },
+  {
+    "date": "2010-12-18",
+    "title": "El Generico puts his mask on the line against Kevin Steen’s ROH career",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2010)"
+  },
+  {
+    "date": "2011-01-04",
+    "title": "Tanahashi beats Satoshi Kojima for the IWGP title at Wrestle Kingdom",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_V"
+  },
+  {
+    "date": "2011-03-13",
+    "title": "Sting pins Jeff Hardy in under two minutes at Victory Road",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Victory_Road_(2011)"
+  },
+  {
+    "date": "2011-06-26",
+    "title": "Davey Richards beats Eddie Edwards for the ROH title",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Best_in_the_World_2011"
   },
   {
     "date": "2011-07-17",
@@ -306,6 +798,30 @@
     "source": "https://en.wikipedia.org/wiki/The_New_Beginning_(2012)"
   },
   {
+    "date": "2012-07-08",
+    "title": "Austin Aries cashes in Option C and beats Bobby Roode",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Destination_X_(2012)"
+  },
+  {
+    "date": "2012-10-14",
+    "title": "Tara takes the Knockouts title from Miss Tessmacher at Bound for Glory",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2012)"
+  },
+  {
+    "date": "2012-12-16",
+    "title": "Kevin Steen defends the ROH title against El Generico in Ladder War",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_2012:_Doomsday"
+  },
+  {
+    "date": "2013-01-04",
+    "title": "Hiroshi Tanahashi beats Okada in their first Wrestle Kingdom main event",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_7"
+  },
+  {
     "date": "2013-03-10",
     "title": "Bully Ray reveals he leads Aces & Eights",
     "brand": "TNA",
@@ -316,6 +832,24 @@
     "title": "John Cena avenges his WrestleMania loss to The Rock",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_29"
+  },
+  {
+    "date": "2013-09-13",
+    "title": "La Sombra unmasks Volador Jr. at Arena México",
+    "brand": "CMLL",
+    "source": "https://en.wikipedia.org/wiki/CMLL_80th_Anniversary_Show"
+  },
+  {
+    "date": "2013-10-20",
+    "title": "AJ Styles beats Bully Ray for the world title despite Dixie Carter’s interference",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2013)"
+  },
+  {
+    "date": "2014-01-04",
+    "title": "Tanahashi and Nakamura headline Wrestle Kingdom for the Intercontinental title",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_8"
   },
   {
     "date": "2014-01-13",
@@ -330,6 +864,12 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XXX"
   },
   {
+    "date": "2014-05-03",
+    "title": "AJ Styles wins the IWGP heavyweight championship from Okada",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestling_Dontaku_2014"
+  },
+  {
     "date": "2014-06-02",
     "title": "Seth Rollins breaks up The Shield with a steel chair",
     "brand": "WWE",
@@ -342,16 +882,64 @@
     "source": "https://www.wwe.com/shows/raw/2014-07-28"
   },
   {
+    "date": "2014-09-19",
+    "title": "Atlantis wins Último Guerrero’s mask at Arena México",
+    "brand": "CMLL",
+    "source": "https://en.wikipedia.org/wiki/CMLL_81st_Anniversary_Show"
+  },
+  {
+    "date": "2014-10-12",
+    "title": "The Great Muta teams with Tajiri against James Storm and The Great Sanada",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2014)"
+  },
+  {
     "date": "2014-11-23",
     "title": "Big Show knocks out John Cena to join The Authority",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/survivorseries/2014/team-cena-team-authority-traditional-survivor-series-elimination-match"
   },
   {
+    "date": "2014-12-07",
+    "title": "Jay Briscoe defends the ROH title against Adam Cole in a Fight Without Honor",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2014)"
+  },
+  {
+    "date": "2015-01-04",
+    "title": "Kota Ibushi challenges Shinsuke Nakamura for the Intercontinental title",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_9"
+  },
+  {
     "date": "2015-03-29",
     "title": "Seth Rollins cashes in during the WrestleMania main event",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_31"
+  },
+  {
+    "date": "2015-06-19",
+    "title": "Jay Lethal becomes ROH world and TV champion at the same time",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Best_in_the_World_2015"
+  },
+  {
+    "date": "2015-08-09",
+    "title": "Rey Mysterio Jr. battles Myzteziz at Triplemanía",
+    "brand": "AAA",
+    "source": "https://en.wikipedia.org/wiki/Triplemanía_XXIII"
+  },
+  {
+    "date": "2015-09-18",
+    "title": "Atlantis unmasks La Sombra in the CMLL anniversary main event",
+    "brand": "CMLL",
+    "source": "https://en.wikipedia.org/wiki/CMLL_82nd_Anniversary_Show"
+  },
+  {
+    "date": "2016-01-04",
+    "title": "Okada finally beats Tanahashi in a Wrestle Kingdom main event",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_10"
   },
   {
     "date": "2016-01-24",
@@ -366,16 +954,46 @@
     "source": "https://www.wwe.com/shows/raw/2016-05-30/article/aj-styles-confronted-john-cena"
   },
   {
+    "date": "2016-12-02",
+    "title": "Kyle O’Reilly takes the ROH world title from Adam Cole",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2016)"
+  },
+  {
     "date": "2017-01-04",
     "title": "Kenny Omega challenges Okada in their first Tokyo Dome main event",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_11"
   },
   {
+    "date": "2017-06-11",
+    "title": "Okada and Kenny Omega wrestle to a one-hour draw in Osaka",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Dominion_6.11_in_Osaka-jo_Hall"
+  },
+  {
+    "date": "2017-06-23",
+    "title": "Cody defeats Christopher Daniels for the ROH world title",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Best_in_the_World_(2017)"
+  },
+  {
+    "date": "2017-08-26",
+    "title": "Dr. Wagner Jr. loses his mask to Psycho Clown",
+    "brand": "AAA",
+    "source": "https://en.wikipedia.org/wiki/Triplemanía_XXV"
+  },
+  {
     "date": "2017-10-08",
     "title": "Sami Zayn saves Kevin Owens from Shane McMahon’s dive off the Cell",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/hellinacell/2017/shane-mcmahon-kevin-owens-results"
+  },
+  {
+    "date": "2018-01-04",
+    "title": "Chris Jericho challenges Kenny Omega in Alpha vs. Omega",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_12"
   },
   {
     "date": "2018-04-08",
@@ -388,6 +1006,12 @@
     "title": "Kenny Omega dethrones Okada in a two-out-of-three falls match",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Dominion_6.9_in_Osaka-jo_Hall_(2018)"
+  },
+  {
+    "date": "2018-07-22",
+    "title": "Pentagón Jr. beats Sami Callihan in a mask vs. hair match",
+    "brand": "Impact",
+    "source": "https://en.wikipedia.org/wiki/Slammiversary_XVI"
   },
   {
     "date": "2018-09-01",
@@ -408,6 +1032,24 @@
     "source": "https://www.wwe.com/shows/smackdown/2018-11-13"
   },
   {
+    "date": "2018-12-14",
+    "title": "The Briscoes win Ladder War against the Young Bucks and SCU",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2018)"
+  },
+  {
+    "date": "2019-01-04",
+    "title": "Tanahashi takes the IWGP heavyweight title from Kenny Omega",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_13"
+  },
+  {
+    "date": "2019-04-06",
+    "title": "Matt Taven wins the ROH title in a ladder match at Madison Square Garden",
+    "brand": "ROH × NJPW",
+    "source": "https://en.wikipedia.org/wiki/G1_Supercard"
+  },
+  {
     "date": "2019-04-07",
     "title": "Becky Lynch wins the first women’s WrestleMania main event",
     "brand": "WWE",
@@ -418,6 +1060,18 @@
     "title": "Jon Moxley crashes AEW’s first Double or Nothing",
     "brand": "AEW",
     "source": "https://en.wikipedia.org/wiki/Double_or_Nothing_(2019)"
+  },
+  {
+    "date": "2019-07-07",
+    "title": "Tessa Blanchard faces Sami Callihan in the Slammiversary main event",
+    "brand": "Impact",
+    "source": "https://en.wikipedia.org/wiki/Slammiversary_XVII"
+  },
+  {
+    "date": "2019-08-03",
+    "title": "Cain Velasquez makes his pro wrestling debut at Triplemanía",
+    "brand": "AAA",
+    "source": "https://en.wikipedia.org/wiki/Triplemanía_XXVII"
   },
   {
     "date": "2019-08-12",
@@ -456,6 +1110,12 @@
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_14"
   },
   {
+    "date": "2020-01-12",
+    "title": "Tessa Blanchard beats Sami Callihan for the Impact world title",
+    "brand": "Impact",
+    "source": "https://en.wikipedia.org/wiki/Hard_to_Kill_(2020)"
+  },
+  {
     "date": "2020-01-27",
     "title": "Randy Orton gives Edge a Con-Chair-To the night after his Rumble return",
     "brand": "WWE",
@@ -468,16 +1128,70 @@
     "source": "https://www.f4wonline.com/news/aew/kenny-omega-wins-aew-world-title-will-appear-impact-tuesday-326591/"
   },
   {
+    "date": "2021-01-04",
+    "title": "Kota Ibushi wins both of Naito’s belts at the Tokyo Dome",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_15"
+  },
+  {
+    "date": "2021-03-03",
+    "title": "Utami Hayashishita defends the red belt against Saya Kamitani at Budokan",
+    "brand": "Stardom",
+    "source": "https://en.wikipedia.org/wiki/Stardom_All_Star_Dream_Cinderella"
+  },
+  {
+    "date": "2021-04-25",
+    "title": "Kenny Omega beats Rich Swann in a title-for-title match",
+    "brand": "Impact",
+    "source": "https://en.wikipedia.org/wiki/Impact_Wrestling_Rebellion_(2021)"
+  },
+  {
+    "date": "2021-08-14",
+    "title": "Kenny Omega defends the AAA Mega Championship against Andrade",
+    "brand": "AAA",
+    "source": "https://en.wikipedia.org/wiki/Triplemanía_XXIX"
+  },
+  {
+    "date": "2021-09-04",
+    "title": "Jon Moxley surprises Matt Cardona to win the GCW world title",
+    "brand": "GCW",
+    "source": "https://en.wikipedia.org/wiki/GCW_World_Championship"
+  },
+  {
+    "date": "2021-10-23",
+    "title": "Moose cashes in on Josh Alexander just after Alexander wins the world title",
+    "brand": "Impact",
+    "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2021)"
+  },
+  {
     "date": "2021-11-13",
     "title": "Hangman Page beats Kenny Omega for the AEW world title",
     "brand": "AEW",
     "source": "https://en.wikipedia.org/wiki/Full_Gear_(2021)"
   },
   {
+    "date": "2021-12-11",
+    "title": "Jonathan Gresham beats Jay Lethal for the original ROH world title belt",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2021)"
+  },
+  {
+    "date": "2022-01-23",
+    "title": "Nick Gage and Matt Tremont beat the Briscoes for GCW tag gold at Hammerstein",
+    "brand": "GCW",
+    "source": "https://prowrestling.net/site/2022/01/24/gcw-the-wrld-on-gcw-results-jon-moxley-vs-homicide-for-the-gcw-championship-jay-briscoe-and-mark-briscoe-defend-the-gcw-tag-titles-in-an-open-challenge-allie-katch-vs-ruby-soho-joey-janela-v/"
+  },
+  {
     "date": "2022-03-06",
     "title": "Wardlow leaves the Dynamite Diamond Ring for CM Punk",
     "brand": "AEW",
     "source": "https://www.allelitewrestling.com/post/aew-revolution-2022-results"
+  },
+  {
+    "date": "2022-04-01",
+    "title": "FTR and the Briscoes meet for the first time at Supercard of Honor",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Supercard_of_Honor_XV"
   },
   {
     "date": "2022-04-18",
@@ -498,6 +1212,12 @@
     "source": "https://en.wikipedia.org/wiki/Forbidden_Door_(2022)"
   },
   {
+    "date": "2022-07-31",
+    "title": "Ric Flair teams with Andrade against Jeff Jarrett and Jay Lethal in Nashville",
+    "brand": "JCP",
+    "source": "https://en.wikipedia.org/wiki/Ric_Flair's_Last_Match"
+  },
+  {
     "date": "2022-09-03",
     "title": "Dominik Mysterio turns on Edge and his father at Clash at the Castle",
     "brand": "WWE",
@@ -508,6 +1228,42 @@
     "title": "Lashley puts Lesnar back in the Hurt Lock after their Crown Jewel match",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/wwe-crown-jewel/2022/brock-lesnar-vs-bobby-lashley-results"
+  },
+  {
+    "date": "2022-11-20",
+    "title": "KAIRI beats Mayu Iwatani to become the first IWGP women’s champion",
+    "brand": "NJPW × Stardom",
+    "source": "https://en.wikipedia.org/wiki/Historic_X-Over"
+  },
+  {
+    "date": "2022-12-10",
+    "title": "Athena takes the ROH women’s title from Mercedes Martinez",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2022)"
+  },
+  {
+    "date": "2023-01-13",
+    "title": "Mickie James puts her career up against Jordynne Grace’s Knockouts title",
+    "brand": "Impact",
+    "source": "https://en.wikipedia.org/wiki/Hard_to_Kill_(2023)"
+  },
+  {
+    "date": "2023-02-18",
+    "title": "Mercedes Moné wins the IWGP women’s championship from KAIRI",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Battle_in_the_Valley_(2023)"
+  },
+  {
+    "date": "2023-02-21",
+    "title": "Keiji Muto calls out Masahiro Chono for one last match",
+    "brand": "NOAH",
+    "source": "https://en.wikipedia.org/wiki/Keiji_Muto_Grand_Final_Pro-Wrestling_%22Last%22_Love"
+  },
+  {
+    "date": "2023-04-23",
+    "title": "Tam Nakano defeats Giulia for the World of Stardom title",
+    "brand": "Stardom",
+    "source": "https://en.wikipedia.org/wiki/Stardom_All_Star_Grand_Queendom"
   },
   {
     "date": "2023-06-16",
@@ -526,6 +1282,24 @@
     "title": "MJF defends the AEW title against Adam Cole at Wembley",
     "brand": "AEW",
     "source": "https://en.wikipedia.org/wiki/All_In_(2023)"
+  },
+  {
+    "date": "2023-12-15",
+    "title": "Athena and Billie Starkz headline Final Battle in Texas",
+    "brand": "ROH",
+    "source": "https://en.wikipedia.org/wiki/Final_Battle_(2023)"
+  },
+  {
+    "date": "2024-01-04",
+    "title": "Tetsuya Naito takes the IWGP world title from SANADA",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_18"
+  },
+  {
+    "date": "2024-01-13",
+    "title": "Nic Nemeth confronts new TNA champion Moose at Hard to Kill",
+    "brand": "TNA",
+    "source": "https://en.wikipedia.org/wiki/Hard_to_Kill_(2024)"
   },
   {
     "date": "2024-02-24",
@@ -586,6 +1360,12 @@
     "title": "Jimmy Uso returns under a hood at Bad Blood",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/bad-blood/2024/results"
+  },
+  {
+    "date": "2025-01-04",
+    "title": "Zack Sabre Jr. defends the IWGP world title against Shota Umino",
+    "brand": "NJPW",
+    "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_19"
   },
   {
     "date": "2025-03-01",

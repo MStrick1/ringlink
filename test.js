@@ -1145,7 +1145,9 @@ test('skipping a clue does not summon the mobile keyboard',()=>{
 
 const Bell=require('./before-the-bell'),bellBank=require('./before-the-bell-events.json');
 test('Before the Bell has a dated, sourced, unique bank',()=>{
- assert.ok(Bell.validate(bellBank).length>=100);
+ assert.ok(Bell.validate(bellBank).length>=230);
+ const dates=bellBank.map(q=>q.date);
+ assert.deepEqual(dates,dates.slice().sort()); // The coverage label uses the first and last events.
  const first=bellBank[0];
  for(const patch of [{date:'2025-02-29'},{date:bellBank[1].date},{title:bellBank[1].title},{brand:''},{source:''}]){
   assert.throws(()=>Bell.validate([{...first,...patch},...bellBank.slice(1)]));
@@ -1153,15 +1155,17 @@ test('Before the Bell has a dated, sourced, unique bank',()=>{
 });
 test('Before the Bell deals a full cycle without repeats or solved puzzles',()=>{
  let history=['retired'],previous=[];
- for(let i=0;i<=20;i++){
-  const round=Bell.deal(bellBank.slice(0,100),history,()=>0.99999);
+ const rounds=Math.floor(bellBank.length/Bell.size);
+ const cycle=bellBank.slice(0,rounds*Bell.size);
+ for(let i=0;i<=rounds;i++){
+  const round=Bell.deal(cycle,history,()=>0.99999);
   const dates=round.order.map(q=>q.date);
   assert.equal(new Set(dates).size,5);
   assert.ok(dates.every(d=>!previous.includes(d)));
-  if(i<20)assert.ok(dates.every(d=>!history.includes(d)));
+  if(i<rounds)assert.ok(dates.every(d=>!history.includes(d)));
   assert.ok(Bell.score(round.order)<10);
   history=round.history;previous=dates;
-  assert.equal(history.length,(i%20+1)*5);
+  assert.equal(history.length,(i%rounds+1)*Bell.size);
  }
  const partial=Bell.deal(bellBank.slice(0,12),history,()=>0);
  const next=Bell.deal(bellBank.slice(0,12),partial.history,()=>0);
