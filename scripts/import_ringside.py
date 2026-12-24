@@ -9,6 +9,7 @@ from composite_wrestlers import is_list, resolve_lists, expand, listed_sides
 from contextual_identities import separate
 from reused_name_audit import audit_reused_names, canonical_review
 from event_promotions import correct_event_promotions, promotion_id_audit
+from grid_appearances import keys_for_event
 
 BASE = "https://huggingface.co/datasets/datamatters24/ringside-analytics"
 REV = "61205b6"
@@ -150,6 +151,10 @@ def convert(d, diagnostics=None):
     # Collect before filtering match types or dropping redundant witnesses.
     career_promotions = defaultdict(dict)
     career_stipulations = defaultdict(dict)
+    # The connection archive intentionally drops rematches. Keep separate
+    # compact event/decade/branding witnesses for grid trivia before that drop.
+    grid_references = defaultdict(dict)
+    grid_event_keys = {eid: keys_for_event(event) for eid, event in events.items()}
     for m in rows(d,"matches"):
         report["sourceMatches"] += 1
         mid = m["id"]
@@ -179,6 +184,8 @@ def convert(d, diagnostics=None):
             if k or stip:
                 for i in appearance_ids:
                     career_promotions[i].setdefault(event_promo,appearance)
+                    for key in grid_event_keys.get(m["event_id"], ()):
+                        grid_references[i].setdefault(key, (mid, appearance))
                     if re.search(r"texas|chamber|blood|guts|cell|war\s*games|rumble|ladder|tlc|collar|coffin|casket|buried|inferno|iron|standing|quit|lights\s*out|barbed|death|cage|tables|strap|falls\s*count|street\s*fight",appearance_kind,re.I):
                         career_stipulations[i].setdefault(appearance_kind,appearance)
         def observe(decision, pairs=(), retained=False):
@@ -282,7 +289,9 @@ def convert(d, diagnostics=None):
     debut_years=mystery_debut_years(individuals,identity,names,used,earliest)
     report["mysteryExplicitDebutYears"]=len(debut_years)
     careers={names[i]:{"promotions":sorted(career_promotions[i]),"promotionReferences":list(career_promotions[i].values()),
-                       "stipulations":list(career_stipulations[i].values())} for i in sorted(used)}
+                       "stipulations":list(career_stipulations[i].values()),
+                       "gridReferences":[dict(appearance, id="ringside-"+mid) for mid,appearance in
+                           {mid:(mid,appearance) for mid,appearance in grid_references[i].values()}.values()]} for i in sorted(used)}
     report["mysteryCareerAppearances"]=len(careers)
     return {"matches":witnesses,"aliases":{names[i]:sorted(aliases[names[i]]) for i in sorted(used) if aliases[names[i]]},"meta":{"source":BASE,"revision":REV,"importReport":dict(report),"witnessOnly":True,"mysteryDebutYears":debut_years,"mysteryCareers":careers}}
 

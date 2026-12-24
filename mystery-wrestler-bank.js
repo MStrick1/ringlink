@@ -1,9 +1,10 @@
 /* Build source-grounded progressive clues; no claims of career completeness. */
+const {validAlias,validAppearance}=require('./trivia-identities');
 const {normalize,validate}=require('./mystery-wrestler');
 const {apply,eventClue}=require('./mystery-career-clues');
 const shared=/^(?:thebutcher|butcher|tigermask|blacktiger|sincara|doink|doinktheclown|suicide|laparka|thepatriot|patriot|thedestroyer|destroyer|mistico|reymysterio)$/;
-const allowed=n=>typeof n==='string'&&!!normalize(n)&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
-function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={},careers={}}={}){
+const allowed=n=>typeof n==='string'&&!!normalize(n)&&!/(?:\(\s*c\s*\)|\[\s*c\s*\])$/i.test(n.trim())&&!shared.test(normalize(n))&&!/\[Ringside \d+\]|[,;]/i.test(n);
+function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[],debutYears={},careers={},lookupCareer}={}){
  const owners=new Map(),claims=new Map();
  function claim(map,name,owner){const k=normalize(name);if(!k)return;if(!map.has(k))map.set(k,new Set());map.get(k).add(owner);}
  for(const n of graph.roster){claim(owners,n,n);for(const a of graph.aliases.get(n)||[])claim(owners,a,n);}
@@ -19,12 +20,12 @@ function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]
  const stableMatch=(a,b)=>order(String(a.date),String(b.date))||order(String(a.event),String(b.event))||order(String(a.id||''),String(b.id||''));
  function record(m){return {id:m.id,event:m.event,date:m.date,promotion:m.promotion,kind:m.kind,url:m.url,sides:m.sides};}
  for(const [name,extras] of candidates){
-  const aliases=[...new Set([...(graph.aliases.get(name)||[]),...extras])].filter(a=>allowed(a)&&normalize(a)!==normalize(name)&&(owners.get(normalize(a))||new Set([name])).size===1&&(!owners.has(normalize(a))||owners.get(normalize(a)).has(name))&&(!claims.has(normalize(a))||claims.get(normalize(a)).size===1)).sort(order);
+  const aliases=[...new Set([...(graph.aliases.get(name)||[]),...extras])].filter(a=>allowed(a)&&validAlias(name,a)&&normalize(a)!==normalize(name)&&(owners.get(normalize(a))||new Set([name])).size===1&&(!owners.has(normalize(a))||owners.get(normalize(a)).has(name))&&(!claims.has(normalize(a))||claims.get(normalize(a)).size===1)).sort(order);
   const ownKeys=[name,...aliases].map(normalize);
   const leaks=s=>ownKeys.some(k=>k.length>=4&&normalize(s).includes(k));
   const records=new Set();
   for(const n of graph.neighbors(name))for(const m of graph.edges(name,n))if(!excluded.has(String(m.id)))records.add(m);
-  const matches=[...records].filter(m=>/^\d{4}(?:$|[-/.])/.test(m.date)&&!leaks(m.event)&&!leaks(m.promotion)&&!leaks(m.kind)).sort(stableMatch);
+  const matches=[...records].filter(m=>validAppearance(name,m)&&/^\d{4}(?:$|[-/.])/.test(m.date)&&!leaks(m.event)&&!leaks(m.promotion)&&!leaks(m.kind)).sort(stableMatch);
   if(!matches.length)continue;
   const years=matches.map(m=>Number(m.date.slice(0,4))),min=Math.min(...years);
   const promotions=[...new Set(matches.map(m=>m.promotion))].sort(order);
@@ -48,7 +49,7 @@ function buildBank(graph,groups,{limit=250,namespace='archive',excludeMatches=[]
    eventClue(witness),
    {label:'Match opponents',text:'At that event I faced '+opponents.join(', ')+(teammates.length?'; '+(teammates.length===1?'my teammate was ':'my teammates were ')+teammates.join(', '):'')+'.'}
   ];
-  questions.push(apply({id:namespace+'-'+normalize(name),name,aliases,clues,evidence:[record(witness),...(other?[record(alternative)]:[])]},Object.hasOwn(careers,name)?careers[name]:{},matches));
+  questions.push(apply({id:namespace+'-'+normalize(name),name,aliases,clues,evidence:[record(witness),...(other?[record(alternative)]:[])]},Object.hasOwn(careers,name)?careers[name]:{},matches,lookupCareer));
  }
  // A final clue collision can occur with duplicate source identities. Drop
  // ambiguous questions instead of assigning one arbitrary correct answer.

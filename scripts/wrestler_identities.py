@@ -15,6 +15,8 @@ CANONICAL_NAMES = [
     # AEW June 8, 2022 results identify "Hangman" Page versus David Finlay.
     # https://www.allelitewrestling.com/post/aew-dynamite-results-for-june-8-2022
     ("Adam Page", ["Adam Page", "Hangman Page", "Hangman Adam Page"]),
+    # Match the reviewed Edge group in game-pairs.js and the starter archive.
+    ("Adam Copeland", ["Edge", "Cope"]),
     ("AJ Styles", ["AJ Styles"]),
     ("AJ Lee", ["AJ Lee"]),
     ("AR Fox", ["AR Fox"]),

@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RingGrid — RingLink</title><style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--line:#353840;--text:#f5f2eb;--muted:#a9abb2;--accent:#f4c653;--green:#81d6a1;--red:#ffa3a3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif}main{max-width:720px;margin:auto;padding:22px 16px 36px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:15px}.logo{font-size:27px;font-weight:1000;letter-spacing:-1.5px;font-style:italic;color:var(--text);text-decoration:none}.logo span{color:var(--accent)}a{color:var(--accent);text-underline-offset:3px}.back{font-size:14px;color:var(--muted)}h1{font-size:clamp(36px,9vw,54px);line-height:1.08;letter-spacing:-1.8px;margin:22px 0 6px}p{line-height:1.45;margin:8px 0;color:var(--muted)}button,input,select{font:inherit}button{color:var(--text);background:#26282e;border:1px solid var(--line);border-radius:8px;padding:11px 13px;min-height:44px;font-weight:650;cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);border-color:var(--accent);color:#121212}.secondary{background:transparent;color:var(--muted)}.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:19px 0 12px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.statusline strong{font-size:17px;color:var(--text)}.board{display:grid;grid-template-columns:minmax(65px,.82fr) repeat(3,minmax(0,1fr));gap:5px;margin:0 0 15px}.grid-row{display:contents}.category{font-size:clamp(11px,2.8vw,15px);line-height:1.13;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;padding:6px 3px;min-height:58px;color:var(--text)}.category small{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:750;margin-bottom:4px}.category.row{align-items:flex-end;text-align:right;padding-right:4px}.corner{display:flex;align-items:center;justify-content:center;color:#797d86}.corner svg{width:36px;height:36px}.cell{min-height:clamp(72px,20vw,128px);padding:5px;background:#1d1f24;border:1px solid #373a43;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-size:clamp(11px,3.1vw,16px);line-height:1.2;overflow-wrap:anywhere;min-width:0}.cell:not(:disabled):hover{border-color:var(--accent)}.cell .plus{font-size:25px;font-weight:400;color:#777b84}.cell.selected{border-color:var(--accent);background:#28251c;box-shadow:inset 0 0 0 1px var(--accent)}.cell.correct{color:var(--green);background:#1c3029;border-color:#4d795e}.cell.correct.selected{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent)}.cell.wrong{border-color:#935454;background:#302326}.cell.answer{color:var(--muted);background:#22252a}.cell .mark{font-size:12px;line-height:1.2}.cell:disabled{opacity:1}.panel{border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:15px;margin:12px 0}.panel h2{font-size:18px;margin:0 0 6px;line-height:1.3}.intersection{font-size:13px;color:var(--accent);margin:0 0 7px;font-weight:700}.form-controls{display:flex;gap:7px;margin-top:8px}input{width:100%;min-width:0;background:#111216;color:var(--text);padding:11px 12px;border:1px solid var(--line);border-radius:8px;min-height:44px}.form-controls button{flex:none}.suggestions{display:grid;gap:3px;margin-top:6px;max-height:185px;overflow:auto}.suggestions button{text-align:left;min-height:42px;background:#17191d;overflow-wrap:anywhere;font-size:14px}.message{min-height:20px;font-size:13px;margin:8px 0 0}.message:empty,[hidden]{display:none!important}.message.good{color:var(--green)}.message.bad{color:var(--red)}.actions{display:flex;gap:7px;margin:13px 0;flex-wrap:wrap}.actions button{flex:1}.source-item{font-size:14px;line-height:1.4;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.source-item:first-child{border-top:0}.source-item strong{color:var(--accent);display:block;font-size:12px}.source-item a{display:inline-block;margin:5px 12px 0 0}details{color:var(--muted);font-size:13px;margin:15px 0}summary{cursor:pointer;color:var(--text);min-height:35px;padding:6px 0}footer{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}.result-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.final-score{font-size:32px;color:var(--accent);font-weight:850;letter-spacing:-.9px}.scope{font-size:12px;margin-top:6px}.error{color:var(--red)}textarea{font:inherit;width:100%;background:#16181c;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:8px}@media(max-width:420px){main{padding:16px 10px 30px}.panel{padding:12px}.board{gap:4px}.category{padding:4px 2px}.category.row{padding-right:3px}.form-controls button{padding:8px}.cell .plus{font-size:22px}h1{margin-top:18px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.difficulty{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:18px 0 0;font-size:13px;color:var(--muted)}.difficulty select{border:1px solid var(--line);background:#1b1d22;color:var(--text);border-radius:8px;padding:9px 12px;min-height:44px;font-weight:650;min-width:0;max-width:68%}</style><!--ARCADE--></head><body><main><!--GAME_HEADER-->
+<h1><!--GAME_MARK-->RingGrid</h1><p>Find a wrestler who fits both categories in every square.</p>
+<p id="loading" role="status">Loading grid archive…</p>
+<section id="game" hidden aria-label="RingGrid game">
+<div class="difficulty"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="casual">Casual · 15 guesses</option><option value="standard" selected>Standard · 12 guesses</option><option value="hardcore">Hardcore · 9 guesses</option></select></div>
+<div class="statusline"><span><strong id="score">0/9</strong> correct</span><span><strong id="guesses">12</strong> guesses left</span></div>
+<div id="board" class="board" role="group" aria-label="Three by three wrestling grid"></div>
+<section class="panel" id="selection" aria-label="Selected square">
+<h2 id="selectionTitle" tabindex="-1">Choose a square</h2><p class="intersection" id="intersection" hidden></p>
+<form id="guessForm" hidden><label for="guess" class="scope">Wrestler name</label><div class="form-controls"><input id="guess" autocorrect="off" autocapitalize="words" enterkeyhint="go" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="Search by ring name" aria-controls="suggestions" required><button type="submit" class="primary">Lock in</button></div><div id="suggestions" class="suggestions" aria-label="Matching wrestlers" hidden></div></form>
+<p class="message" id="message" role="status"></p><button type="button" id="backToGrid" hidden>Back to grid</button><div id="evidence" hidden></div></section>
+<section class="panel" id="result" hidden><!--SCORE_LABEL--><div class="result-heading"><h2 id="resultTitle" tabindex="-1">Grid complete</h2><span class="final-score" id="finalScore"></span></div><p id="finalText"></p><p class="scope">Select a square to view evidence. Unsolved squares show possible answers.</p><button class="primary" id="copy" type="button" style="width:100%">Copy spoiler-free result</button><p id="copyStatus" class="message" role="status"></p><textarea id="copyFallback" rows="5" hidden readonly></textarea></section>
+<div class="actions"><button class="secondary" type="button" id="end">End game</button><button type="button" id="new">New grid</button></div><p id="scope" class="scope"></p>
+</section>
+<details><summary>How to play</summary><p>Choose any square and enter a wrestler who matches its row and column. The two facts can come from different matches or reviewed career records. Standard gives you 12 guesses, Casual 15 and Hardcore 9. Each wrestler can only fill one square, even if they used several ring names. A known wrestler who does not match both categories uses a guess; an unknown, ambiguous, repeated or already-used name does not. Correct squares are locked. A promotion means a documented match appearance, not necessarily a signed contract. Years and named events mean match appearances, not debuts or title reigns. Opponents must have been on opposing sides of a qualifying match.</p><p>Answers are checked against the available archive and reviewed references, which are incomplete. A rejected answer means one or both facts could not be verified by the grid, not that the wrestler never did it. Random grids and progress are saved in this browser.</p></details>
+<footer><p>Based on RingLink's match archive and <a href="https://huggingface.co/datasets/datamatters24/ringside-analytics">Ringside Analytics</a>. <a href="/">More games</a></p></footer></main>
+<script>/*RING_GRID_CORE*/</script><script>/*MATCH_LINKS*/</script><script>const CONFIG=/*RING_GRID_CONFIG*/;</script><script>
+const R=RingGrid,$=id=>document.getElementById(id),storageKey='ringlink-grid-v1',modeKey='ringlink-grid-difficulty-v1';let model,state,selected=-1,history=[],example=null,preferredMode=R.defaultMode;
+try{preferredMode=R.mode(localStorage.getItem(modeKey));}catch(e){}
+const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+function save(){if(!state)return;try{localStorage.setItem(storageKey,JSON.stringify({hash:CONFIG.hash,history,boardId:state.board.id,mode:state.mode,attempts:state.attempts,ended:state.ended}));}catch(e){}}
+function readSave(){try{const s=JSON.parse(localStorage.getItem(storageKey)||'null');return s?.hash===CONFIG.hash?s:null;}catch(e){return null;}}
+function categoryNode(id,isRow){const c=model.categories.get(id),n=make('div','category'+(isRow?' row':''));n.append(make('small','',({promotion:'Promotion',decade:'Era',match:'Match type',event:'Event',opponent:'Opponent'})[c.family]),c.family==='promotion'?Arcade.badge(c.label):make('span','',c.label));return n;}
+function labels(i){return R.categoriesAt(state.board,i).map(id=>model.categories.get(id).label);}
+function showMessage(t,cls=''){const m=$('message');m.textContent=t;m.className='message'+(cls?' '+cls:'');}
+function select(i,focus=false){
+ selected=i;$('guess').value='';render();
+ if(!focus)return;
+ const field=$('guessForm').hidden?$('selectionTitle'):$('guess');
+ field.focus({preventScroll:true});
+ if(Arcade.phone())$('selection').scrollIntoView({block:'start'});
+ else field.scrollIntoView({block:'nearest'});
+}
+$('backToGrid').onclick=()=>{
+ const cell=$('board').querySelector('.selected');
+ if(cell)cell.focus({preventScroll:true});
+ $('board').scrollIntoView({block:'start'});
+};
+function renderBoard(){
+ const root=$('board'),filled=R.filled(state),done=R.done(state);root.replaceChildren();
+ const corner=make('div','corner');corner.setAttribute('aria-hidden','true');corner.textContent='×';root.append(corner);
+ for(const c of state.board.cols)root.append(categoryNode(c,false));
+ state.board.rows.forEach((row,r)=>{
+  root.append(categoryNode(row,true));
+  state.board.cols.forEach((col,c)=>{
+   const i=r*3+c,id=filled[i],b=make('button','cell');b.type='button';const [a,z]=labels(i);b.setAttribute('aria-pressed',String(selected===i));
+   let description='empty';
+   if(id!==null){b.classList.add('correct');b.append(make('span','mark','✓'),make('span','',model.bank.roster[id][0]));description=model.bank.roster[id][0]+', correct';}
+   else if(done){b.classList.add('answer');b.append(make('span','mark','Example'),make('span','',model.bank.roster[example[i]][0]));description='example: '+model.bank.roster[example[i]][0];}
+   else{if(state.attempts.some(x=>x.cell===i&&!x.correct))b.classList.add('wrong');b.append(make('span','plus','+'));}
+   if(selected===i)b.classList.add('selected');b.setAttribute('aria-label',a+' and '+z+': '+description);b.onclick=()=>select(i,true);root.append(b);
+  });
+ });
+}
+function sources(i,id){
+ const root=$('evidence');root.replaceChildren();root.hidden=false;
+ for(const item of R.evidence(model,state.board,i,id)){
+  if(!item.record)continue;
+  const [event,date,promotion,kind,url,bout]=item.record,div=make('div','source-item');
+  const title=make('div','');Arcade.eventTitle(title,promotion,[event,date].filter(Boolean).join(' · '));div.append(make('strong','',item.label),title);
+  if(kind||bout)div.append(make('p','',[kind,bout].filter(Boolean).join(' · ')));
+  const match={event,date,promotion,kind,url,sides:[[model.bank.roster[id][0]]]};
+  for(const link of MatchLinks.forMatch(match,model.bank.roster[id][0])){const a=make('a','',link.label+' ↗');a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';div.append(a);}root.append(div);
+ }
+}
+function render(){
+ const correct=R.filled(state),done=R.done(state);
+ if(done&&!example){
+  const lists=Array.from({length:9},(_,i)=>R.choices(model,state.board,i));
+  example=R.solution(lists.map((l,i)=>correct[i]===null?l:[correct[i]]));
+  if(!example){example=R.solution(lists);$('result').querySelector('.scope').textContent='Select a square for evidence. With this limited archive, example answers may come from a different complete solution.';}
+  else $('result').querySelector('.scope').textContent='Select a square to check the evidence. Unsolved squares show one possible completion of your grid.';
+ }
+ $('score').textContent=R.score(state)+'/9';$('guesses').textContent=R.limit(state)-state.attempts.length;$('difficulty').value=state.mode;
+ $('backToGrid').hidden=selected<0;
+ renderBoard();$('evidence').hidden=true;$('guessForm').hidden=true;$('suggestions').hidden=true;$('suggestions').replaceChildren();showMessage('');
+ $('end').hidden=done;$('result').hidden=!done;
+ if(done){
+  const names=correct.map((id,i)=>id??example[i]).filter(id=>id!=null&&!CONFIG.noProfile.includes(id)).map(id=>model.bank.roster[id][0]);
+  Arcade.result($('result'),correct.map((id,i)=>id!==null?true:state.attempts.some(a=>a.cell===i)?false:null),names);
+  $('finalScore').textContent=R.score(state)+'/9';$('resultTitle').textContent=R.score(state)===9?(state.attempts.length===9?'Perfect grid!':'Grid complete!'):'Final bell';$('finalText').textContent=state.attempts.length+' of '+R.limit(state)+' guesses used · '+R.modes[state.mode].label+'.';
+ }
+ if(selected<0){$('selectionTitle').textContent=done?'Select a square for evidence':'Choose a square';$('intersection').hidden=true;return;}
+ const [a,b]=labels(selected);$('intersection').hidden=false;$('intersection').textContent=a+' × '+b;
+ if(correct[selected]!==null){$('selectionTitle').textContent=model.bank.roster[correct[selected]][0];sources(selected,correct[selected]);return;}
+ if(done){$('selectionTitle').textContent='Example: '+model.bank.roster[example[selected]][0];sources(selected,example[selected]);return;}
+ $('selectionTitle').textContent='Who fits both?';$('guessForm').hidden=false;
+}
+function suggest(){const val=$('guess').value.trim(),root=$('suggestions');root.replaceChildren();if(val.length<2){root.hidden=true;return;}
+ const ids=model.search(val,10);root.hidden=!ids.length;root.scrollTop=0;
+ for(const id of ids){const b=make('button','',model.bank.roster[id][0]);b.type='button';b.onclick=()=>{$('guess').value=model.bank.roster[id][0];root.hidden=true;if(Arcade.phone())$('guess').blur();else $('guess').focus();};root.append(b);}
+}
+function submit(){
+ $('suggestions').hidden=true;
+ if(Arcade.phone())$('guess').blur();
+ const id=model.resolve($('guess').value);
+ if(id===null){showMessage('Unknown or ambiguous name. Choose a wrestler from search.','bad');return;}
+ const label=model.bank.roster[id][0],r=R.guess(model,state,selected,id);
+ if(r.state===state){showMessage(r.status==='used'?'That wrestler already fills another square.':r.status==='repeat'?'You already tried that wrestler in this square.':'Choose an empty square.','bad');return;}
+ state=r.state;save();$('guess').value='';render();
+ Arcade.pulse($('board').querySelector('.selected'),r.status==='correct');
+ if(r.status==='correct'){showMessage('Correct! '+label+' matches both categories.','good');}
+ else{const facts=R.evidence(model,state.board,selected,id),missing=facts.filter(f=>!f.record).map(f=>f.label);showMessage('RingGrid could not verify '+label+' for '+missing.join(' / ')+'. Missing evidence does not mean it never happened.','bad');if(!R.done(state)&&!Arcade.phone())$('guess').focus();}
+ if(R.done(state))$('resultTitle').focus();
+ else if(Arcade.phone()){
+  if(r.status==='correct')$('board').scrollIntoView({block:'start'});
+  else $('selection').scrollIntoView({block:'nearest'});
+ }
+}
+function begin(){
+ const pick=R.chooseBoard(model.bank,history);if(!pick)return;
+ history=pick.history;state=R.start(pick.board,preferredMode);example=null;selected=-1;$('copyStatus').textContent='';$('copyFallback').hidden=true;save();$('guess').value='';render();
+}
+$('guess').addEventListener('input',()=>{
+ suggest();
+ if(Arcade.phone()&&!$('suggestions').hidden)$('suggestions').scrollIntoView({block:'nearest'});
+});
+ $('guess').addEventListener('keydown',e=>{if(e.key==='Escape')$('suggestions').hidden=true;});
+ document.addEventListener('pointerdown',e=>{if(!$('guessForm').contains(e.target))$('suggestions').hidden=true;});$('guessForm').onsubmit=e=>{e.preventDefault();submit();};
+$('difficulty').onchange=()=>{
+ if(!state)return;
+ const next=R.mode($('difficulty').value);if(next===state.mode)return;
+ if(!R.done(state)&&state.attempts.length&&!confirm('Change difficulty and start a new grid? Your current game will be replaced.')){$('difficulty').value=state.mode;return;}
+ preferredMode=next;try{localStorage.setItem(modeKey,preferredMode);}catch(e){}
+ if(!R.done(state)&&!state.attempts.length){state=R.start(state.board,preferredMode);example=null;save();render();}
+ else begin();
+};
+$('end').onclick=()=>{if(!confirm('End this grid and reveal example answers?'))return;state=R.finish(state);save();render();$('resultTitle').focus();};
+$('new').onclick=()=>{if(!R.done(state)&&state.attempts.length&&!confirm('Start a new grid? Your current game will be replaced.'))return;begin();if(Arcade.phone())$('game').scrollIntoView({block:'start'});};
+Arcade.resultActions(()=>{return R.share(state)+'\n'+location.origin+'/ring-grid.html';});
+async function loadBank(){
+ if(typeof DecompressionStream==='function'){try{const r=await fetch('/'+CONFIG.gzip);if(!r.ok)throw Error('Grid download failed');return await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();}catch(e){}}
+ const r=await fetch('/'+CONFIG.json);if(!r.ok)throw Error('Grid download failed');return r.json();
+}
+(async()=>{try{
+ const bank=await loadBank();R.validate(bank);model=R.prepare(bank);
+ if(!bank.boards.length){$('loading').textContent='The current archive does not have enough documented matches for a complete grid.';return;}
+ const saved=readSave();history=Array.isArray(saved?.history)?saved.history:[];state=R.restore(model,saved);$('scope').textContent=bank.boards.length+' playable grids · '+bank.roster.length.toLocaleString()+' wrestlers'+(bank.minimumChoices===1?' · limited starter archive':'');
+ $('loading').hidden=true;$('game').hidden=false;if(state){selected=-1;render();}else begin();
+ }catch(e){$('loading').textContent='Unable to load RingGrid. Please reload and try again.';$('loading').className='error';console.error(e);}
+})();
+</script></body></html>

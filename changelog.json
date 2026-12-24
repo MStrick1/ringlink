@@ -4,6 +4,50 @@
     "title": "Wrestling connection statistics",
     "changes": [
       {
+        "type": "Added",
+        "text": "Play Before the Bell. Put five wrestling moments in order, score up to 10 points and check the dates and sources. The 230 moments include WCW, ECW, ROH, TNA, Japanese wrestling, lucha libre and GCW."
+      },
+      {
+        "type": "Improved",
+        "text": "RingName now rewards earlier solves with up to 15 points per game. See each wrestler’s score and share a spoiler-free color breakdown."
+      },
+      {
+        "type": "Improved",
+        "text": "RingName now rotates through 160 wrestlers with three guesses each, dated ring names, a final initials hint for two-name rounds and a count of first-clue solves."
+      },
+      {
+        "type": "Fixed",
+        "text": "Edge, Adam Copeland and Cope now share one wrestler profile, match history and career record across RingLink."
+      },
+      {
+        "type": "Improved",
+        "text": "Phone layouts keep clues and guesses closer together, make it easier to return to RingGrid and offer spoiler-free sharing through your device’s share menu when available."
+      },
+      {
+        "type": "Added",
+        "text": "Mystery Wrestler now reveals a portrait and photo credit after you solve a puzzle or use all five attempts."
+      },
+      {
+        "type": "Improved",
+        "text": "Switch games from a shared menu, spot promotions on badges and open wrestler profiles from results. New game icons, scorecards, compact clues and answer feedback make the games easier to follow on phones."
+      },
+      {
+        "type": "Added",
+        "text": "Start daily and random Mystery Wrestler puzzles with a male or female silhouette beside the opening question."
+      },
+      {
+        "type": "Improved",
+        "text": "Expand Mystery Wrestler promotion clues across the daily and random pools, including The Great Muta’s Japanese career. Use reviewed career histories and verified appearances to avoid misleading promotion labels."
+      },
+      {
+        "type": "Fixed",
+        "text": "Credit Mick Foley’s ECW run as Cactus Jack. Correct Carlito’s Fan Appreciation Night from AEW to WCPBTW, count WWE-era ECW tapings under WWE in Mystery Wrestler and hide champion markers from random puzzle aliases."
+      },
+      {
+        "type": "Improved",
+        "text": "RingGrid, Mystery Wrestler and Wrestler Explorer now share sourced promotion and major event histories, including appearances missing from the connection archive."
+      },
+      {
         "type": "Fixed",
         "text": "Restore daily connections that use Hangman Adam Page by unifying his split Adam Page and Hangman Page profiles."
       },
@@ -41,7 +85,31 @@
       },
       {
         "type": "Added",
+        "text": "Play RingGrid, a 3×3 wrestling quiz matching two archive-backed categories per square. Fill the grid with distinct wrestlers, check match references and share a spoiler-free result."
+      },
+      {
+        "type": "Improved",
+        "text": "Choose RingGrid difficulty: Standard (12 guesses), Casual (15), or Hardcore (9), with saved settings and difficulty-aware scores."
+      },
+      {
+        "type": "Fixed",
+        "text": "Preserve RingGrid event, decade and branded promotion appearances from rematches omitted by the connection graph. Accept Hangman Adam Page at Full Gear with official results and clarify that missing archive evidence does not establish that a match never happened."
+      },
+      {
+        "type": "Added",
+        "text": "Explore a wrestler's verified promotion and named-event history, with expandable source references from the same category evidence as RingGrid."
+      },
+      {
+        "type": "Fixed",
+        "text": "Restore sourced ROH appearances for Kevin Owens, Cody Rhodes and other wrestlers, and Full Gear 2025 appearances including Bandido. Distinguish WWE-era ECW from the original promotion."
+      },
+      {
+        "type": "Added",
         "text": "Play Plot Twist, a standalone five-question wrestling storyline quiz inspired by reviewed alignment records, with shuffled choices, event references and spoiler-free score sharing."
+      },
+      {
+        "type": "Improved",
+        "text": "Expand Plot Twist from 8 to 62 sourced storyline questions across multiple wrestling promotions and eras. Replay draws unseen questions first and remembers question history in the same browser."
       },
       {
         "type": "Added",

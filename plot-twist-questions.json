@@ -118,5 +118,815 @@
     "direction": "heel",
     "clue": "A veteran mentor betrayed Maxxine Dupri during her opportunity to regain the Intercontinental Championship from Becky Lynch.",
     "source": "https://www.wwe.com/shows/raw/2026-01-19/results"
+  },
+  {
+    "id": "wwf-1987-andre",
+    "answer": "Andre the Giant",
+    "choices": [
+      "Andre the Giant",
+      "Big John Studd",
+      "King Kong Bundy",
+      "Paul Orndorff"
+    ],
+    "date": "1987-02-07",
+    "show": "WWF · Piper’s Pit",
+    "direction": "heel",
+    "clue": "A former friend of Hulk Hogan appeared alongside Bobby Heenan and tore Hogan’s shirt and cross, demanding a title match.",
+    "source": "https://www.wwe.com/inside/listthis/ruggedroadstomania/roadstomania1"
+  },
+  {
+    "id": "wwf-1990-andre",
+    "answer": "Andre the Giant",
+    "choices": [
+      "Andre the Giant",
+      "Haku",
+      "Ax",
+      "Smash"
+    ],
+    "date": "1990-04-01",
+    "show": "WWF · WrestleMania VI",
+    "direction": "face",
+    "clue": "After the Colossal Connection lost the tag titles to Demolition, this wrestler finally stood up to his abusive manager Bobby Heenan.",
+    "source": "https://www.wwe.com/videos/demolition-vs-andre-the-giant-and-haku-wrestlemania-6-world-tag-team-championship-match"
+  },
+  {
+    "id": "wwf-1991-savage",
+    "answer": "Randy Savage",
+    "choices": [
+      "Randy Savage",
+      "Ted DiBiase",
+      "Mr. Perfect",
+      "Rick Rude"
+    ],
+    "date": "1991-03-24",
+    "show": "WWF · WrestleMania VII",
+    "direction": "face",
+    "clue": "Defeated in a retirement match against the Ultimate Warrior, this wrestler reunited with Miss Elizabeth after she rescued him from an angry Sherri.",
+    "source": "https://www.wwe.com/shows/wrestlemania/7"
+  },
+  {
+    "id": "wwf-1992-michaels",
+    "answer": "Shawn Michaels",
+    "choices": [
+      "Shawn Michaels",
+      "Bret Hart",
+      "Rick Martel",
+      "Brutus Beefcake"
+    ],
+    "date": "1992-01-11",
+    "show": "WWF · Wrestling Challenge",
+    "direction": "heel",
+    "clue": "On the Barber Shop interview set, a member of the Rockers ended his partnership with Marty Jannetty by kicking him and sending him through the window.",
+    "source": "https://www.wwe.com/shows/summerslam/2007/exclusives/superstarturningpoints"
+  },
+  {
+    "id": "wwf-1993-luger",
+    "answer": "Lex Luger",
+    "choices": [
+      "Lex Luger",
+      "Tatanka",
+      "Crush",
+      "Scott Steiner"
+    ],
+    "date": "1993-07-04",
+    "show": "WWF · Stars and Stripes Challenge",
+    "direction": "face",
+    "clue": "Arriving by helicopter on the deck of the USS Intrepid, this former narcissist succeeded where the other challengers had failed and slammed Yokozuna.",
+    "source": "https://www.wwe.com/inside/news/archive/starsandstripes"
+  },
+  {
+    "id": "wwf-1994-owen",
+    "answer": "Owen Hart",
+    "choices": [
+      "Owen Hart",
+      "Jim Neidhart",
+      "British Bulldog",
+      "Bob Backlund"
+    ],
+    "date": "1994-01-22",
+    "show": "WWF · Royal Rumble",
+    "direction": "heel",
+    "clue": "When a tag title challenge against the Quebecers was stopped because of Bret Hart’s injured knee, this wrestler blamed Bret and kicked the injured leg.",
+    "source": "https://www.wwe.com/classics/classic-lists/most-heated-sibling-rivalries"
+  },
+  {
+    "id": "wcw-1996-hogan",
+    "answer": "Hulk Hogan",
+    "choices": [
+      "Hulk Hogan",
+      "Ric Flair",
+      "Lex Luger",
+      "The Giant"
+    ],
+    "date": "1996-07-07",
+    "show": "WCW · Bash at the Beach",
+    "direction": "heel",
+    "clue": "The mysterious third member of the Outsiders revealed himself by dropping his leg on Randy Savage, then announced a new faction.",
+    "source": "https://www.wwe.com/article/wwe-celebrates-nwo-week"
+  },
+  {
+    "id": "wwf-1997-austin",
+    "answer": "Steve Austin",
+    "choices": [
+      "Steve Austin",
+      "Ken Shamrock",
+      "Bret Hart",
+      "Vader"
+    ],
+    "date": "1997-03-23",
+    "show": "WWF · WrestleMania 13",
+    "direction": "face",
+    "clue": "Despite being trapped in the Sharpshooter, this wrestler refused to submit and passed out; the crowd rallied behind him as his opponent continued the attack.",
+    "source": "https://www.wwe.com/shows/summerslam/2007/exclusives/superstarturningpoints"
+  },
+  {
+    "id": "wcw-1997-hennig",
+    "answer": "Curt Hennig",
+    "choices": [
+      "Curt Hennig",
+      "Steve McMichael",
+      "Chris Benoit",
+      "Dean Malenko"
+    ],
+    "date": "1997-09-14",
+    "show": "WCW · Fall Brawl",
+    "direction": "heel",
+    "clue": "During WarGames, this new Horseman betrayed Ric Flair and sided with the nWo, ending the night with the cage door being slammed on Flair.",
+    "source": "https://www.cagesideseats.com/2011/9/14/2423620/on-this-date-in-wcw-history-curt-hennig-turns-heel-at-fall-brawl-and"
+  },
+  {
+    "id": "wcw-1998-steiner",
+    "answer": "Scott Steiner",
+    "choices": [
+      "Scott Steiner",
+      "Rick Steiner",
+      "Lex Luger",
+      "Kevin Nash"
+    ],
+    "date": "1998-02-22",
+    "show": "WCW · SuperBrawl VIII",
+    "direction": "heel",
+    "clue": "During a tag championship match with the Outsiders, this wrestler betrayed his own brother and joined the nWo.",
+    "source": "https://www.wwe.com/videos/scott-steiner-turns-on-his-tag-team-partner-and-brother-rick-joining-the-nwo-superbrawl-viii"
+  },
+  {
+    "id": "wwf-1998-rock",
+    "answer": "The Rock",
+    "choices": [
+      "The Rock",
+      "Mankind",
+      "Ken Shamrock",
+      "Big Boss Man"
+    ],
+    "date": "1998-11-15",
+    "show": "WWF · Survivor Series",
+    "direction": "heel",
+    "clue": "The winner of the Deadly Game tournament was revealed as the McMahons’ chosen champion after the controversial final against Mankind.",
+    "source": "https://www.wwe.com/videos/the-rock-becomes-the-corporate-champion-30-years-of-the-rock"
+  },
+  {
+    "id": "wcw-2000-goldberg",
+    "answer": "Goldberg",
+    "choices": [
+      "Goldberg",
+      "Sting",
+      "Scott Steiner",
+      "Hulk Hogan"
+    ],
+    "date": "2000-06-11",
+    "show": "WCW · Great American Bash",
+    "direction": "heel",
+    "clue": "This wrestler shocked the crowd by helping Jeff Jarrett retain the world title against Kevin Nash.",
+    "source": "https://www.pwtorch.com/artman2/publish/Torch_Flashbacks_19/article_78946.shtml"
+  },
+  {
+    "id": "wwf-2001-austin",
+    "answer": "Steve Austin",
+    "choices": [
+      "Steve Austin",
+      "The Undertaker",
+      "Kurt Angle",
+      "Triple H"
+    ],
+    "date": "2001-04-01",
+    "show": "WWF · WrestleMania X-Seven",
+    "direction": "heel",
+    "clue": "In Houston, a famously anti-authority superstar accepted Vince McMahon’s help to defeat The Rock and reclaim the championship.",
+    "source": "https://www.wwe.com/shows/wrestlemania/17"
+  },
+  {
+    "id": "wwf-2002-hogan",
+    "answer": "Hulk Hogan",
+    "choices": [
+      "Hulk Hogan",
+      "Scott Hall",
+      "Kevin Nash",
+      "Ric Flair"
+    ],
+    "date": "2002-03-17",
+    "show": "WWF · WrestleMania X8",
+    "direction": "face",
+    "clue": "After a loss to The Rock, this nWo member shook hands with his opponent and was attacked by his own teammates.",
+    "source": "https://www.wwe.com/classics/classic-lists/10-days-we-want-to-relive"
+  },
+  {
+    "id": "wwe-2002-tripleh",
+    "answer": "Triple H",
+    "choices": [
+      "Triple H",
+      "Kevin Nash",
+      "X-Pac",
+      "Chris Jericho"
+    ],
+    "date": "2002-07-22",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "A reunion of D-Generation X was cut short when this wrestler betrayed Shawn Michaels just as the old team seemed to be back together.",
+    "source": "https://www.wwe.com/videos/triple-h-surprises-shawn-michaels-twice-raw-july-22-2002"
+  },
+  {
+    "id": "wwe-2005-batista",
+    "answer": "Batista",
+    "choices": [
+      "Batista",
+      "Randy Orton",
+      "Ric Flair",
+      "Edge"
+    ],
+    "date": "2005-02-21",
+    "show": "WWE · Raw",
+    "direction": "face",
+    "clue": "When choosing which champion to face at WrestleMania, the Royal Rumble winner gave Triple H a thumbs-down and put him through a table.",
+    "source": "https://www.wwe.com/shows/raw/2013-12-30/the-rise-of-the-animal-batistas-10-biggest-moments"
+  },
+  {
+    "id": "roh-2005-punk",
+    "answer": "CM Punk",
+    "choices": [
+      "CM Punk",
+      "Austin Aries",
+      "Samoa Joe",
+      "Christopher Daniels"
+    ],
+    "date": "2005-06-18",
+    "show": "ROH · Death Before Dishonor III",
+    "direction": "heel",
+    "clue": "Expected to leave for WWE, this challenger instead won the ROH world title from Austin Aries and turned on the cheering fans in his post-match speech.",
+    "source": "https://www.theringer.com/2023/04/21/mma/cm-punk-aew-return-rumors-explained"
+  },
+  {
+    "id": "wwe-2006-mickie",
+    "answer": "Mickie James",
+    "choices": [
+      "Mickie James",
+      "Torrie Wilson",
+      "Victoria",
+      "Candice Michelle"
+    ],
+    "date": "2006-03-18",
+    "show": "WWE · Saturday Night’s Main Event",
+    "direction": "heel",
+    "clue": "This wrestler finally turned against the champion Trish Stratus, whose friendship she had been desperate to keep, after they had teamed up at Saturday Night’s Main Event.",
+    "source": "https://www.wwe.com/shows/snme/history/march182006/matches/2302440"
+  },
+  {
+    "id": "tna-2010-hardy",
+    "answer": "Jeff Hardy",
+    "choices": [
+      "Jeff Hardy",
+      "Kurt Angle",
+      "Mr. Anderson",
+      "Abyss"
+    ],
+    "date": "2010-10-10",
+    "show": "TNA · Bound for Glory",
+    "direction": "heel",
+    "clue": "The new TNA world champion was revealed as part of the conspiracy known as They, alongside Hulk Hogan, Eric Bischoff, Jeff Jarrett and Abyss.",
+    "source": "https://www.pwtorch.com/artman2/publish/TNA_News_1/article_44420.shtml"
+  },
+  {
+    "id": "tna-2011-roode",
+    "answer": "Bobby Roode",
+    "choices": [
+      "Bobby Roode",
+      "James Storm",
+      "AJ Styles",
+      "Samoa Joe"
+    ],
+    "date": "2011-11-03",
+    "show": "TNA · Impact Wrestling",
+    "direction": "heel",
+    "clue": "A challenger won the world heavyweight title by breaking a beer bottle over his former Beer Money partner’s head.",
+    "source": "https://www.cagesideseats.com/2011/11/4/2537339/bobby-roode-turns-heel-wins-tna-heavyweight-title-james-storm"
+  },
+  {
+    "id": "tna-2013-bully",
+    "answer": "Bully Ray",
+    "choices": [
+      "Bully Ray",
+      "Devon",
+      "Austin Aries",
+      "Bobby Roode"
+    ],
+    "date": "2013-03-10",
+    "show": "TNA · Lockdown",
+    "direction": "heel",
+    "clue": "After defeating Jeff Hardy for the world championship in a steel cage, this wrestler revealed himself as the president of Aces & Eights.",
+    "source": "https://www.cagesideseats.com/tna-impact-wrestling/2013/3/10/4088044/tna-lethal-lockdown-results-bully-ray-president-of-the-aces-8s-and"
+  },
+  {
+    "id": "wwe-2014-bryan",
+    "answer": "Daniel Bryan",
+    "choices": [
+      "Daniel Bryan",
+      "Luke Harper",
+      "Erick Rowan",
+      "CM Punk"
+    ],
+    "date": "2014-01-13",
+    "show": "WWE · Raw",
+    "direction": "face",
+    "clue": "In a steel cage after a tag match against the Usos, this reluctant member of the Wyatt Family finally rebelled against Bray Wyatt.",
+    "source": "https://www.wwe.com/shows/raw/2014-01-13/wwe-raw-results"
+  },
+  {
+    "id": "wwe-2014-rollins",
+    "answer": "Seth Rollins",
+    "choices": [
+      "Seth Rollins",
+      "Dean Ambrose",
+      "Roman Reigns",
+      "Randy Orton"
+    ],
+    "date": "2014-06-02",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "Triple H’s backup plan to destroy the Shield was revealed when a member struck his own teammates with a steel chair.",
+    "source": "https://www.wwe.com/shows/raw/2014-06-02/wwe-raw-results"
+  },
+  {
+    "id": "wwe-2014-paige",
+    "answer": "Paige",
+    "choices": [
+      "Paige",
+      "AJ Lee",
+      "Nikki Bella",
+      "Alicia Fox"
+    ],
+    "date": "2014-07-21",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "After a successful tag match alongside the Divas Champion AJ Lee, this former champion ended their uneasy friendship by attacking her.",
+    "source": "https://www.wwe.com/shows/raw/2014-07-28"
+  },
+  {
+    "id": "wwe-2014-bigshow",
+    "answer": "Big Show",
+    "choices": [
+      "Big Show",
+      "Mark Henry",
+      "Ryback",
+      "Kane"
+    ],
+    "date": "2014-11-23",
+    "show": "WWE · Survivor Series",
+    "direction": "heel",
+    "clue": "During Team Cena versus Team Authority, a member of Team Cena knocked out his own captain, shook Triple H’s hand and walked away.",
+    "source": "https://www.wwe.com/shows/survivorseries/2014/team-cena-team-authority-traditional-survivor-series-elimination-match"
+  },
+  {
+    "id": "wwe-2016-aj",
+    "answer": "AJ Styles",
+    "choices": [
+      "AJ Styles",
+      "Luke Gallows",
+      "Karl Anderson",
+      "Seth Rollins"
+    ],
+    "date": "2016-05-30",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "What appeared to be a respectful welcome back for John Cena was revealed as a setup when the leader of the Club joined Gallows and Anderson in attacking him.",
+    "source": "https://www.wwe.com/shows/raw/2016-05-30/article/aj-styles-confronted-john-cena"
+  },
+  {
+    "id": "wwe-2017-zayn",
+    "answer": "Sami Zayn",
+    "choices": [
+      "Sami Zayn",
+      "Kevin Owens",
+      "Tye Dillinger",
+      "Randy Orton"
+    ],
+    "date": "2017-10-08",
+    "show": "WWE · Hell in a Cell",
+    "direction": "heel",
+    "clue": "As Shane McMahon fell from the cell toward the announce table, this unlikely ally saved Kevin Owens and placed him on top of Shane for the pin.",
+    "source": "https://www.wwe.com/shows/hellinacell/2017/shane-mcmahon-kevin-owens-results"
+  },
+  {
+    "id": "wwe-2018-nakamura",
+    "answer": "Shinsuke Nakamura",
+    "choices": [
+      "Shinsuke Nakamura",
+      "Samoa Joe",
+      "Kevin Owens",
+      "Finn Balor"
+    ],
+    "date": "2018-04-08",
+    "show": "WWE · WrestleMania 34",
+    "direction": "heel",
+    "clue": "After losing a dream match for the WWE championship to AJ Styles, this challenger appeared to show respect, only to strike him below the belt.",
+    "source": "https://www.wwe.com/shows/wrestlemania/wrestlemania-34/aj-styles-shinsuke-nakamura-results"
+  },
+  {
+    "id": "wwe-2018-ambrose",
+    "answer": "Dean Ambrose",
+    "choices": [
+      "Dean Ambrose",
+      "Roman Reigns",
+      "Dolph Ziggler",
+      "Drew McIntyre"
+    ],
+    "date": "2018-10-22",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "Moments after winning the Raw tag titles with Seth Rollins on a night dedicated to Roman Reigns, this Shield member attacked his own partner.",
+    "source": "https://www.wwe.com/shows/raw/2018-10-22"
+  },
+  {
+    "id": "wwe-2018-bryan",
+    "answer": "Daniel Bryan",
+    "choices": [
+      "Daniel Bryan",
+      "Samoa Joe",
+      "The Miz",
+      "Randy Orton"
+    ],
+    "date": "2018-11-13",
+    "show": "WWE · SmackDown",
+    "direction": "heel",
+    "clue": "With the referee down, this challenger hit AJ Styles below the belt, won the WWE title with a running knee and continued attacking afterward.",
+    "source": "https://www.wwe.com/shows/smackdown/2018-11-13"
+  },
+  {
+    "id": "wwe-2019-owens",
+    "answer": "Kevin Owens",
+    "choices": [
+      "Kevin Owens",
+      "Sami Zayn",
+      "Dolph Ziggler",
+      "Elias"
+    ],
+    "date": "2019-07-09",
+    "show": "WWE · SmackDown",
+    "direction": "face",
+    "clue": "This wrestler called out Shane McMahon for taking television time away from the roster, then stunned Shane later in the show.",
+    "source": "https://www.wwe.com/shows/smackdown/2019-07-09"
+  },
+  {
+    "id": "wwe-2019-banks",
+    "answer": "Sasha Banks",
+    "choices": [
+      "Sasha Banks",
+      "Bayley",
+      "Charlotte Flair",
+      "Carmella"
+    ],
+    "date": "2019-08-12",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "Returning with blue hair after months away, this wrestler pretended to comfort an emotional Natalya before attacking her and fighting Becky Lynch.",
+    "source": "https://www.wwe.com/shows/raw/article/sasha-banks-returns-august-12-2019"
+  },
+  {
+    "id": "wwe-2019-bayley",
+    "answer": "Bayley",
+    "choices": [
+      "Bayley",
+      "Alexa Bliss",
+      "Nikki Cross",
+      "Charlotte Flair"
+    ],
+    "date": "2019-09-02",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "After stopping Sasha Banks from using a chair on Becky Lynch, this wrestler smiled at Sasha and used the chair on her own tag teammate instead.",
+    "source": "https://www.wwe.com/shows/raw/2019-09-02/article/bayley-attacked-becky-lynch"
+  },
+  {
+    "id": "wwe-2019-asuka",
+    "answer": "Asuka",
+    "choices": [
+      "Asuka",
+      "Kairi Sane",
+      "Io Shirai",
+      "Ember Moon"
+    ],
+    "date": "2019-10-06",
+    "show": "WWE · Hell in a Cell",
+    "direction": "heel",
+    "clue": "One of the Kabuki Warriors used green mist against Nikki Cross to help win the women’s tag team championship.",
+    "source": "https://www.wwe.com/shows/hellinacell/2019/alexa-bliss-nikki-cross-vs-the-kabuki-warrior-results"
+  },
+  {
+    "id": "nxt-2019-balor",
+    "answer": "Finn Balor",
+    "choices": [
+      "Finn Balor",
+      "Tommaso Ciampa",
+      "Adam Cole",
+      "Roderick Strong"
+    ],
+    "date": "2019-10-23",
+    "show": "WWE · NXT",
+    "direction": "heel",
+    "clue": "With Johnny Gargano and Tommaso Ciampa facing the Undisputed Era, this returning NXT star shocked everyone by attacking Gargano.",
+    "source": "https://www.wwe.com/shows/wwenxt/2019-10-23/article/finn-balor-shocks-nxt-universe-attacks-johnny-gargano"
+  },
+  {
+    "id": "nxt-2019-kai",
+    "answer": "Dakota Kai",
+    "choices": [
+      "Dakota Kai",
+      "Candice LeRae",
+      "Tegan Nox",
+      "Bianca Belair"
+    ],
+    "date": "2019-11-23",
+    "show": "WWE · NXT TakeOver: WarGames",
+    "direction": "heel",
+    "clue": "Instead of entering the inaugural women’s WarGames match to help her team, this wrestler attacked her best friend Tegan Nox in the holding area.",
+    "source": "https://www.wwe.com/shows/wwenxt/2019-11-27/article/dakota-kai-preview"
+  },
+  {
+    "id": "wwe-2020-orton",
+    "answer": "Randy Orton",
+    "choices": [
+      "Randy Orton",
+      "AJ Styles",
+      "Seth Rollins",
+      "Drew McIntyre"
+    ],
+    "date": "2020-01-27",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "The night after Edge returned in the Royal Rumble, his former Rated-RKO partner pretended to welcome him back before attacking him with chairs.",
+    "source": "https://www.wwe.com/shows/raw/wwe-raw-jan-27-2020/article/randy-orton-attacked-edge"
+  },
+  {
+    "id": "wwe-2022-ripley",
+    "answer": "Rhea Ripley",
+    "choices": [
+      "Rhea Ripley",
+      "Sasha Banks",
+      "Naomi",
+      "Carmella"
+    ],
+    "date": "2022-04-18",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "Following a loss to the women’s tag champions Sasha Banks and Naomi, this wrestler attacked her partner Liv Morgan.",
+    "source": "https://www.wwe.com/videos/rhea-ripley-attacks-liv-morgan-after-title-match-loss-to-sasha-banks-naomi-raw-april-18-2022"
+  },
+  {
+    "id": "wwe-2022-dominik",
+    "answer": "Dominik Mysterio",
+    "choices": [
+      "Dominik Mysterio",
+      "Finn Balor",
+      "Damian Priest",
+      "Rey Mysterio"
+    ],
+    "date": "2022-09-03",
+    "show": "WWE · Clash at the Castle",
+    "direction": "heel",
+    "clue": "After Edge and Rey Mysterio defeated Judgment Day, this ringside ally struck Edge and then attacked Rey as well.",
+    "source": "https://www.wwe.com/shows/clash-at-the-castle/2022/edge-rey-mysterio-vs-the-judgment-day-results"
+  },
+  {
+    "id": "wwe-2023-drew",
+    "answer": "Drew McIntyre",
+    "choices": [
+      "Drew McIntyre",
+      "Seth Rollins",
+      "Shinsuke Nakamura",
+      "Sami Zayn"
+    ],
+    "date": "2023-11-13",
+    "show": "WWE · Raw",
+    "direction": "heel",
+    "clue": "This wrestler cost Cody Rhodes and Jey Uso a tag title rematch by hitting Jey with a Claymore, aligning himself with Judgment Day.",
+    "source": "https://www.wwe.com/shows/raw/2023-11-13"
+  },
+  {
+    "id": "wwe-2024-bayley",
+    "answer": "Bayley",
+    "choices": [
+      "Bayley",
+      "Asuka",
+      "Kairi Sane",
+      "Dakota Kai"
+    ],
+    "date": "2024-02-02",
+    "show": "WWE · SmackDown",
+    "direction": "face",
+    "clue": "The women’s Royal Rumble winner revealed that she understood her Damage CTRL teammates’ backstabbing and selected IYO SKY as her WrestleMania opponent.",
+    "source": "https://www.wwe.com/videos/bayley-challenges-iyo-sky-at-wrestlemania-smackdown-highlights-feb-2-2024"
+  },
+  {
+    "id": "wwe-2025-cena",
+    "answer": "John Cena",
+    "choices": [
+      "John Cena",
+      "CM Punk",
+      "Seth Rollins",
+      "Drew McIntyre"
+    ],
+    "date": "2025-03-01",
+    "show": "WWE · Elimination Chamber",
+    "direction": "heel",
+    "clue": "After winning the chamber, this wrestler embraced Cody Rhodes, then attacked him following a signal from The Rock.",
+    "source": "https://www.wwe.com/shows/eliminationchamber/2025/results"
+  },
+  {
+    "id": "aew-2019-mjf",
+    "answer": "MJF",
+    "choices": [
+      "MJF",
+      "Shawn Spears",
+      "Sammy Guevara",
+      "Wardlow"
+    ],
+    "date": "2019-11-09",
+    "show": "AEW · Full Gear",
+    "direction": "heel",
+    "clue": "After throwing in the towel for Cody in his challenge against Chris Jericho, this supposed friend apologized before kicking Cody below the belt.",
+    "source": "https://www.allelitewrestling.com/post/aew-full-gear-recap-november-9-2019"
+  },
+  {
+    "id": "aew-2020-omega",
+    "answer": "Kenny Omega",
+    "choices": [
+      "Kenny Omega",
+      "Adam Page",
+      "Pac",
+      "Chris Jericho"
+    ],
+    "date": "2020-12-02",
+    "show": "AEW · Dynamite: Winter Is Coming",
+    "direction": "heel",
+    "clue": "With assistance from Don Callis, this challenger defeated Jon Moxley for the world title and immediately left the arena with Callis.",
+    "source": "https://www.f4wonline.com/news/aew/kenny-omega-wins-aew-world-title-will-appear-impact-tuesday-326591/"
+  },
+  {
+    "id": "aew-2022-wardlow",
+    "answer": "Wardlow",
+    "choices": [
+      "Wardlow",
+      "Shawn Spears",
+      "Dax Harwood",
+      "Powerhouse Hobbs"
+    ],
+    "date": "2022-03-06",
+    "show": "AEW · Revolution",
+    "direction": "face",
+    "clue": "During MJF’s dog collar match with CM Punk, his bodyguard pretended he could not find the Dynamite Diamond Ring, then left it for Punk to use.",
+    "source": "https://www.allelitewrestling.com/post/aew-revolution-2022-results"
+  },
+  {
+    "id": "aew-2022-jericho",
+    "answer": "Chris Jericho",
+    "choices": [
+      "Chris Jericho",
+      "Jake Hager",
+      "Daniel Garcia",
+      "Eddie Kingston"
+    ],
+    "date": "2022-03-09",
+    "show": "AEW · Dynamite",
+    "direction": "heel",
+    "clue": "Appearing to defend Eddie Kingston and his former Inner Circle teammates, this wrestler instead struck Santana with a bat and formed a new appreciation society.",
+    "source": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-march-9-2022"
+  },
+  {
+    "id": "aew-2022-christian",
+    "answer": "Christian Cage",
+    "choices": [
+      "Christian Cage",
+      "Luchasaurus",
+      "Matt Hardy",
+      "Adam Cole"
+    ],
+    "date": "2022-06-15",
+    "show": "AEW · Dynamite: Road Rager",
+    "direction": "heel",
+    "clue": "After Jurassic Express lost the tag titles to the Young Bucks in a ladder match, their mentor pulled Jungle Boy back into the ring and delivered a Killswitch.",
+    "source": "https://www.fightful.com/wrestling/christian-cage-turns-jungle-boy-615-aew-dynamite-road-rager/"
+  },
+  {
+    "id": "aew-2022-billy",
+    "answer": "Billy Gunn",
+    "choices": [
+      "Billy Gunn",
+      "Dustin Rhodes",
+      "Jeff Jarrett",
+      "Matt Hardy"
+    ],
+    "date": "2022-08-17",
+    "show": "AEW · Dynamite",
+    "direction": "face",
+    "clue": "Attacked by his own sons after praising their performance, this veteran was rescued by the Acclaimed and joined them in their signature celebration.",
+    "source": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-august-17-2022"
+  },
+  {
+    "id": "aew-2023-perry",
+    "answer": "Jack Perry",
+    "choices": [
+      "Jack Perry",
+      "Darby Allin",
+      "Sammy Guevara",
+      "Ricky Starks"
+    ],
+    "date": "2023-06-25",
+    "show": "AEW x NJPW · Forbidden Door",
+    "direction": "heel",
+    "clue": "After losing an IWGP world title match to SANADA, this challenger turned on HOOK on the entrance stage.",
+    "source": "https://www.fightful.com/wrestling/jack-perry-turns-hook-after-losing-sanada-aew-x-njpw-forbidden-door/"
+  },
+  {
+    "id": "aew-2024-trent",
+    "answer": "Trent Beretta",
+    "choices": [
+      "Trent Beretta",
+      "Chuck Taylor",
+      "Orange Cassidy",
+      "Rocky Romero"
+    ],
+    "date": "2024-04-03",
+    "show": "AEW · Dynamite",
+    "direction": "heel",
+    "clue": "When the Best Friends were about to share their usual hug following a loss to the Young Bucks, this wrestler hit Orange Cassidy with a running knee instead.",
+    "source": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-april-3-2024"
+  },
+  {
+    "id": "aew-2024-statlander",
+    "answer": "Kris Statlander",
+    "choices": [
+      "Kris Statlander",
+      "Mercedes Mone",
+      "Skye Blue",
+      "Julia Hart"
+    ],
+    "date": "2024-05-26",
+    "show": "AEW · Double or Nothing",
+    "direction": "heel",
+    "clue": "After Willow Nightingale lost the TBS championship to Mercedes Moné, this close friend betrayed Willow instead of comforting her.",
+    "source": "https://www.wrestlinginc.com/1589766/mercedes-mone-wins-tbs-title-aew-double-nothing-kris-statlander-turns-heel/"
+  },
+  {
+    "id": "aew-2024-mjf",
+    "answer": "MJF",
+    "choices": [
+      "MJF",
+      "Adam Cole",
+      "Roderick Strong",
+      "Kyle Fletcher"
+    ],
+    "date": "2024-07-03",
+    "show": "AEW · Dynamite",
+    "direction": "heel",
+    "clue": "Following Daniel Garcia’s loss to Will Ospreay, this wrestler initially embraced Garcia but then struck him with a low blow and attacked him.",
+    "source": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-july-3-2024"
+  },
+  {
+    "id": "aew-2024-may",
+    "answer": "Mariah May",
+    "choices": [
+      "Mariah May",
+      "Toni Storm",
+      "Mina Shirakawa",
+      "Deonna Purrazzo"
+    ],
+    "date": "2024-07-10",
+    "show": "AEW · Dynamite",
+    "direction": "heel",
+    "clue": "The winner of the women’s Owen Hart tournament celebrated with her mentor, then used the tournament title belt to attack her.",
+    "source": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-july-10-2024"
+  },
+  {
+    "id": "aew-2024-moxley",
+    "answer": "Jon Moxley",
+    "choices": [
+      "Jon Moxley",
+      "Wheeler Yuta",
+      "Eddie Kingston",
+      "Darby Allin"
+    ],
+    "date": "2024-09-07",
+    "show": "AEW · All Out",
+    "direction": "heel",
+    "clue": "This Blackpool Combat Club member embraced Bryan Danielson after his championship defense, then led a shocking betrayal of his teammate.",
+    "source": "https://www.allelitewrestling.com/post/aew-all-out-2024-results"
   }
 ]

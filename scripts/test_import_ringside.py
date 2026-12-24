@@ -67,6 +67,19 @@ class ImportTests(unittest.TestCase):
         mapping,_,_,_=reconcile({i:records[i] for i in ("2643","4818")},{},[[('2643','1',''),('4818','2','')]])
         self.assertNotEqual(mapping["2643"],mapping["4818"])
 
+    def test_edge_and_cope_merge_without_external_profile_ids(self):
+        from wrestler_identities import reconcile
+        records = {i: {"ring_name": name} for i, name in [
+            ("1237", "Edge"), ("9897", "Edge (c)"), ("177", "Adam Copeland"),
+            ("781", "Adam Copeland (c)"), ("12209", "Cope"), ("9", "Cutting Edge"),
+        ]}
+        mapping, labels, aliases, _ = reconcile(records, {}, [])
+        owner = mapping["177"]
+        self.assertEqual({mapping[i] for i in records if i != "9"}, {owner})
+        self.assertEqual(labels[owner], "Adam Copeland")
+        self.assertTrue({"Edge", "Cope"}.issubset(aliases["Adam Copeland"]))
+        self.assertNotEqual(mapping["9"], owner)
+
     def test_adam_page_reviewed_ring_name_reunites_daily_identity(self):
         from wrestler_identities import reconcile
         records={"178":{"ring_name":"Adam Page"},"2110":{"ring_name":"Hangman Page"},
@@ -460,6 +473,42 @@ class ImportTests(unittest.TestCase):
             self.assertIn("royal rumble",kinds)
             self.assertIn("blood and guts",kinds)
 
+
+    def test_grid_references_retain_named_event_rematches_and_other_decades(self):
+        from grid_appearances import keys_for_event
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            def write(table,entries):
+                with (d/(table+".csv")).open("w",newline="",encoding="utf-8") as f:
+                    out=csv.DictWriter(f,fieldnames=sorted(TABLES[table]))
+                    out.writeheader()
+                    out.writerows(entries)
+            write("wrestlers",[{"id":"1","ring_name":"Alpha"},{"id":"2","ring_name":"Beta"}])
+            write("wrestler_aliases",[])
+            write("promotions",[{"id":"1","abbreviation":"AEW"}])
+            shows=[("AEW Dynamite","2019-10-02"),("AEW Full Gear 2021","2021-11-13"),("AEW All Out 2022","2022-09-04"),("AEW Full Gear 2023","2023-11-18")]
+            write("events",[{"id":str(i),"name":name,"date":day,"promotion_id":"1","cagematch_id":str(i)}
+                            for i,(name,day) in enumerate(shows,1)])
+            write("matches",[{"id":str(i),"event_id":str(i),"match_type":"singles","stipulation":""} for i in range(1,5)])
+            write("match_participants",[{"match_id":str(i),"wrestler_id":str(j),"team_number":str(j),"entry_order":""} for i in range(1,5) for j in (1,2)])
+            archive=convert(d)
+            self.assertEqual(len(archive["matches"]),1)
+            self.assertEqual(archive["matches"][0]["event"],"AEW Dynamite")
+            for name in ("Alpha","Beta"):
+                refs=archive["meta"]["mysteryCareers"][name]["gridReferences"]
+                self.assertEqual({r["event"] for r in refs},{"AEW Dynamite","AEW Full Gear 2021","AEW All Out 2022"})
+                self.assertEqual(next(r for r in refs if r["event"]=="AEW Full Gear 2021")["id"],"ringside-2")
+            self.assertIn(("series","Full Gear","aew"),keys_for_event(("AEW Full Gear 2021","2021-11-13","AEW","2")))
+            self.assertNotIn(("series","WrestleMania","wwe"),keys_for_event(("WWE WrestleMania Backlash","2021-05-16","WWE","3")))
+            self.assertNotIn(("series","Full Gear","wwe"),keys_for_event(("Full Gear","2021-11-13","WWE","4")))
+
+    def test_wcpbtw_fan_appreciation_night(self):
+        from event_promotions import correct_event_promotions
+        events={"1":("WCPBTW Fan Appreciation Night","2026-04-10","AEW","450848"),
+                "2":("WCP BTW Fan Appreciation Night","2026-04-10","AEW","450848"),
+                "3":("WCPBTW x AEW","2026-04-10","AEW","")}
+        fixed,_,_=correct_event_promotions(events)
+        self.assertEqual([fixed[k][2] for k in events],["WCPBTW","WCPBTW","AEW"])
 
     def test_explicit_event_brand_corrections_are_conservative(self):
         from event_promotions import correct_event_promotions

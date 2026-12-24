@@ -26,7 +26,7 @@ test('random pairs hide all answer details until explicitly revealed',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
  const start=html.indexOf('function resetFinder('),end=html.indexOf('function updateGame()',start);
  assert.ok(start>=0&&end>start);
- const fixture="\nconst els=Object.fromEntries(['from','to','result','finderSubmit','finderForm','swap','random'].map(id=>[id,{value:'',textContent:'',hidden:false,children:[],replaceChildren(){this.children=[]},addEventListener(type,fn){this[type]=fn},nextElementSibling:{replaceChildren(){},classList:{add(){}}}}]));\nconst $=id=>els[id];let randomChallenge=false, pathCalls=0, rendered=0, msg='', chosen=['A','B'];\nconst graph={resolve:s=>s,path:(a,b)=>{pathCalls++;return [a,'X',b]}};\nconst pair=()=>chosen;\nconst message=(id,s)=>{msg=s};\nconst renderPath=(p,r)=>{rendered++;r.children=p};\n";
+ const fixture="\nconst Arcade={phone:()=>false};const els=Object.fromEntries(['from','to','result','finderSubmit','finderForm','swap','random'].map(id=>[id,{value:'',textContent:'',hidden:false,children:[],replaceChildren(){this.children=[]},addEventListener(type,fn){this[type]=fn},nextElementSibling:{replaceChildren(){},classList:{add(){}}}}]));\nconst $=id=>els[id];let randomChallenge=false, pathCalls=0, rendered=0, msg='', chosen=['A','B'];\nconst graph={resolve:s=>s,path:(a,b)=>{pathCalls++;return [a,'X',b]}};\nconst pair=()=>chosen;\nconst message=(id,s)=>{msg=s};\nconst renderPath=(p,r)=>{rendered++;r.children=p};\n";
  const checks="\nfunction check(ok,label){if(!ok)throw Error(label)}\nels.from.value='Old';els.to.value='Pair';els.result.children=['old answer'];\nels.random.onclick();\ncheck(els.from.value==='A'&&els.to.value==='B','random fills names');\ncheck(els.result.hidden&&els.result.children.length===0&&pathCalls===0&&rendered===0,'no spoilers');\ncheck(els.finderSubmit.textContent==='Reveal answer','explicit reveal button');\nels.finderForm.onsubmit({preventDefault(){}});\ncheck(!els.result.hidden&&rendered===1&&pathCalls===1&&els.result.children.length===3,'reveal works');\nchosen=['C','D'];els.random.onclick();\ncheck(els.result.hidden&&els.result.children.length===0&&rendered===1,'new random hides old answer');\nels.swap.onclick();check(els.result.hidden&&els.from.value==='D'&&els.finderSubmit.textContent==='Reveal answer','swap keeps challenge hidden');\nels.from.input();check(els.result.hidden&&els.finderSubmit.textContent==='Find connection','manual edit restores normal lookup');\nels.finderForm.onsubmit({preventDefault(){}});check(rendered===2&&!els.result.hidden,'manual search works');\nreturn '7 finder interaction checks passed';\n";
  assert.equal(new Function(fixture+html.slice(start,end)+checks)(),'7 finder interaction checks passed');
 });
@@ -340,7 +340,7 @@ test('decluttered game actions follow current state and retain secondary feature
 test('connection paths show compact evidence and retain match links on expansion',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/template.html'),'utf8');
  const start=html.indexOf('function renderPath('),end=html.indexOf('function pair()',start);
- const fixture="const make=(tag,txt,cls)=>({tag,txt,cls,children:[],open:false,append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},addEventListener(k,f){this[k]=f}});const graph={edges:()=>Array.from({length:12},()=>({promotion:'P',event:'E',date:'2001-01-01',kind:'Singles',sides:[['A'],['B']]}))};const profileNameButton=n=>make('button',n);const reportButton=()=>make('button','flag');const finished=false;let links=0;const appendMatchLinks=()=>links++;";
+ const fixture="const Arcade={badge:n=>make('span',n),eventTitle:(el,p,e)=>el.append(p,e)};const make=(tag,txt,cls)=>({tag,txt,cls,children:[],open:false,append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},addEventListener(k,f){this[k]=f}});const graph={edges:()=>Array.from({length:12},()=>({promotion:'P',event:'E',date:'2001-01-01',kind:'Singles',sides:[['A'],['B']]}))};const profileNameButton=n=>make('button',n);const reportButton=()=>make('button','flag');const finished=false;let links=0;const appendMatchLinks=()=>links++;";
  const result=new Function(fixture+html.slice(start,end)+";const root=make('div');renderPath(['A','B'],root,false);const d=root.children[1];if(d.tag!=='details'||d.open||links!==0)throw Error('not compact');d.open=true;d.toggle();if(links!==10)throw Error('missing evidence');const body=d.children[1];body.children.at(-1).remove=()=>body.children.pop();body.children.at(-1).onclick();if(links!==12)throw Error('missing remaining records');return root.children.length;")();
  assert.equal(result,3);
 });
@@ -454,11 +454,48 @@ test('incorrectly merged wrestler report identifies existing combined profile an
 
 const PlotTwist=require('./plot-twist'),plotBank=require('./plot-twist-questions.json');
 test('Plot Twist uses reviewed questions, distinct choices and five unique rounds',()=>{
- assert.equal(PlotTwist.validate(plotBank).length,8);
+ assert.equal(PlotTwist.validate(plotBank).length,62);
  const original=JSON.stringify(plotBank),s=PlotTwist.start(plotBank,()=>0.37);
  assert.equal(s.rounds.length,5);assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
  assert.ok(s.rounds.every(q=>q.choices.length===4&&new Set(q.choices).size===4&&q.choices.includes(q.answer)));
  assert.equal(JSON.stringify(plotBank),original);
+});
+test('Plot Twist rotates unseen questions across games and avoids back-to-back repeats',()=>{
+ const all=new Set(),rng=()=>0.37;let history=[],previous=[];
+ const wholeGames=Math.floor(plotBank.length/5);
+ for(let i=0;i<wholeGames+4;i++){
+  const state=PlotTwist.start(plotBank,rng,history);
+  const ids=state.rounds.map(q=>q.id);
+  assert.equal(ids.length,5);assert.equal(new Set(ids).size,5);
+  assert.ok(ids.every(id=>!previous.includes(id)));
+  if(i<wholeGames)assert.ok(ids.every(id=>!all.has(id)));
+  if(i===wholeGames){
+   const remaining=plotBank.filter(q=>!all.has(q.id)).map(q=>q.id);
+   assert.deepEqual(new Set(ids.slice(0,remaining.length)),new Set(remaining));
+   assert.equal(state.seenIds.length,5);
+  }
+  for(const id of ids)all.add(id);
+  previous=ids;history=state.seenIds;
+ }
+ assert.equal(all.size,plotBank.length);
+});
+test('Plot Twist handles saved history, outdated IDs and small bank boundaries',()=>{
+ const rng=()=>0.37,small=plotBank.slice(0,8);
+ const first=PlotTwist.start(small,rng);
+ const input=['deleted-question',...first.seenIds,first.seenIds[0],null];
+ const second=PlotTwist.start(small,rng,input);
+ assert.ok(small.filter(q=>!first.seenIds.includes(q.id)).every(q=>second.rounds.some(r=>r.id===q.id)));
+ assert.equal(new Set(second.rounds.map(q=>q.id)).size,5);
+ assert.equal(second.seenIds.length,5);
+ assert.equal(input.length,8);
+ assert.deepEqual(PlotTwist.start(small,rng,{}),first);
+ assert.equal(PlotTwist.start(small.slice(0,5),rng,first.seenIds).rounds.length,5);
+});
+test('Plot Twist keeps history in local browser storage with a safe fallback',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'frontend/plot-twist.html'),'utf8');
+ assert.match(html,/localStorage.getItem\(historyKey\)/);
+ assert.match(html,/PlotTwist.start\(BANK,Math.random,seenIds\)/);
+ assert.match(html,/localStorage.setItem\(historyKey,JSON.stringify\(seenIds\)\)/);
 });
 test('Plot Twist score and spoiler-free result handle wrong answers and completion',()=>{
  let s=PlotTwist.start(plotBank,()=>0.37);assert.equal(PlotTwist.result(s),null);
@@ -472,6 +509,13 @@ test('Plot Twist rejects duplicate or invalid question data',()=>{
  assert.throws(()=>PlotTwist.validate([...plotBank,plotBank[0]]),/Invalid reviewed question/);
  assert.throws(()=>PlotTwist.validate(plotBank.slice(0,4)),/Not enough/);
  assert.throws(()=>PlotTwist.validate([{...plotBank[0],choices:['a','b','c','d']},...plotBank.slice(1)]),/Invalid reviewed question/);
+ for(const source of ['https://www.wwe.com.evil.example/article','http://www.wwe.com/article','https://user@www.wwe.com/article','https://www.wwe.com/','javascript:alert(1)','not a url']){
+  assert.throws(()=>PlotTwist.validate([{...plotBank[0],source},...plotBank.slice(1)]),/Invalid reviewed question/);
+ }
+ assert.ok(plotBank.some(q=>q.source.startsWith('https://www.allelitewrestling.com/')));
+ assert.equal(new Set(plotBank.map(q=>q.clue.toLowerCase())).size,plotBank.length);
+ assert.ok(plotBank.every(q=>!q.clue.toLowerCase().includes(q.answer.toLowerCase())));
+
 });
 
 
@@ -678,11 +722,56 @@ test('Mystery Wrestler Becky Lynch career clue rejects disputed AEW evidence and
 
 const RingName=require('./ringname'),ringNameQuestions=require('./ringname-questions.json'),{auditBank: auditRingName}=require('./ringname-audit');
 test('RingName reviewed questions exclude shared gimmicks, title markers and duplicate clue names',()=>{
- assert.equal(RingName.validate(ringNameQuestions).length,19);
+ assert.ok(RingName.validate(ringNameQuestions).length>=160);
  const q=ringNameQuestions[0];
- assert.throws(()=>RingName.validate([{...q,clues:['Diesel']},...ringNameQuestions.slice(1)]),/Invalid/);
- assert.throws(()=>RingName.validate([{...q,clues:[q.name]},...ringNameQuestions.slice(1)]),/revealed answer/);
- assert.throws(()=>RingName.validate([{...q,clues:[ringNameQuestions[1].clues[0]]},...ringNameQuestions.slice(1)]),/Shared ring name/);
+ assert.throws(()=>RingName.validate([{...q,clues:['Diesel',...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/Invalid/);
+ assert.throws(()=>RingName.validate([{...q,clues:[q.name,...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/revealed answer/);
+ assert.throws(()=>RingName.validate([{...q,clues:[ringNameQuestions[1].clues[0],...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/Shared ring name/);
+});
+test('RingName suggestions show one entry per wrestler and never map clues to answers',()=>{
+ const names=RingName.suggestions(ringNameQuestions,'');
+ assert.equal(names.length,ringNameQuestions.length);
+ assert.ok(ringNameQuestions.every(q=>names.includes(q.name)));
+ assert.deepEqual(RingName.suggestions(ringNameQuestions,'Razor Ramon'),['Razor Ramon']);
+ assert.deepEqual(RingName.suggestions(ringNameQuestions,'Sexton Hardcastle'),[]);
+ assert.deepEqual(RingName.suggestions(ringNameQuestions,'Steve Austin'),['Stone Cold Steve Austin']);
+});
+test('RingName requires multiple dated names and allows three tries on every card',()=>{
+ const [q,...rest]=ringNameQuestions;
+ assert.throws(()=>RingName.validate([{...q,clues:['Alone'],years:[2000]},...rest]),/Invalid/);
+ assert.throws(()=>RingName.validate([{...q,years:[]},...rest]),/Invalid/);
+ for(const card of ringNameQuestions){
+  let s={rounds:[card],index:0,results:[],moves:[]};
+  for(let i=0;i<3;i++){
+   assert.equal(s.results.length,0);
+   assert.equal(RingName.move(s,card.clues[0]),s);
+   assert.equal(RingName.score(RingName.move(s,card.name)),3-i);
+   s=RingName.move(s,null);
+  }
+  assert.equal(s.results[0].solved,false);
+ }
+ assert.equal(RingName.pattern('LA Knight'),'L• K•••••');
+ assert.equal(RingName.pattern('R-Truth'),'R-T••••');
+});
+test('RingName exhausts the bank across games, reloads and partial refills',()=>{
+ for(const bank of [ringNameQuestions,ringNameQuestions.slice(0,13),ringNameQuestions.slice(0,5)]){
+  let history=[],previous=[];
+  for(let i=0;i<bank.length;i++){
+   const game=RingName.start(bank,()=>.51,JSON.parse(JSON.stringify(history)));
+   const ids=game.rounds.map(q=>q.id);
+   assert.equal(new Set(ids).size,5);
+   if(bank.length>=10&&history.length===bank.length)assert.ok(ids.every(id=>!previous.includes(id)));
+   for(const id of ids){
+    if(history.length<bank.length)assert.ok(!history.includes(id));
+    history=RingName.remember(history,id);
+   }
+   previous=ids;
+  }
+ }
+ const id=ringNameQuestions[0].id;
+ const partial=RingName.start(ringNameQuestions,()=>0,['removed',id,id]);
+ assert.deepEqual(partial.seen,[id]);
+ assert.equal(RingName.start(ringNameQuestions,Math.random,{}).seen.length,0);
 });
 test('RingName rejects revealed guesses, unlocks harder round clues and scores only distinct identities',()=>{
  const q=ringNameQuestions[0],s={rounds:[q],index:0,moves:[],results:[]};
@@ -691,11 +780,11 @@ test('RingName rejects revealed guesses, unlocks harder round clues and scores o
  assert.equal(RingName.revealed(wrong),2);
  assert.equal(RingName.move(wrong,'wrong-wrestler'),wrong);
  assert.equal(RingName.move(wrong,q.clues[1]),wrong);
- const solved=RingName.move(wrong,q.name.toUpperCase());assert.equal(RingName.score(solved),1);
- assert.equal(RingName.move(solved,null),solved);assert.match(RingName.share(solved),/1\/1$/);
- const alt=RingName.move(s,q.clues[1]);assert.equal(RingName.score(alt),1);
+ const solved=RingName.move(wrong,q.name.toUpperCase());assert.equal(RingName.score(solved),2);
+ assert.equal(RingName.move(solved,null),solved);assert.match(RingName.share(solved),/2\/3 points · 1\/1 wrestlers$/);
+ const alt=RingName.move(s,q.clues[1]);assert.equal(RingName.score(alt),3);
  let failed=s;for(let i=0;i<q.clues.length;i++)failed=RingName.move(failed,null);
- assert.equal(RingName.score(failed),0);assert.match(RingName.share(failed),/0\/1$/);
+ assert.equal(RingName.score(failed),0);assert.match(RingName.share(failed),/0\/3 points · 0\/1 wrestlers$/);
 });
 test('RingName samples five distinct wrestlers and avoids replaying previous set',()=>{
  let s=RingName.start(ringNameQuestions,()=>0.37);
@@ -703,7 +792,20 @@ test('RingName samples five distinct wrestlers and avoids replaying previous set
  const first=s.rounds.map(q=>q.id);
  assert.ok(RingName.start(ringNameQuestions,()=>0.37,first).rounds.every(q=>!first.includes(q.id)));
  for(let i=0;i<5;i++){s=RingName.move(s,s.rounds[i].name);if(i<4)s=RingName.next(s);}
- assert.equal(RingName.score(s),5);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n5/5');
+ assert.equal(RingName.score(s),15);assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟩🟩🟩🟩\n15/15 points · 5/5 wrestlers');
+});
+test('RingName awards equal points after skips and misses and shares no answers',()=>{
+ let s=RingName.start(ringNameQuestions,()=>.3);
+ assert.equal(RingName.share(s),null);
+ for(const [i,moves] of [[],[null],['Wrong'],[null,'Wrong'],[null,null,null]].entries()){
+  for(const guess of moves)s=RingName.move(s,guess);
+  if(i!==4)s=RingName.move(s,s.rounds[i].name);
+  s=RingName.next(s);
+ }
+ assert.deepEqual(s.results.map(RingName.points),[3,2,2,1,0]);
+ assert.equal(RingName.solvedCount(s),4);
+ assert.equal(RingName.score(s),8);
+ assert.equal(RingName.share(s),'RingLink · RingName\n🟩🟨🟨🟧🟥\n8/15 points · 4/5 wrestlers');
 });
 test('RingName accepts Stunning Steve Austin when The Ringmaster is revealed',()=>{
  const q=ringNameQuestions.find(q=>q.id==='austin'),s={rounds:[q],index:0,moves:[],results:[]};
@@ -717,6 +819,379 @@ test('RingName source audit flags conflicting identity claims without rewriting 
  const q=ringNameQuestions[0],g=build({matches:[{...m,sides:[[q.name],['Other Wrestler']]}],aliases:{'Other Wrestler':[q.clues[0]]}});
  const audit=auditRingName(g,ringNameQuestions);
  assert.ok(audit.conflicts.some(c=>c.id===q.id&&c.name===q.clues[0]));
- assert.equal(q.clues[0],'Christmas Creature');
+ assert.equal(q.clues[0],'The Christmas Creature');
 });
 
+
+const RingGrid=require('./ring-grid'),{buildBank:buildGrid,promotionAndSeries}=require('./ring-grid-bank');
+test('RingGrid generates only distinct, fully solvable 3×3 layouts from starter evidence',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:20});
+ assert.equal(bank.boards.length,20);assert.equal(RingGrid.validate(bank),bank);
+ assert.deepEqual(buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:20}),bank);
+ const model=RingGrid.prepare(bank);
+ for(const b of bank.boards){
+  const lists=Array.from({length:9},(_,i)=>RingGrid.choices(model,b,i)),solution=RingGrid.solution(lists);
+  assert.equal(new Set(solution).size,9);
+  for(const [i,id] of solution.entries())assert.ok(RingGrid.evidence(model,b,i,id).every(f=>f.record?.[0]));
+ }
+ assert.equal(RingGrid.solution(Array.from({length:9},()=>[0,1])),null);
+ assert.throws(()=>RingGrid.validate({...bank,boards:[...bank.boards,{...bank.boards[0],id:'duplicate'}]}),/Duplicate grid layout/);
+});
+test('RingGrid accepts aliases and enforces distinct answers, Hardcore nine guesses and non-consuming invalid attempts',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:4}),model=RingGrid.prepare(bank),board=bank.boards[0];
+ assert.equal(model.resolve('Edge'),model.resolve('Adam Copeland'));
+ assert.equal(model.resolve('Adam Page'),model.resolve('Hangman Adam Page'));
+ assert.notEqual(model.resolve('Adam Page'),null);
+ assert.equal(model.resolve('Hollywood Hogan'),model.resolve('Hulk Hogan'));
+ assert.equal(model.resolve('not a wrestler'),null);
+ assert.ok(model.search('edge').includes(model.resolve('Adam Copeland')));
+ let state=RingGrid.start(board,'hardcore');const solution=RingGrid.solution(Array.from({length:9},(_,i)=>RingGrid.choices(model,board,i)));
+ assert.equal(RingGrid.guess(model,state,0,null).state,state);
+ const wrong=bank.roster.findIndex((_,id)=>!RingGrid.choices(model,board,0).includes(id));
+ let r=RingGrid.guess(model,state,0,wrong);assert.equal(r.status,'wrong');state=r.state;
+ assert.equal(RingGrid.guess(model,state,0,wrong).status,'repeat');
+ r=RingGrid.guess(model,state,0,solution[0]);assert.equal(r.status,'correct');state=r.state;
+ assert.equal(RingGrid.guess(model,state,1,solution[0]).status,'used');
+ assert.equal(RingGrid.guess(model,state,0,solution[1]).status,'filled');
+ for(let i=1;i<8;i++)state=RingGrid.guess(model,state,i,solution[i]).state;
+ assert.equal(RingGrid.done(state),true);assert.equal(RingGrid.score(state),8);assert.equal(state.attempts.length,9);
+ assert.equal(RingGrid.guess(model,state,8,solution[8]).state,state);
+ const share=RingGrid.share(state);assert.match(share,/8\/9 · 9\/9 guesses/);assert.ok(!share.includes(bank.roster[solution[0]][0]));
+ const saved={boardId:board.id,mode:'hardcore',attempts:state.attempts.map(a=>({...a,correct:false})),ended:false};
+ assert.deepEqual(RingGrid.restore(model,saved),state);
+ assert.equal(RingGrid.restore(model,{...saved,attempts:[...state.attempts,{cell:8,id:solution[8]}]}),null);
+ assert.equal(RingGrid.restore(model,{...saved,boardId:'missing'}),null);
+ assert.ok(RingGrid.done(RingGrid.finish(RingGrid.start(board))));
+});
+test('RingGrid board rotation excludes used layouts until the pool is exhausted',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:5});
+ let history=[],last=null;
+ for(let i=0;i<6;i++){
+  const pick=RingGrid.chooseBoard(bank,history,()=>0);
+  assert.notEqual(pick.board.id,last);
+  if(i<5)assert.ok(!history.includes(pick.board.id));
+  history=pick.history;last=pick.board.id;
+ }
+ assert.equal(history.length,1);
+ assert.equal(RingGrid.chooseBoard({...bank,boards:[]}),null);
+});
+test('RingGrid promotion facts require corroborated branding and use event rather than generic promotion labels',()=>{
+ assert.deepEqual(promotionAndSeries({event:'AEW Dynamite',promotion:'AEW'}).promotions,['AEW']);
+ assert.deepEqual(promotionAndSeries({event:'AEW Dynamite',promotion:'WWE'}).promotions,[]);
+ assert.deepEqual(promotionAndSeries({event:'Unbranded TV Taping',promotion:'AEW'}).promotions,[]);
+ assert.deepEqual(promotionAndSeries({event:'WWE NXT TV',promotion:'NXT'}).promotions,['WWE']);
+ assert.deepEqual(promotionAndSeries({event:'WrestleMania 8',promotion:'WWE'}).series,['WrestleMania']);
+ assert.deepEqual(promotionAndSeries({event:'WrestleMania Backlash 2022',promotion:'WWE'}).series,[]);
+ assert.deepEqual(promotionAndSeries({event:'AEW x NJPW Forbidden Door',promotion:'AEW'}).promotions,[]);
+ assert.deepEqual(promotionAndSeries({event:'Starrcade 1985',promotion:'WCW',date:'1985-11-28'}).promotions,[]);
+});
+test('RingGrid does not count teammates, Rumbles or known disputed promotion claims as opponent facts',()=>{
+ const match={...m,event:'WWE WrestleMania 39',promotion:'WWE',kind:'tag team',sides:[['John Cena','Becky Lynch'],['Seth Rollins','Asuka']]};
+ const g=build({matches:[match,{...match,event:'AEW Dynamite',promotion:'AEW',kind:'singles',sides:[['Becky Lynch'],['John Cena']]},{...match,event:'WWE Royal Rumble',kind:'Royal Rumble',sides:[['John Cena'],['Other Wrestler']]}]});
+ // The bank can be empty on a tiny fixture, but graph evidence is still opposing-side only.
+ assert.equal(g.edges('John Cena','Becky Lynch').length,1);assert.ok(g.edges('Seth Rollins','Asuka').length===0);
+ assert.equal(g.resolve('Other Wrestler'),null);
+ const bank=buildGrid(g,{},'tiny',{catalog:{sources:{},wrestlers:{}}});assert.equal(bank.boards.length,0);
+});
+
+test('RingGrid defaults to Standard, preserves difficulty and allows six/three/zero mistakes',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:3}),model=RingGrid.prepare(bank),board=bank.boards[0];
+ assert.equal(RingGrid.start(board).mode,'standard');assert.equal(RingGrid.limit(RingGrid.start(board)),12);
+ const solution=RingGrid.solution(Array.from({length:9},(_,i)=>RingGrid.choices(model,board,i)));
+ const bad=bank.roster.map((_,i)=>i).filter(id=>!RingGrid.choices(model,board,0).includes(id)).slice(0,6);
+ assert.equal(bad.length,6);
+ for(const [mode,limit] of [['hardcore',9],['standard',12],['casual',15]]){
+  let state=RingGrid.start(board,mode),mistakes=limit-9;
+  assert.equal(RingGrid.limit(state),limit);
+  for(const id of bad.slice(0,mistakes))state=RingGrid.guess(model,state,0,id).state;
+  const saved={boardId:board.id,mode,attempts:state.attempts,ended:false};
+  assert.deepEqual(RingGrid.restore(model,saved),state);
+  assert.equal(RingGrid.restore(model,{...saved,mode:'invalid'}),null);
+  for(let i=0;i<9;i++)state=RingGrid.guess(model,state,i,solution[i]).state;
+  assert.equal(RingGrid.score(state),9);assert.equal(state.attempts.length,limit);assert.equal(RingGrid.done(state),true);
+  assert.ok(RingGrid.share(state).includes(limit+'/'+limit+' guesses'));
+  assert.ok(RingGrid.share(state).includes(RingGrid.modes[mode].label));
+ }
+ const legacy=RingGrid.restore(model,{boardId:board.id,attempts:[],ended:false});
+ assert.equal(legacy.mode,'hardcore');assert.equal(RingGrid.limit(legacy),9);
+});
+test('RingGrid consumes grid-only rematch appearances and official Hangman Full Gear evidence',()=>{
+ const g=build(require('./data.json'));
+ const event={event:'AEW Full Gear 2023',date:'2023-11-18',promotion:'AEW',kind:'Singles',url:'https://example.com/rematch'};
+ // Synthetic membership fixture ensures Full Gear can occur in a full 3×3
+ // starter board; it is not production data.
+ const names=g.roster.filter(n=>n!=='Adam Page'&&n!=='Hangman Adam Page'&&n!=='Kenny Omega');
+ const careers=Object.fromEntries(names.map(n=>[n,{gridReferences:[event]}]));
+ const count=g.edgeCount,bank=buildGrid(g,careers,'fixture'),model=RingGrid.prepare(bank);
+ const category=model.categories.get('event-fullgear');assert.ok(category);
+ const id=model.resolve('Hangman Adam Page');assert.notEqual(id,null);
+ assert.equal(bank.witnesses[category.members.get(id)][4],'https://www.allelitewrestling.com/post/aew-full-gear-2021-results');
+ assert.equal(bank.witnesses[category.members.get(model.resolve('Kenny Omega'))][1],'2021-11-13');
+ const other=model.resolve(names[0]);assert.equal(bank.witnesses[category.members.get(other)][4],event.url);
+ assert.equal(g.edgeCount,count);assert.ok(!g.edges(g.resolve('Hangman Adam Page'),g.resolve('Kenny Omega')).some(x=>x.event==='AEW Full Gear 2021'));
+});
+test('RingGrid profile facts expose the exact same category membership and source even for categories unused on boards',()=>{
+ const bank=buildGrid(build(require('./data.json')),{},'fixture',{boardLimit:1}),model=RingGrid.prepare(bank);
+ const p=RingGrid.profileFacts(model,'Hulk Hogan');assert.ok(p);
+ for(const [family,list] of [['promotion',p.promotions],['event',p.events]]){
+  const id=model.resolve('Hulk Hogan'),expected=[...model.categories.values()].filter(c=>c.family===family&&c.members.has(id));
+  assert.equal(list.length,expected.length);for(const fact of list){const c=expected.find(c=>c.label===fact.label);assert.deepEqual(fact.record,bank.witnesses[c.members.get(id)]);}
+ }
+ assert.equal(RingGrid.profileFacts(model,'Hollywood Hogan'),null); // canonical graph profile is required
+ assert.ok(bank.categories.some(c=>c.family==='promotion'&&!bank.boards.some(b=>[...b.rows,...b.cols].includes(c.id))));
+});
+test('Reviewed ROH and Full Gear appearances correct trivia/profile facts without inventing graph edges',()=>{
+ const fixture={matches:[
+  {...m,event:'WWE Raw',promotion:'WWE',kind:'Singles',sides:[['Kevin Owens'],['Sami Zayn']]},
+  {...m,event:'WWE Raw',promotion:'WWE',kind:'Singles',sides:[['Cody Rhodes'],['Jay Lethal']]},
+  {...m,event:'AEW Dynamite',promotion:'AEW',kind:'Singles',sides:[['Bandido'],['Brody King']]},
+  {...m,event:'AEW Dynamite',promotion:'AEW',kind:'Singles',sides:[['Cash Wheeler'],['Dax Harwood']]}
+ ],aliases:{'Kevin Owens':['Kevin Steen'],'Sami Zayn':['El Generico']}};
+ const g=build(fixture),n=g.edgeCount,bank=buildGrid(g,{},'fixture',{boardLimit:1}),model=RingGrid.prepare(bank);
+ for(const name of ['Kevin Owens','Sami Zayn','Cody Rhodes','Jay Lethal']){
+  const facts=RingGrid.profileFacts(model,name);assert.ok(facts.promotions.some(f=>f.label==='ROH'));
+ }
+ const kevin=RingGrid.profileFacts(model,'Kevin Owens').promotions.find(f=>f.label==='ROH');assert.equal(kevin.record[1],'2008-11-08');
+ assert.ok(kevin.record[5].includes('Kevin Steen'));
+ const cody=RingGrid.profileFacts(model,'Cody Rhodes');assert.ok(cody.events.some(f=>f.label==='Final Battle'&&f.record[1]==='2016-12-02'));
+ for(const name of ['Bandido','Brody King','Cash Wheeler','Dax Harwood']){
+  const f=RingGrid.profileFacts(model,name).events.find(f=>f.label==='Full Gear');assert.equal(f.record[1],'2025-11-22');assert.match(f.record[4],/allelitewrestling\.com/);
+ }
+ assert.equal(g.edgeCount,n);assert.equal(g.edges('Bandido','Cash Wheeler').length,0);
+ assert.equal(g.edges('Kevin Owens','Sami Zayn').length,1);
+});
+test('RingGrid separates WWE-era ECW brand from original ECW promotion',()=>{
+ assert.deepEqual(promotionAndSeries({event:'ECW Taping',promotion:'ECW',date:'2008-11-17'}).promotions,['WWE']);
+ assert.deepEqual(promotionAndSeries({event:'ECW Hardcore TV',promotion:'ECW',date:'1998-11-17'}).promotions,['ECW']);
+});
+
+const {readCatalog,mysteryLookup}=require('./career-catalog');
+test('Career catalog covers each RingGrid series and rejects mismatched or unsourced facts',()=>{
+ const rows=readCatalog(require('./wrestler-careers.json'));
+ assert.deepEqual(new Set(rows.flatMap(r=>r.records.map(s=>s.event).filter(Boolean))),new Set(require('./ring-grid-event-series.json').series.map(s=>s[1])));
+ const wrestlers={Alpha:{events:['show'],promotions:[]}};
+ for(const show of [null,{promotion:'WWE',event:'All In',url:'https://example.com/a'},{promotion:'AEW',event:'All In'}]){
+  assert.throws(()=>readCatalog({sources:{show},wrestlers}),/Invalid career source/);
+ }
+});
+test('Career-only entrants work in RingGrid without creating opponents or leaking facts between identities',()=>{
+ const g=build({matches:[{...m,sides:[['Kevin Steen'],['Alpha']]}]});
+ const bank=buildGrid(g,{},'fixture',{boardLimit:1}),model=RingGrid.prepare(bank);
+ assert.equal(model.resolve('Kevin Owens'),model.resolve('Kevin Steen'));
+ assert.equal(g.resolve('Bandido'),null);
+ const id=model.resolve('Bandido');
+ assert.notEqual(id,null);
+ assert.ok(model.categories.get('event-supercardofhonor').members.has(id));
+ assert.ok(model.categories.get('promotion-roh').members.has(id));
+ assert.equal(g.edgeCount,1);
+ const split=build({matches:[{...m,sides:[['Kevin Steen'],['Kevin Owens']]}]});
+ const divided=RingGrid.prepare(buildGrid(split,{},'fixture',{boardLimit:1}));
+ for(const n of split.roster)assert.ok(!RingGrid.profileFacts(divided,n).events.some(f=>f.label==='Glory By Honor'));
+});
+test('Daily and random mysteries use source-only promotions and events without changing final match clues',()=>{
+ const g=build({matches:[{...m,id:'1',event:'WWE Raw',promotion:'WWE',date:'2020-01-01',sides:[['Alpha'],['Beta']]}]});
+ const catalog={sources:{p:{promotion:'PWG',label:'Career',url:'https://example.org/bio'},e:{promotion:'ROH',event:'Final Battle',url:'https://example.org/show'}},wrestlers:{Alpha:{promotions:['p'],events:['e']}}};
+ const bank=buildGrid(g,{},'fixture',{catalog}),lookupCareer=mysteryLookup(bank);
+ const original=buildMysteryBank(g,[['Alpha']])[0];
+ for(const q of [buildMysteryBank(g,[['Alpha']],{lookupCareer})[0],MysteryCareerClues.enrichDaily([original],g,{}, {},[],lookupCareer)[0]]){
+  assert.match(q.clues[1].text,/WWE, ROH, PWG.*Final Battle/);
+  assert.deepEqual(q.clues[1].promotions,['WWE','ROH','PWG']);
+  assert.deepEqual(q.clues[1].events,['Final Battle']);
+  assert.deepEqual(q.clues.slice(3),original.clues.slice(3));
+  assert.deepEqual(q.evidence,original.evidence);
+  for(const s of Object.values(catalog.sources))assert.ok(q.references.some(r=>r.url===s.url));
+ }
+});
+
+test('Carlito gets WCPBTW and WWE without spurious AEW, independent ECW or champion aliases',()=>{
+ const card={...m,promotion:'AEW',event:'WCPBTW Fan Appreciation Night',date:'2026-04-10',sides:[['Carlito'],['Davey Boy Smith Jr.']]};
+ const taping={...m,promotion:'ECW',event:'ECW Taping',date:'2008-03-25',sides:[['Carlito'],['Shelton Benjamin']]};
+ const g=build({matches:[card,taping],aliases:{Carlito:['Carlito (c)','Carlito [C]','Carlito Caribbean Cool']}});
+ const careers={Carlito:{promotions:['AEW','ECW'],promotionReferences:[card,taping]}};
+ const bank=buildGrid(g,careers,'test',{boardLimit:1}),lookupCareer=mysteryLookup(bank);
+ const q=buildMysteryBank(g,[['Carlito']],{careers,lookupCareer})[0];
+ assert.deepEqual(q.aliases,['Carlito Caribbean Cool']);
+ assert.deepEqual(lookupCareer(q).promotions.map(f=>f.label),['HOH','IGF','OVW','WCPBTW','WWC','WWF / WWE']);
+ for(const item of [q,MysteryCareerClues.enrichDaily([q],g,careers,{},[],lookupCareer)[0]]){
+  assert.equal(item.clues[1].text,'I have wrestled for WWE, WCPBTW, OVW, HOH, IGF, WWC.');
+  assert.ok(item.references.some(r=>r.label.startsWith('WCPBTW · WCPBTW Fan Appreciation Night')));
+  assert.ok(item.references.every(r=>!/^AEW|^ECW/.test(r.label)));
+  assert.equal(item.evidence[0].promotion,'WWE');
+ }
+ const real={...card,event:'AEW Dynamite',date:'2025-01-01'};
+ assert.equal(MysteryCareerClues.historicalEvent(real).promotion,'AEW');
+});
+test('Mick Foley qualifies for Faced Sting × ECW via his Cactus Jack career',()=>{
+ // Synthetic opponents keep the category playable through grid compaction.
+ const opponents=['Mick Foley','Ric Flair','Randy Savage','Hulk Hogan','Chris Jericho','Lex Luger'];
+ const g=build({matches:opponents.map(name=>({...m,event:'WCW Fixture',promotion:'WCW',date:'1992-01-01',sides:[[name],['Sting']]}))});
+ const model=RingGrid.prepare(buildGrid(g,{},'foley',{boardLimit:500}));
+ const id=model.resolve('Mick Foley');
+ assert.equal(model.resolve('Cactus Jack'),id);
+ assert.ok(RingGrid.pair(model,'opponent-facedsting','promotion-ecw').includes(id));
+ const credit=RingGrid.profileFacts(model,'Mick Foley').promotions.find(f=>f.label==='ECW');
+ assert.match(credit.record[0],/Cactus Jack/);
+ assert.equal(g.edgeCount,opponents.length);
+});
+
+test('Every daily and random candidate has a sourced promotion review with unambiguous group aliases',()=>{
+ const {reviews,reviewFor}=require('./promotion-reviews');
+ assert.equal(reviews.length,require('./game-pairs').names.length);
+ for(const review of reviews)for(const name of review.group)assert.equal(reviewFor({name,aliases:[]}),review);
+ for(const q of mysteryDaily)assert.ok(reviewFor(q),q.name);
+ assert.equal(reviewFor({name:'The Great Muta',aliases:['Sting']}),null);
+});
+test('Muta keeps his Japanese career even in a WCW-only sample with a bad AEW credit',()=>{
+ const g=build({matches:[{...m,kind:'Singles',event:'WCW Clash of the Champions',promotion:'WCW',date:'1991-06-12',sides:[['The Great Muta'],['Lex Luger']]}],aliases:{'The Great Muta':['The Great Nita']}});
+ const careers={'The Great Muta':{promotions:['AEW'],promotionReferences:[{...m,event:'Local show',promotion:'AEW'}]}};
+ const lookupCareer=mysteryLookup(buildGrid(g,careers,'muta',{boardLimit:1}));
+ const q=buildMysteryBank(g,require('./game-pairs').names,{lookupCareer,careers}).find(q=>q.name==='The Great Muta');
+ assert.equal(q.name,'The Great Muta');
+ assert.ok(q.aliases.includes('Keiji Mutoh'));
+ assert.ok(!q.aliases.includes('The Great Nita'));
+ assert.match(q.clues[0].text,/1984/);
+ for(const name of ['WCW','NJPW','AJPW','NOAH','WRESTLE-1','TNA','Wrestle Kingdom'])assert.ok(q.clues[1].text.includes(name),name);
+ assert.doesNotMatch(q.clues[1].text,/AEW/);
+ assert.ok(q.references.some(r=>r.url.endsWith('/the-great-muta')));
+ assert.equal(g.edgeCount,1);
+});
+test('Split Foley gimmicks do not cost the canonical profile its ECW credit',()=>{
+ const g=build({matches:[{...m,sides:[['Mick Foley'],['Sting']]},{...m,sides:[['Cactus Jack'],['Vader']]}]});
+ const model=RingGrid.prepare(buildGrid(g,{},'split',{boardLimit:1}));
+ assert.ok(RingGrid.profileFacts(model,'Mick Foley').promotions.some(f=>f.label==='ECW'));
+ assert.notEqual(model.resolve('Mick Foley'),model.resolve('Cactus Jack'));
+ assert.equal(g.edges('Mick Foley','Vader').length,0);
+});
+
+test('Mystery portraits cover all candidates and follow aliases in both modes',()=>{
+ const {reviews,reviewFor}=require('./promotion-reviews');
+ for(const r of reviews)assert.ok(['male','female'].includes(r.silhouette));
+ for(const q of mysteryDaily)assert.ok(reviewFor(q).silhouette);
+ for(const [name,type] of [['Keiji Muto','male'],['Trish Stratus','female'],['Mercedes Moné','female'],['Adam Page','male']]){
+  assert.equal(reviewFor({name,aliases:[]}).silhouette,type);
+ }
+});
+
+test('each game menu links to all seven games and marks the current page',()=>{
+ const {decorate,games}=require('./arcade'), read=path=>require('node:fs').readFileSync(path,'utf8');
+ for(const [id,[name]] of Object.entries(games)){
+  const html=decorate(read('frontend/'+(id==='index'?'template':id)+'.html'),id,read);
+  assert.ok(!/<!--(?:ARCADE|GAME_\w+|SCORE_LABEL)-->/.test(html),id);
+  const menu=html.match(/<nav aria-label="Games">([\s\S]*?)<\/nav>/)[1];
+  assert.equal(menu.match(/aria-current="page"/g).length,1);
+  assert.equal(menu.match(/<a /g).length,7);
+  assert.equal(menu.match(/aria-current="page"><svg.*?<\/svg>([^<]+)/)[1],name);
+ }
+});
+
+test('Mystery Wrestler portraits have local WebP files, attribution and reviewed identities',()=>{
+ const fs=require('node:fs'),photos=require('./mystery-portraits.json');
+ const {reviews,reviewFor}=require('./promotion-reviews');
+ assert.deepEqual(Object.keys(photos).sort(),reviews.map(r=>r.name).sort());
+ const files=new Set();
+ for(const [name,photo] of Object.entries(photos)){
+  assert.match(photo.file,/^[a-z0-9-]+[.]webp$/);
+  assert.ok(!files.has(photo.file),name);
+  files.add(photo.file);
+  const data=fs.readFileSync('portraits/'+photo.file);
+  assert.equal(data.toString('ascii',0,4),'RIFF');
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.equal(data.readUInt32LE(4)+8,data.length);
+  assert.ok(photo.credit.trim()&&photo.title.trim(),name);
+  assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  if(!photo.license.startsWith('Public domain')){
+   const url=new URL(photo.terms);
+   assert.equal(url.origin,'https://creativecommons.org');
+   const expected=photo.license==='CC0'?'/publicdomain/zero/1.0':('/licenses/'+photo.license.slice(3).toLowerCase().replace(' ','/'));
+   assert.ok(url.pathname.startsWith(expected),name);
+  }
+ }
+ assert.deepEqual([...files].sort(),fs.readdirSync('portraits').filter(f=>f.endsWith('.webp')).sort());
+ for(const q of mysteryDaily)assert.ok(photos[reviewFor(q).name],q.name);
+});
+
+test('native result sharing reads the current score, handles cancellation and keeps copy available',async()=>{
+ const source=require('node:fs').readFileSync('frontend/arcade.js','utf8');
+ const document={addEventListener(){},createElement(){return {}}};
+ const navigator={},arcade=new Function('document','window','navigator',source+';return Arcade;')(document,{},navigator);
+ let button,text='first round',shared;
+ const copy={before(b){button=b;}},status={};
+ arcade.nativeShare(copy,status,()=>text);
+ assert.equal(button,undefined);
+ navigator.share=async data=>{shared=data;};
+ arcade.nativeShare(copy,status,()=>text);
+ text='next round';
+ await button.onclick();
+ assert.deepEqual(shared,{text});
+ navigator.share=async()=>{throw {name:'AbortError'};};
+ await button.onclick();
+ assert.equal(status.textContent,'');
+ navigator.share=async()=>{throw Error('unsupported');};
+ await button.onclick();
+ assert.match(status.textContent,/copy button/);
+});
+
+test('skipping a clue does not summon the mobile keyboard',()=>{
+ const source=require('node:fs').readFileSync('frontend/arcade.js','utf8');
+ let mobile=true,focused=true;
+ const arcade=new Function('document','window','matchMedia',source+';return Arcade;')({addEventListener(){}},{},()=>({matches:mobile}));
+ const field={focus(){focused=true;},blur(){focused=false;}};
+ arcade.showClue(field,null);
+ assert.equal(focused,false);
+ mobile=false;
+ arcade.showClue(field,null);
+ assert.equal(focused,true);
+});
+
+const Bell=require('./before-the-bell'),bellBank=require('./before-the-bell-events.json');
+test('Before the Bell has a dated, sourced, unique bank',()=>{
+ assert.ok(Bell.validate(bellBank).length>=230);
+ const dates=bellBank.map(q=>q.date);
+ assert.deepEqual(dates,dates.slice().sort()); // The coverage label uses the first and last events.
+ const first=bellBank[0];
+ for(const patch of [{date:'2025-02-29'},{date:bellBank[1].date},{title:bellBank[1].title},{brand:''},{source:''}]){
+  assert.throws(()=>Bell.validate([{...first,...patch},...bellBank.slice(1)]));
+ }
+});
+test('Before the Bell deals a full cycle without repeats or solved puzzles',()=>{
+ let history=['retired'],previous=[];
+ const rounds=Math.floor(bellBank.length/Bell.size);
+ const cycle=bellBank.slice(0,rounds*Bell.size);
+ for(let i=0;i<=rounds;i++){
+  const round=Bell.deal(cycle,history,()=>0.99999);
+  const dates=round.order.map(q=>q.date);
+  assert.equal(new Set(dates).size,5);
+  assert.ok(dates.every(d=>!previous.includes(d)));
+  if(i<rounds)assert.ok(dates.every(d=>!history.includes(d)));
+  assert.ok(Bell.score(round.order)<10);
+  history=round.history;previous=dates;
+  assert.equal(history.length,(i%rounds+1)*Bell.size);
+ }
+ const partial=Bell.deal(bellBank.slice(0,12),history,()=>0);
+ const next=Bell.deal(bellBank.slice(0,12),partial.history,()=>0);
+ assert.equal(new Set([...partial.order,...next.order]).size,10);
+});
+test('Before the Bell scores all 120 permutations and preserves picks in the reveal',()=>{
+ const sorted=bellBank.slice(0,5).sort((a,b)=>a.date.localeCompare(b.date));
+ let count=0;
+ function check(picks,remaining){
+  if(remaining.length){
+   for(const q of remaining)check([...picks,q],remaining.filter(x=>x!==q));
+   return;
+  }
+  count++;
+  const positions=sorted.map(q=>picks.indexOf(q)+1);
+  const missed=positions.reduce((n,p,i)=>n+positions.slice(i+1).filter(x=>x<p).length,0);
+  const result=Bell.finish(Object.freeze(picks));
+  assert.equal(result.points,10-missed);
+  assert.deepEqual(result.timeline,sorted.map((q,i)=>({...q,picked:positions[i]})));
+ }
+ check([],sorted);
+ assert.equal(count,120);
+ assert.throws(()=>Bell.finish(sorted.slice(1)));
+ assert.equal(Bell.move(sorted,0,-1),sorted);
+ const swap=Bell.move(Object.freeze(sorted),0,1);
+ assert.deepEqual(Bell.move(swap,1,0),sorted);
+ assert.equal(Bell.share(null),null);
+ assert.equal(Bell.share(Bell.finish(swap)),'RingLink · Before the Bell\n9/10 pairs in order\n3/5 exact placements');
+});

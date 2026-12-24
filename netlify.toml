@@ -43,3 +43,13 @@
   for = "/ringname.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/ring-grid.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/before-the-bell.html"
+  [headers.values]
+    Cache-Control = "no-cache"

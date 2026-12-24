@@ -1,7 +1,9 @@
 /* Positive appearance facts for trivia, not opposing-side edges or career totals. */
+const {validAppearance}=require('./trivia-identities');
 const {normalize}=require('./mystery-wrestler');
 const majorGroups=[
  ['WWE','WWF','World Wrestling Entertainment','World Wrestling Federation','NXT','WWWF'],
+ ['WCPBTW','WCP BTW','World Classic Professional Big Time Wrestling'],
  ['AEW','All Elite Wrestling'],['WCW','World Championship Wrestling'],
  ['ECW','Extreme Championship Wrestling'],['ROH','Ring of Honor'],
  ['NJPW','New Japan Pro Wrestling'],['TNA','Impact Wrestling','TNA Wrestling','Total Nonstop Action Wrestling','Impact'],
@@ -14,7 +16,8 @@ const majorGroups=[
  ['PROGRESS','PROGRESS Wrestling'],['AWA','American Wrestling Association'],['SMW','Smoky Mountain Wrestling'],
  ['USWA','United States Wrestling Association'],['WCCW','World Class Championship Wrestling'],
  ['SHIMMER','Shimmer Women Athletes'],['SHINE','Shine Wrestling'],['OVW','Ohio Valley Wrestling'],
- ['FCW','Florida Championship Wrestling'],['IWA Mid-South','IWA MS'],['DEFY','DEFY Wrestling']
+ ['FCW','Florida Championship Wrestling'],['IWA Mid-South','IWA MS'],['DEFY','DEFY Wrestling'],
+ ...["Beyond Wrestling", "FSW", "IWC", "Michinoku Pro", "Riot City Wrestling", "AJW", "BJW", "CWA (Austria)", "CWF", "DGUSA", "DSW", "FMW", "GAEA", "GFW", "Georgia Championship Wrestling", "HOH", "HUSTLE", "HWA", "IGF", "IWA Japan", "IWE", "JCP", "JWA", "JWP", "LLPW", "Lucha Underground", "Marigold", "NEO", "NWF", "PWFG", "SWS", "Stampede Wrestling", "UPW", "UWA", "WAR", "WRESTLE-1", "WSU", "WWC", "ZERO1"].map(p=>[p])
 ];
 const aliases=new Map(majorGroups.flatMap(g=>g.map(n=>[normalize(n),g[0]])));
 const order=new Map(majorGroups.map((g,i)=>[g[0],i]));
@@ -92,6 +95,18 @@ const supplements={
   ]
  }
 };
+// WWE relaunched ECW as a brand in June 2006, not the original independent
+// promotion: https://corporate.wwe.com/about/news/2006/05-25-2006
+// Its last show was 2010-02-16: https://www.wwe.com/shows/ecw/archive/02162010/mainarticle
+function wweEcw(m){
+ return /^\d{4}-\d{2}-\d{2}$/.test(String(m.date))&&m.date>='2006-06-11'&&m.date<='2010-02-16'&&/^(?:WWE\s+)?ECW(?=$|[\s:#-])/i.test(String(m.event).trim())&&promotions([m.promotion]).some(p=>p==='ECW'||p==='WWE');
+}
+function correctCard(match){
+ // Also correct previously built archives. The importer handles new ones.
+ // https://www.cagematch.net/?id=1&nr=450848
+ if(match.date==='2026-04-10'&&/^WCP\s?BTW Fan Appreciation Night$/i.test(String(match.event).trim())&&normalize(match.promotion)==='aew')return {...match,promotion:'WCPBTW'};
+ return match;
+}
 // Keep the event's actual brand (NXT, WWF, etc.), rather than the
 // normalized career-promotion label. Recognize existing leading branding
 // at a word boundary so, for example, DEFY 50 doesn't become DEFY DEFY 50.
@@ -100,7 +115,9 @@ const supplements={
 // incomplete dates at the 1979/2002 transition, or change NXT/joint events.
 // https://corporate.wwe.com/about/news/2002/05-06-2002
 function historicalEvent(match){
+ match=correctCard(match);
  const promotion=String(match.promotion||'').trim(),event=String(match.event||'').trim(),date=String(match.date||'');
+ if(wweEcw(match))return {...match,promotion:'WWE'};
  if(!/^(?:wwe|wwf|worldwrestlingentertainment|worldwrestlingfederation)$/i.test(normalize(promotion)))return match;
  const year=Number(date.slice(0,4));
  if(!/^\d{4}(?:$|[-/.])/.test(date)||year<1980||year>2002)return match;
@@ -128,20 +145,38 @@ function eventClue(match){
  return {label:'Event',text:'I wrestled at '+title+' ('+String(match.date).slice(0,4)+').'};
 }
 function supplement(q){return [q.name,...q.aliases].map(normalize).map(k=>supplements[k]).find(Boolean)||{};}
-function apply(q,career={},witnesses=q.evidence){
+function apply(q,career={},witnesses=q.evidence,lookupCareer){
  const s=supplement(q),refs=[...(q.references||[]),...(s.references||[])],leaks=v=>[q.name,...q.aliases].map(normalize).some(k=>k.length>=4&&normalize(v).includes(k));
- const raw=[...q.evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...(career.promotions||[]),...(s.promotions||[])];
+ const profile=lookupCareer?.(q);
+ const verified=profile?.promotions||[];
+ const review=profile?.review;
+ const reviewed=review?.sources.flatMap(source=>source.promotions)||[];
+ for(const source of review?.sources||[])refs.push({label:source===review.sources[0]?'Career history · '+review.name:source.promotions.join(', ')+' · '+review.name,url:source.url});
+ // A cached summary may still contain the original mislabeled promotion.
+ // Rebuild backed credits from the corrected records, keeping independent ones.
+ const original=career.promotionReferences||[];
+ const backed=new Set(original.map(m=>normalize(m.promotion)));
+ const independent=(career.promotions||[]).filter(p=>!backed.has(normalize(p)));
+ const corrected=original.map(historicalEvent);
+ witnesses=witnesses.map(historicalEvent);
+ const evidence=q.evidence.map(historicalEvent);
+ // The production import maps thousands of unrelated cards to the same
+ // promotion IDs. Use reviewed careers and corroborated grid facts for
+ // audited people. Keep the legacy evidence path for other question banks.
+ const raw=[...reviewed,...verified.map(f=>f.label),...(s.promotions||[])];
+ if(!review)raw.push(...evidence.map(m=>m.promotion),...witnesses.map(m=>m.promotion),...corrected.map(m=>m.promotion),...independent);
  const disputed=new Set(s.disputedPromotions||[]);
  const p=promotions(raw).filter(n=>!leaks(n)&&!disputed.has(n));
- const candidates=[...witnesses,...(career.stipulations||[])].map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
+ const supported=m=>!review||validAppearance(q.name,m)&&promotions([historicalEvent(m).promotion]).some(n=>p.includes(n));
+ const candidates=[...witnesses,...(career.stipulations||[])].filter(supported).map(m=>({label:special(m.kind),match:m})).filter(x=>x.label&&!leaks(x.label)&&!promotions([x.match.promotion]).some(p=>disputed.has(p)));
  candidates.sort((a,b)=>stipulations.findIndex(x=>x[0]===a.label)-stipulations.findIndex(x=>x[0]===b.label)||String(a.match.date).localeCompare(String(b.match.date)));
  const chosen=s.stipulation?{label:s.stipulation}:candidates[0];
  const clues=q.clues.map(c=>({...c}));
- const evidence=q.evidence.map(historicalEvent);
  clues[3]=eventClue(evidence[0]);
- const appearances=[...q.evidence,...witnesses,...(career.promotionReferences||[])].filter(m=>/^\d{4}(?:$|[-/.])/.test(String(m.date))&&!promotions([m.promotion]).some(p=>disputed.has(p))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const appearances=[...evidence,...witnesses,...corrected].filter(supported).filter(m=>/^\d{4}(?:$|[-/.])/.test(String(m.date))&&!promotions([m.promotion]).some(p=>disputed.has(p))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const earliest=appearances[0],year=Number(String(earliest?.date||'').slice(0,4));
- if(s.debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+s.debut+'.'};
+ const debut=review?.debut||s.debut;
+ if(debut)clues[0]={label:'Career debut',text:'I made my in-ring debut in '+debut+'.'};
  else if(Number.isInteger(career.debut)&&career.debut>=1800&&career.debut<=year)clues[0]={label:'Career debut',text:'My listed in-ring debut year is '+career.debut+'.'};
  else if(clues[0].label==='Match history'&&year>=1800&&year<=2100){
   clues[0]={label:'Match history',text:'I was already wrestling by '+year+'.'};
@@ -154,17 +189,28 @@ function apply(q,career={},witnesses=q.evidence){
  }else if(clues[2].label==='Match type'||clues[2].label==='Match stipulation'){
   clues[2]={label:'Match date',text:'One of my matches took place on '+q.evidence[0].date+'.'};
  }
+ // The last two clues describe one specific match. Keep the independent
+ // event history separate so it never implies a different opponent.
+ const events=(profile?.events||[]).filter(f=>!leaks(f.label)&&!normalize(clues[3].text).includes(normalize(f.label))).slice(0,3);
+ if(events.length){
+  clues[1].text+=' I also competed at '+events.map(f=>f.label).join(', ')+'.';
+  for(const f of events)refs.push({label:f.record[0],url:f.record[4]});
+ }
  for(const name of p){
-  const ref=[...(career.promotionReferences||[]),...witnesses].find(x=>promotions([x.promotion]).includes(name));
+  if(review&&reviewed.includes(name))continue;
+  const ref=review?null:[...corrected,...witnesses].find(x=>promotions([x.promotion]).includes(name));
+  const fact=verified.find(f=>promotions([f.label]).includes(name));
+  if(!ref?.url&&fact&&!refs.some(r=>r.url===fact.record[4]))refs.push({label:name+' · '+fact.record[0],url:fact.record[4]});
   if(ref?.url){const m=historicalEvent(ref);refs.push({label:m.promotion+' · '+m.event+' ('+m.date+')',url:m.url});}
  }
+ if(p.length){clues[1].promotions=p;clues[1].events=events.map(f=>f.label);}
  const unique=[...new Map(refs.map(r=>[r.url+'|'+r.label,r])).values()];
  return {...q,clues,evidence,...(unique.length?{references:unique}:{})};
 }
 // The fixed daily bank already contains reviewed alternative answers. Use
 // their distinct, uniquely owned source identities for positive trivia facts
 // only; never treat them as new graph edges or auto-merge arbitrary aliases.
-function enrichDaily(bank,graph,careers={},debutYears={},audit=[]){
+function enrichDaily(bank,graph,careers={},debutYears={},audit=[],lookupCareer){
  const owners=new Map();
  for(const name of graph.roster)for(const alias of [name,...(graph.aliases.get(name)||[])]){
   const key=normalize(alias);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(name);
@@ -184,9 +230,9 @@ function enrichDaily(bank,graph,careers={},debutYears={},audit=[]){
    if(Object.hasOwn(debutYears,name)&&Number.isInteger(debutYears[name]))years.add(debutYears[name]);
   }
   if(years.size===1)career.debut=[...years][0];
-  const updated=apply(q,career,[...witnesses]);
+  const updated=apply(q,career,[...witnesses],lookupCareer);
   audit.push({id:q.id,name:q.name,resolved:[...resolved],ambiguous,careerMetadata:[...resolved].filter(n=>Object.hasOwn(careers,n)),promotionClue:updated.clues[1].text});
   return updated;
  });
 }
-module.exports={promotions,special,eventClue,historicalEvent,apply,enrichDaily};
+module.exports={correctCard,wweEcw,isMajorPromotion:p=>order.has(p),promotions,special,eventClue,historicalEvent,apply,enrichDaily};
