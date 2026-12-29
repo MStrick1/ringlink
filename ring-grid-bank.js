@@ -60,7 +60,7 @@ function promotionAndSeries(m){
  const verified=joint?[]:branded.length?branded.filter(p=>raw.includes(p)):found.map(([p])=>p).filter(p=>raw.includes(p));
  return {promotions:[...new Set(verified)],series:found.filter(([p])=>verified.includes(p)).map(([,label])=>label)};
 }
-function buildBank(graph,careers={},archiveHash='',{boardLimit=100,catalog=require('./wrestler-careers.json')}={}){
+function buildBank(graph,careers={},archiveHash='',{boardLimit=120,catalog=require('./wrestler-careers.json')}={}){
  const owners=new Map();
  for(const name of graph.roster)for(const a of [name,...(graph.aliases.get(name)||[])]){
   const key=normalize(a);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(name);

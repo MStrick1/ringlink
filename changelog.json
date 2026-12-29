@@ -5,6 +5,18 @@
     "changes": [
       {
         "type": "Added",
+        "text": "Play 20 new RingLink Daily connections and 20 new Mystery Wrestler puzzles from January 5–24, 2027 UTC. Existing daily progress and dates outside the bonus run stay the same."
+      },
+      {
+        "type": "Added",
+        "text": "Before the Bell adds 100 moments, RingName adds 100 wrestlers, and Plot Twist adds 100 sourced turns and surprise returns."
+      },
+      {
+        "type": "Improved",
+        "text": "RingGrid adds 20 more solvable boards. Never Say Never adds 280 matchups in the current full archive and remembers which questions you’ve seen so replays draw fresh pairs."
+      },
+      {
+        "type": "Added",
         "text": "Play Before the Bell. Put five wrestling moments in order, score up to 10 points and check the dates and sources. The 230 moments include WCW, ECW, ROH, TNA, Japanese wrestling, lucha libre and GCW."
       },
       {

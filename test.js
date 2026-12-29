@@ -454,7 +454,7 @@ test('incorrectly merged wrestler report identifies existing combined profile an
 
 const PlotTwist=require('./plot-twist'),plotBank=require('./plot-twist-questions.json');
 test('Plot Twist uses reviewed questions, distinct choices and five unique rounds',()=>{
- assert.equal(PlotTwist.validate(plotBank).length,62);
+ assert.ok(PlotTwist.validate(plotBank).length>=162);
  const original=JSON.stringify(plotBank),s=PlotTwist.start(plotBank,()=>0.37);
  assert.equal(s.rounds.length,5);assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
  assert.ok(s.rounds.every(q=>q.choices.length===4&&new Set(q.choices).size===4&&q.choices.includes(q.answer)));
@@ -722,7 +722,7 @@ test('Mystery Wrestler Becky Lynch career clue rejects disputed AEW evidence and
 
 const RingName=require('./ringname'),ringNameQuestions=require('./ringname-questions.json'),{auditBank: auditRingName}=require('./ringname-audit');
 test('RingName reviewed questions exclude shared gimmicks, title markers and duplicate clue names',()=>{
- assert.ok(RingName.validate(ringNameQuestions).length>=160);
+ assert.ok(RingName.validate(ringNameQuestions).length>=260);
  const q=ringNameQuestions[0];
  assert.throws(()=>RingName.validate([{...q,clues:['Diesel',...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/Invalid/);
  assert.throws(()=>RingName.validate([{...q,clues:[q.name,...q.clues.slice(1)]},...ringNameQuestions.slice(1)]),/revealed answer/);
@@ -1145,7 +1145,7 @@ test('skipping a clue does not summon the mobile keyboard',()=>{
 
 const Bell=require('./before-the-bell'),bellBank=require('./before-the-bell-events.json');
 test('Before the Bell has a dated, sourced, unique bank',()=>{
- assert.ok(Bell.validate(bellBank).length>=230);
+ assert.ok(Bell.validate(bellBank).length>=330);
  const dates=bellBank.map(q=>q.date);
  assert.deepEqual(dates,dates.slice().sort()); // The coverage label uses the first and last events.
  const first=bellBank[0];
@@ -1194,4 +1194,36 @@ test('Before the Bell scores all 120 permutations and preserves picks in the rev
  assert.deepEqual(Bell.move(swap,1,0),sorted);
  assert.equal(Bell.share(null),null);
  assert.equal(Bell.share(Bell.finish(swap)),'RingLink · Before the Bell\n9/10 pairs in order\n3/5 exact placements');
+});
+
+test('January daily bonus is 20 distinct dates without changing saves or surrounding puzzles',()=>{
+ const bonusMystery=require('./mystery-wrestler-january-2027.json');
+ const bonus={start:Challenges.bonus.start,puzzles:bonusMystery};
+ const {reviewFor}=require('./promotion-reviews');
+ const oldWrestlers=new Set(mysteryDaily.map(q=>reviewFor(q).name));
+ const identities=bonusMystery.map(q=>reviewFor(q).name);
+ assert.equal(new Set(identities).size,20);
+ assert.ok(identities.every(n=>!oldWrestlers.has(n)));
+ MysteryWrestler.validate([...mysteryDaily,...bonusMystery]);
+ const key=pair=>pair.slice().sort().join('|');
+ const oldPairs=new Set(Challenges.schedule.map(key));
+ assert.equal(new Set(Challenges.bonus.pairs.map(key)).size,20);
+ assert.ok(Challenges.bonus.pairs.every(p=>!oldPairs.has(key(p))));
+ const g=build(require('./data.json'));
+ for(let i=-1;i<=20;i++){
+  const day=new Date(Date.parse(bonus.start)+i*86400000).toISOString().slice(0,10);
+  const c=Challenges.daily(day), m=MysteryWrestler.daily(mysteryDaily,day,day,bonus);
+  assert.equal(Challenges.key(c),'ringlink-daily-v1-'+day);
+  assert.equal(MysteryWrestler.key(m),'ringlink-mystery-v1-'+day);
+  if(i<0||i>=20){
+   assert.deepEqual(c.pair,Challenges.schedule[(c.number-1)%Challenges.schedule.length]);
+   assert.equal(m.puzzle,MysteryWrestler.daily(mysteryDaily,day,day).puzzle);
+  }else{
+   assert.deepEqual(c.pair,Challenges.bonus.pairs[i]);
+   assert.ok(Challenges.resolve(g,c.pair,require('./game-pairs').names),day+': '+c.pair);
+   assert.equal(m.puzzle,bonusMystery[i]);
+   assert.ok(MysteryWrestler.isCorrect(m.puzzle,m.puzzle.name));
+  }
+ }
+ assert.equal(MysteryWrestler.daily(mysteryDaily,bonus.start,'2027-01-04',bonus),null);
 });
