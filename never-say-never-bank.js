@@ -70,7 +70,7 @@ function buildBank(graph,groups,archiveHash){
  for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++)add(names[i],names[j]);
  // Stable selection spread across names, rather than alphabetical truncation.
  function hash(q){let h=2166136261;for(const c of JSON.stringify(q.pair))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
- const limit=286;
+ const limit=390;
  const select=qs=>qs.sort((a,b)=>Number(b.priority)-Number(a.priority)||hash(a)-hash(b)||JSON.stringify(a.pair).localeCompare(JSON.stringify(b.pair))).slice(0,limit).map(({priority,...q})=>q);
  const bank={version:1,archiveHash,rosterSize:graph.roster.length,questions:[...select(yes),...select(no)]};
  return validate(bank);
