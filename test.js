@@ -454,7 +454,7 @@ test('incorrectly merged wrestler report identifies existing combined profile an
 
 const PlotTwist=require('./plot-twist'),plotBank=require('./plot-twist-questions.json');
 test('Plot Twist uses reviewed questions, distinct choices and five unique rounds',()=>{
- assert.ok(PlotTwist.validate(plotBank).length>=20*5);
+ assert.ok(PlotTwist.validate(plotBank).length>=162);
  const original=JSON.stringify(plotBank),s=PlotTwist.start(plotBank,()=>0.37);
  assert.equal(s.rounds.length,5);assert.equal(new Set(s.rounds.map(q=>q.id)).size,5);
  assert.ok(s.rounds.every(q=>q.choices.length===4&&new Set(q.choices).size===4&&q.choices.includes(q.answer)));
