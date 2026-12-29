@@ -19,10 +19,13 @@ const watch=['Nick Jackson','Nicholas Jackson','Jeremy Buck','Nick Massie','Nich
 const candidates=new Set(watch.flatMap(name=>[graph.resolve(name),...graph.search(name,50)]).filter(Boolean));
 console.log('RingLink final graph wrestler coverage:',JSON.stringify({archive,source:original.meta?.source||'starter or custom',roster:graph.roster.length,engineSkipped:graph.skipped,profiles:[...candidates].map(name=>{const p=graph.profile(name);return {...p,opponents:graph.opponents(name).map(x=>x.name)};})},null,2));
 const {auditDaily,requireCoverage}=require('./release-audit');
+const Challenges=require('./challenges');
 const dailyCoverage=auditDaily(graph);
+const bonusCoverage=auditDaily(graph,Challenges.bonus.pairs);
+console.log('RingLink January connection audit:',JSON.stringify(bonusCoverage));
 console.log('RingLink daily challenge audit:',JSON.stringify({archive,roster:graph.roster.length,...dailyCoverage},null,2));
 if(dailyCoverage.unavailable.length)console.warn('Daily challenge coverage incomplete; review the audit before production release.');
-if(process.env.RINGLINK_REQUIRE_DAILY_COVERAGE==='1')requireCoverage(dailyCoverage);
+if(process.env.RINGLINK_REQUIRE_DAILY_COVERAGE==='1'){requireCoverage(dailyCoverage);requireCoverage(bonusCoverage);}
 const compact=Buffer.from(JSON.stringify(packed));
 const compressed=zlib.gzipSync(compact,{level:9});
 const hash=crypto.createHash('sha256').update(compact).digest('hex');
@@ -79,6 +82,9 @@ console.log('RingLink Mystery Wrestler daily career audit:',JSON.stringify(myste
 const MysteryWrestler=require('./mystery-wrestler');
 MysteryWrestler.validate(mysteryDaily);
 assert.equal(mysteryDaily.length,40,'Preserve the v1 daily schedule; do not reorder or append');
+const mysteryBonus=require('./mystery-wrestler-january-2027.json');
+assert.equal(mysteryBonus.length,Challenges.bonus.pairs.length,'Daily bonus games must cover the same dates');
+MysteryWrestler.validate([...mysteryDaily,...mysteryBonus]);
 const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('./game-pairs').names,{debutYears:original.meta?.mysteryDebutYears||{},careers:mysteryCareers,lookupCareer});
 // Every shipped puzzle should resolve to exactly one reviewed career.
 const {reviewFor}=require('./promotion-reviews');
@@ -87,7 +93,7 @@ const portraits=require('./mystery-portraits.json');
 const portraitDir=path.join(__dirname,'dist','portraits');
 fs.rmSync(portraitDir,{recursive:true,force:true});
 fs.mkdirSync(portraitDir,{recursive:true});
-for(const puzzle of [...mysteryDaily,...mysteryRandom]){
+for(const puzzle of [...mysteryDaily,...mysteryBonus,...mysteryRandom]){
  const review=reviewFor(puzzle);
  assert.ok(review,'Missing or ambiguous career review: '+puzzle.name);
  assert.ok(puzzle.references?.some(r=>r.url===review.sources[0].url),'Missing career citation: '+puzzle.name);
@@ -104,7 +110,7 @@ for(const puzzle of [...mysteryDaily,...mysteryRandom]){
  reviewedMysteries.add(review.name);
 }
 console.log('Reviewed Mystery Wrestler identities:',reviewedMysteries.size);
-const mysteryPage=page('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
+const mysteryPage=page('frontend/mystery-wrestler.html').replace('/*MYSTERY_CORE*/',()=>read('mystery-wrestler.js')).replace('/*MATCH_LINKS*/',()=>read('match-links.js')).replace('/*MYSTERY_DAILY*/',()=>safeJSON(mysteryDaily)).replace('/*MYSTERY_BONUS*/',()=>safeJSON({start:Challenges.bonus.start,puzzles:mysteryBonus})).replace('/*MYSTERY_RANDOM*/',()=>safeJSON(mysteryRandom));
 fs.writeFileSync(path.join(__dirname,'dist/mystery-wrestler.html'),mysteryPage);
 const ringNameBank=require('./ringname-questions.json');
 require('./ringname').validate(ringNameBank);
@@ -116,7 +122,7 @@ const gridPage=page('frontend/ring-grid.html').replace('/*RING_GRID_CORE*/',()=>
 fs.writeFileSync(path.join(__dirname,'dist/ring-grid.html'),gridPage);
 console.log('RingLink RingGrid bank:',JSON.stringify({boards:gridBank.boards.length,categories:gridBank.categories.length,roster:gridBank.roster.length,minimumChoices:gridBank.minimumChoices,bytes:gridJSON.length,gzipBytes:gridGzip.length}));
 if(process.env.RINGLINK_REQUIRE_DAILY_COVERAGE==='1'&&!gridBank.boards.length)throw Error('RingGrid needs at least one solvable board for production');
-console.log('RingLink Mystery Wrestler bank:',JSON.stringify({daily:mysteryDaily.length,random:mysteryRandom.length,epoch:MysteryWrestler.epoch,bytes:Buffer.byteLength(mysteryPage)}));
+console.log('RingLink Mystery Wrestler bank:',JSON.stringify({daily:mysteryDaily.length,bonus:mysteryBonus.length,random:mysteryRandom.length,epoch:MysteryWrestler.epoch,bytes:Buffer.byteLength(mysteryPage)}));
 console.log('RingLink Never Say Never bank:',JSON.stringify({documented:neverBank.questions.filter(q=>q.documented).length,undocumented:neverBank.questions.filter(q=>!q.documented).length,bytes:Buffer.byteLength(neverPage)}));
 fs.writeFileSync(path.join(__dirname,'dist/config.js'),'window.RINGLINK_API_BASE='+JSON.stringify(base)+';\n');
 console.log('RingLink archive:',JSON.stringify({records:original.matches.length,originalJSONBytes:Buffer.byteLength(JSON.stringify(original)),originalGzipBytes:zlib.gzipSync(Buffer.from(JSON.stringify(original)),{level:9}).length,compactJSONBytes:compact.length,downloadBytes:compressed.length,homepageBytes:Buffer.byteLength(html),hash},null,2));
