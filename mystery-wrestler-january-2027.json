@@ -1,0 +1,1101 @@
+[
+  {
+    "id": "jan27-eddieguerrero",
+    "name": "Eddie Guerrero",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "One of my WWE title wins came in 2004."
+      },
+      {
+        "label": "Context",
+        "text": "I earned the shot by winning a mini-Royal Rumble on SmackDown."
+      },
+      {
+        "label": "Detail",
+        "text": "A Frog Splash finished the match."
+      },
+      {
+        "label": "Match clue",
+        "text": "The title change happened in the main event of No Way Out."
+      },
+      {
+        "label": "Opponent",
+        "text": "I defeated Brock Lesnar for the WWE Championship."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "No Way Out 2004",
+        "date": "2004-02-15",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/nowayout/2004/mainevent",
+        "sides": [
+          [
+            "Eddie Guerrero"
+          ],
+          [
+            "Brock Lesnar"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · No Way Out 2004",
+        "url": "https://www.wwe.com/shows/nowayout/2004/mainevent"
+      },
+      {
+        "label": "Career history · Eddie Guerrero",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/eddie-guerrero"
+      }
+    ]
+  },
+  {
+    "id": "jan27-willownightingale",
+    "name": "Willow Nightingale",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I defended an AEW singles championship in Las Vegas in 2024."
+      },
+      {
+        "label": "Context",
+        "text": "Stokely Hathaway accompanied me."
+      },
+      {
+        "label": "Detail",
+        "text": "I nearly won the match with a Doctor Bomb."
+      },
+      {
+        "label": "Match clue",
+        "text": "The match was for the TBS title at Double or Nothing."
+      },
+      {
+        "label": "Opponent",
+        "text": "I entered as champion and lost to Mercedes Moné."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Double or Nothing 2024",
+        "date": "2024-05-26",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/double-or-nothing-2024-results",
+        "sides": [
+          [
+            "Willow Nightingale"
+          ],
+          [
+            "Mercedes Moné"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Double or Nothing 2024",
+        "url": "https://www.allelitewrestling.com/post/double-or-nothing-2024-results"
+      },
+      {
+        "label": "Career history · Willow Nightingale",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/willow-nightingale"
+      }
+    ]
+  },
+  {
+    "id": "jan27-kazuchikaokada",
+    "name": "Kazuchika Okada",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "One of my AEW title wins took place in Canada."
+      },
+      {
+        "label": "Context",
+        "text": "The show took place at the Coca-Cola Coliseum in Toronto."
+      },
+      {
+        "label": "Detail",
+        "text": "The title was AEW’s Continental Championship."
+      },
+      {
+        "label": "Match clue",
+        "text": "It happened on the March 20, 2024 episode of Dynamite."
+      },
+      {
+        "label": "Opponent",
+        "text": "I defeated Eddie Kingston for the championship."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Dynamite",
+        "date": "2024-03-20",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-and-rampage-results-for-march-20-2024",
+        "sides": [
+          [
+            "Kazuchika Okada"
+          ],
+          [
+            "Eddie Kingston"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Dynamite",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-and-rampage-results-for-march-20-2024"
+      },
+      {
+        "label": "Career history · Kazuchika Okada",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/kazuchika-okada"
+      }
+    ]
+  },
+  {
+    "id": "jan27-asuka",
+    "name": "Asuka",
+    "aliases": [
+      "Kana"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My first WWE match came on the NXT brand."
+      },
+      {
+        "label": "Context",
+        "text": "Emma interfered against me."
+      },
+      {
+        "label": "Detail",
+        "text": "I won the match by submission."
+      },
+      {
+        "label": "Match clue",
+        "text": "I wrestled at NXT TakeOver: Respect."
+      },
+      {
+        "label": "Opponent",
+        "text": "I defeated Dana Brooke in my debut."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "NXT TakeOver: Respect",
+        "date": "2015-10-07",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wwenxt/nxt-takeover-respect-2015-10-07/nxt-takeover-respect-results",
+        "sides": [
+          [
+            "Asuka"
+          ],
+          [
+            "Dana Brooke"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · NXT TakeOver: Respect",
+        "url": "https://www.wwe.com/shows/wwenxt/nxt-takeover-respect-2015-10-07/nxt-takeover-respect-results"
+      },
+      {
+        "label": "Career history · Asuka",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/asuka"
+      }
+    ]
+  },
+  {
+    "id": "jan27-kurtangle",
+    "name": "Kurt Angle",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I defended a world title at a WrestleMania in Seattle."
+      },
+      {
+        "label": "Context",
+        "text": "I was an Olympic gold medalist before wrestling in WWE."
+      },
+      {
+        "label": "Detail",
+        "text": "My title defense closed WrestleMania XIX."
+      },
+      {
+        "label": "Match clue",
+        "text": "My challenger was making his WrestleMania debut."
+      },
+      {
+        "label": "Opponent",
+        "text": "I lost the WWE Championship to Brock Lesnar."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania XIX",
+        "date": "2003-03-30",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/19/results",
+        "sides": [
+          [
+            "Kurt Angle"
+          ],
+          [
+            "Brock Lesnar"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania XIX",
+        "url": "https://www.wwe.com/shows/wrestlemania/19/results"
+      },
+      {
+        "label": "Career history · Kurt Angle",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/kurt-angle"
+      },
+      {
+        "label": "WWE match archive",
+        "url": "https://www.youtube.com/watch?v=XTTVyZFmwqU"
+      }
+    ]
+  },
+  {
+    "id": "jan27-gailkim",
+    "name": "Gail Kim",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I held gold in TNA’s Knockouts division."
+      },
+      {
+        "label": "Context",
+        "text": "One of my title defenses came in January 2008."
+      },
+      {
+        "label": "Detail",
+        "text": "I entered that match as the reigning Knockouts Champion."
+      },
+      {
+        "label": "Match clue",
+        "text": "The pay-per-view was Final Resolution."
+      },
+      {
+        "label": "Opponent",
+        "text": "I retained against the challenger Awesome Kong."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Final Resolution January 2008",
+        "date": "2008-01-06",
+        "promotion": "TNA",
+        "kind": "Singles",
+        "url": "https://www.youtube.com/watch?v=D_FJApJXyrM",
+        "sides": [
+          [
+            "Gail Kim"
+          ],
+          [
+            "Awesome Kong"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Final Resolution January 2008",
+        "url": "https://www.youtube.com/watch?v=D_FJApJXyrM"
+      },
+      {
+        "label": "Career history · Gail Kim",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/gail-kim"
+      }
+    ]
+  },
+  {
+    "id": "jan27-samoajoe",
+    "name": "Samoa Joe",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I wrestled at Wembley Stadium in 2023."
+      },
+      {
+        "label": "Context",
+        "text": "My bout opened the main card of All In."
+      },
+      {
+        "label": "Detail",
+        "text": "The champion called the belt the Real World Championship."
+      },
+      {
+        "label": "Match clue",
+        "text": "I was the challenger and lost the title match."
+      },
+      {
+        "label": "Opponent",
+        "text": "My opponent was CM Punk."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "All In London 2023",
+        "date": "2023-08-27",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-all-in-london-results",
+        "sides": [
+          [
+            "Samoa Joe"
+          ],
+          [
+            "CM Punk"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · All In London 2023",
+        "url": "https://www.allelitewrestling.com/post/aew-all-in-london-results"
+      },
+      {
+        "label": "Career history · Samoa Joe",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/samoa-joe"
+      }
+    ]
+  },
+  {
+    "id": "jan27-biancabelair",
+    "name": "Bianca Belair",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won my first WWE championship at WrestleMania."
+      },
+      {
+        "label": "Context",
+        "text": "It was also my WrestleMania debut."
+      },
+      {
+        "label": "Detail",
+        "text": "I ended Night One as the SmackDown Women’s Champion."
+      },
+      {
+        "label": "Match clue",
+        "text": "My match headlined the first night of WrestleMania 37."
+      },
+      {
+        "label": "Opponent",
+        "text": "I beat Sasha Banks after hitting the K.O.D."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 37 Night 1",
+        "date": "2021-04-10",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-37/sasha-banks-vs-bianca-belair-results",
+        "sides": [
+          [
+            "Bianca Belair"
+          ],
+          [
+            "Sasha Banks"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 37 Night 1",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-37/sasha-banks-vs-bianca-belair-results"
+      },
+      {
+        "label": "Career history · Bianca Belair",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/bianca-belair"
+      }
+    ]
+  },
+  {
+    "id": "jan27-diamonddallaspage",
+    "name": "Diamond Dallas Page",
+    "aliases": [
+      "DDP"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I was part of a major WCW rivalry in 1997."
+      },
+      {
+        "label": "Context",
+        "text": "My opponent had joined the nWo."
+      },
+      {
+        "label": "Detail",
+        "text": "I used the Diamond Cutter to win this match."
+      },
+      {
+        "label": "Match clue",
+        "text": "Our April clash was at Spring Stampede."
+      },
+      {
+        "label": "Opponent",
+        "text": "I beat Randy Savage in a No Disqualification match."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Spring Stampede 1997",
+        "date": "1997-04-06",
+        "promotion": "WCW",
+        "kind": "No Disqualification",
+        "url": "https://www.wwe.com/classics/classic-rivalries-macho-man",
+        "sides": [
+          [
+            "Diamond Dallas Page"
+          ],
+          [
+            "Randy Savage"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Spring Stampede 1997",
+        "url": "https://www.wwe.com/classics/classic-rivalries-macho-man"
+      },
+      {
+        "label": "Career history · Diamond Dallas Page",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/diamond-dallas-page"
+      }
+    ]
+  },
+  {
+    "id": "jan27-ajlee",
+    "name": "AJ Lee",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won one of my WWE singles titles in 2013."
+      },
+      {
+        "label": "Context",
+        "text": "The title was the Divas Championship."
+      },
+      {
+        "label": "Detail",
+        "text": "My winning hold was the Black Widow."
+      },
+      {
+        "label": "Match clue",
+        "text": "The title change happened at Payback."
+      },
+      {
+        "label": "Opponent",
+        "text": "I submitted Kaitlyn to take the title."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Payback 2013",
+        "date": "2013-06-16",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wwepayback/2013/kaitlyn-aj-lee",
+        "sides": [
+          [
+            "AJ Lee"
+          ],
+          [
+            "Kaitlyn"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Payback 2013",
+        "url": "https://www.wwe.com/shows/wwepayback/2013/kaitlyn-aj-lee"
+      },
+      {
+        "label": "Career history · AJ Lee",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/aj-lee"
+      }
+    ]
+  },
+  {
+    "id": "jan27-willospreay",
+    "name": "Will Ospreay",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I defended an AEW singles title in Tacoma."
+      },
+      {
+        "label": "Context",
+        "text": "My championship match was a three-way."
+      },
+      {
+        "label": "Detail",
+        "text": "The title at stake was the International Championship."
+      },
+      {
+        "label": "Match clue",
+        "text": "The match took place at WrestleDream 2024."
+      },
+      {
+        "label": "Opponent",
+        "text": "I lost the championship to Konosuke Takeshita in a match that also included Ricochet."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleDream 2024",
+        "date": "2024-10-12",
+        "promotion": "AEW",
+        "kind": "Three Way",
+        "url": "https://www.allelitewrestling.com/news/aew-wrestledream-2024-results",
+        "sides": [
+          [
+            "Will Ospreay"
+          ],
+          [
+            "Ricochet"
+          ],
+          [
+            "Konosuke Takeshita"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleDream 2024",
+        "url": "https://www.allelitewrestling.com/news/aew-wrestledream-2024-results"
+      },
+      {
+        "label": "Career history · Will Ospreay",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/will-ospreay"
+      }
+    ]
+  },
+  {
+    "id": "jan27-bullnakano",
+    "name": "Bull Nakano",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I began in All Japan Women’s Pro-Wrestling."
+      },
+      {
+        "label": "Context",
+        "text": "I held singles championships in Japan, Mexico and WWE."
+      },
+      {
+        "label": "Detail",
+        "text": "I challenged for the WWF Women’s Championship in 1994."
+      },
+      {
+        "label": "Match clue",
+        "text": "My title challenge was at SummerSlam."
+      },
+      {
+        "label": "Opponent",
+        "text": "I lost the match to defending champion Alundra Blayze."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "SummerSlam 1994",
+        "date": "1994-08-29",
+        "promotion": "WWF",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/summerslam/1994/results",
+        "sides": [
+          [
+            "Bull Nakano"
+          ],
+          [
+            "Alundra Blayze"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · SummerSlam 1994",
+        "url": "https://www.wwe.com/shows/summerslam/1994/results"
+      },
+      {
+        "label": "Career history · Bull Nakano",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/bull-nakano"
+      },
+      {
+        "label": "WWE Hall of Fame profile",
+        "url": "https://www.wwe.com/superstars/bull-nakano"
+      }
+    ]
+  },
+  {
+    "id": "jan27-shinsukenakamura",
+    "name": "Shinsuke Nakamura",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My NXT debut took place in Texas."
+      },
+      {
+        "label": "Context",
+        "text": "It was my first official NXT match."
+      },
+      {
+        "label": "Detail",
+        "text": "I finished it with a Kinshasa knee strike."
+      },
+      {
+        "label": "Match clue",
+        "text": "It happened at NXT TakeOver: Dallas in 2016."
+      },
+      {
+        "label": "Opponent",
+        "text": "I defeated Sami Zayn."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "NXT TakeOver: Dallas",
+        "date": "2016-04-01",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wwenxt/nxt-takeover-dallas-2016-04-01/article/sami-zayn-shinsuke-nakamura-results",
+        "sides": [
+          [
+            "Shinsuke Nakamura"
+          ],
+          [
+            "Sami Zayn"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · NXT TakeOver: Dallas",
+        "url": "https://www.wwe.com/shows/wwenxt/nxt-takeover-dallas-2016-04-01/article/sami-zayn-shinsuke-nakamura-results"
+      },
+      {
+        "label": "Career history · Shinsuke Nakamura",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/shinsuke-nakamura"
+      }
+    ]
+  },
+  {
+    "id": "jan27-awesomekong",
+    "name": "Awesome Kong",
+    "aliases": [
+      "Kharma"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won a singles championship on weekly television in 2008."
+      },
+      {
+        "label": "Context",
+        "text": "The show was TNA’s iMPACT!"
+      },
+      {
+        "label": "Detail",
+        "text": "The championship was the Knockouts title."
+      },
+      {
+        "label": "Match clue",
+        "text": "The title changed hands on the January 10 episode."
+      },
+      {
+        "label": "Opponent",
+        "text": "I defeated Gail Kim to win the championship."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "iMPACT!",
+        "date": "2008-01-10",
+        "promotion": "TNA",
+        "kind": "Singles",
+        "url": "https://www.youtube.com/watch?v=8lE3F1-ZtMg",
+        "sides": [
+          [
+            "Awesome Kong"
+          ],
+          [
+            "Gail Kim"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · iMPACT!",
+        "url": "https://www.youtube.com/watch?v=8lE3F1-ZtMg"
+      },
+      {
+        "label": "Career history · Awesome Kong",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/awesome-kong-kharma"
+      }
+    ]
+  },
+  {
+    "id": "jan27-mjf",
+    "name": "MJF",
+    "aliases": [
+      "Maxwell Jacob Friedman"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I headlined an AEW pay-per-view in 2023."
+      },
+      {
+        "label": "Context",
+        "text": "I entered that main event as the AEW World Champion."
+      },
+      {
+        "label": "Detail",
+        "text": "Earlier in the show I teamed with Samoa Joe."
+      },
+      {
+        "label": "Match clue",
+        "text": "I retained the world title at Full Gear."
+      },
+      {
+        "label": "Opponent",
+        "text": "I beat Jay White in the main event."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Full Gear 2023",
+        "date": "2023-11-18",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-full-gear-2023-results",
+        "sides": [
+          [
+            "MJF"
+          ],
+          [
+            "Jay White"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Full Gear 2023",
+        "url": "https://www.allelitewrestling.com/post/aew-full-gear-2023-results"
+      },
+      {
+        "label": "Career history · MJF",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/mjf"
+      }
+    ]
+  },
+  {
+    "id": "jan27-tonistorm",
+    "name": "Toni Storm",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won an AEW singles championship on pay-per-view in 2023."
+      },
+      {
+        "label": "Context",
+        "text": "A spotlight and old-Hollywood presentation were part of my entrance."
+      },
+      {
+        "label": "Detail",
+        "text": "I beat the reigning AEW Women’s World Champion."
+      },
+      {
+        "label": "Match clue",
+        "text": "The championship changed hands at Full Gear."
+      },
+      {
+        "label": "Opponent",
+        "text": "I took the title from Hikaru Shida."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Full Gear 2023",
+        "date": "2023-11-18",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-full-gear-2023-results",
+        "sides": [
+          [
+            "Toni Storm"
+          ],
+          [
+            "Hikaru Shida"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Full Gear 2023",
+        "url": "https://www.allelitewrestling.com/post/aew-full-gear-2023-results"
+      },
+      {
+        "label": "Career history · Toni Storm",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/toni-storm"
+      }
+    ]
+  },
+  {
+    "id": "jan27-minorusuzuki",
+    "name": "Minoru Suzuki",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I defended a Ring of Honor title on AEW television."
+      },
+      {
+        "label": "Context",
+        "text": "The belt was the ROH World Television Championship."
+      },
+      {
+        "label": "Detail",
+        "text": "My defense took place on an episode of Dynamite."
+      },
+      {
+        "label": "Match clue",
+        "text": "I was defending on April 13, 2022, and lost the belt."
+      },
+      {
+        "label": "Opponent",
+        "text": "Samoa Joe defeated me for the championship."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Dynamite",
+        "date": "2022-04-13",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-april-13-2022",
+        "sides": [
+          [
+            "Minoru Suzuki"
+          ],
+          [
+            "Samoa Joe"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Dynamite",
+        "url": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-april-13-2022"
+      },
+      {
+        "label": "Career history · Minoru Suzuki",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/minoru-suzuki"
+      }
+    ]
+  },
+  {
+    "id": "jan27-chyna",
+    "name": "Chyna",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "One of my title wins took place in Cleveland."
+      },
+      {
+        "label": "Context",
+        "text": "The belt was the WWF Intercontinental Championship."
+      },
+      {
+        "label": "Detail",
+        "text": "It changed hands at No Mercy in 1999."
+      },
+      {
+        "label": "Match clue",
+        "text": "The stipulation was billed as a Good Housekeeping Match."
+      },
+      {
+        "label": "Opponent",
+        "text": "I beat Jeff Jarrett for the title."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "No Mercy 1999",
+        "date": "1999-10-17",
+        "promotion": "WWF",
+        "kind": "Good Housekeeping",
+        "url": "https://www.wwe.com/shows/nomercy/1999",
+        "sides": [
+          [
+            "Chyna"
+          ],
+          [
+            "Jeff Jarrett"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · No Mercy 1999",
+        "url": "https://www.wwe.com/shows/nomercy/1999"
+      },
+      {
+        "label": "Career history · Chyna",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/chyna"
+      }
+    ]
+  },
+  {
+    "id": "jan27-eddiekingston",
+    "name": "Eddie Kingston",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won a tournament final on Long Island in 2023."
+      },
+      {
+        "label": "Context",
+        "text": "The event was AEW’s Worlds End."
+      },
+      {
+        "label": "Detail",
+        "text": "The final was for the Continental Classic."
+      },
+      {
+        "label": "Match clue",
+        "text": "My win completed the first edition of that tournament."
+      },
+      {
+        "label": "Opponent",
+        "text": "I defeated Jon Moxley in the tournament final."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Worlds End 2023",
+        "date": "2023-12-30",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-worlds-end-results",
+        "sides": [
+          [
+            "Eddie Kingston"
+          ],
+          [
+            "Jon Moxley"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Worlds End 2023",
+        "url": "https://www.allelitewrestling.com/news/aew-worlds-end-results"
+      },
+      {
+        "label": "Career history · Eddie Kingston",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/eddie-kingston"
+      }
+    ]
+  },
+  {
+    "id": "jan27-thunderrosa",
+    "name": "Thunder Rosa",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I arrived at a 2020 AEW pay-per-view as a champion from another promotion."
+      },
+      {
+        "label": "Context",
+        "text": "I held the NWA World Women’s Championship."
+      },
+      {
+        "label": "Detail",
+        "text": "I challenged for the AEW Women’s World Championship."
+      },
+      {
+        "label": "Match clue",
+        "text": "I was the challenger at All Out and lost."
+      },
+      {
+        "label": "Opponent",
+        "text": "Hikaru Shida defended the AEW title against me."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "All Out 2020",
+        "date": "2020-09-05",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/post/aew-all-out-2020-results",
+        "sides": [
+          [
+            "Thunder Rosa"
+          ],
+          [
+            "Hikaru Shida"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · All Out 2020",
+        "url": "https://www.allelitewrestling.com/post/aew-all-out-2020-results"
+      },
+      {
+        "label": "Career history · Thunder Rosa",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/thunder-rosa"
+      }
+    ]
+  }
+]
