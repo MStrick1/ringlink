@@ -6,10 +6,22 @@
     "source": "https://en.wikipedia.org/wiki/Starrcade_(1983)"
   },
   {
+    "date": "1984-07-23",
+    "title": "Wendi Richter takes the women’s championship from The Fabulous Moolah",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "1984-11-22",
     "title": "Joe Frazier stops Dusty Rhodes’ title fight with Ric Flair",
     "brand": "JCP",
     "source": "https://en.wikipedia.org/wiki/Starrcade_(1984)"
+  },
+  {
+    "date": "1985-02-18",
+    "title": "Leilani Kai ends Wendi Richter’s first women’s title reign",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "1985-03-31",
@@ -18,10 +30,22 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_I"
   },
   {
+    "date": "1985-11-25",
+    "title": "The Fabulous Moolah starts another WWF women’s championship reign",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "1985-11-28",
     "title": "Magnum T.A. and Tully Blanchard battle in an I Quit cage match",
     "brand": "JCP",
     "source": "https://en.wikipedia.org/wiki/Starrcade_(1985)"
+  },
+  {
+    "date": "1986-07-03",
+    "title": "Velvet McIntyre takes the women’s championship from Moolah",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "1986-11-27",
@@ -34,6 +58,12 @@
     "title": "Ricky Steamboat wins the Intercontinental title from Randy Savage",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_III"
+  },
+  {
+    "date": "1987-07-24",
+    "title": "Sherri Martel dethrones The Fabulous Moolah",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "1987-11-26",
@@ -52,6 +82,12 @@
     "title": "Sting takes Ric Flair to a time-limit draw at the first Clash",
     "brand": "JCP",
     "source": "https://en.wikipedia.org/wiki/Clash_of_the_Champions"
+  },
+  {
+    "date": "1988-10-07",
+    "title": "Rockin’ Robin ends Sherri Martel’s women’s title reign",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "1988-12-26",
@@ -192,6 +228,12 @@
     "source": "https://www.wwe.com/inside/news/archive/starsandstripes"
   },
   {
+    "date": "1993-12-13",
+    "title": "Alundra Blayze begins her first WWF women’s title reign",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "1993-12-27",
     "title": "Ric Flair puts his career on the line against Vader in Charlotte",
     "brand": "WCW",
@@ -246,6 +288,12 @@
     "source": "https://en.wikipedia.org/wiki/Big_Egg_Wrestling_Universe"
   },
   {
+    "date": "1994-11-27",
+    "title": "Bull Nakano takes the WWF women’s title from Alundra Blayze",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "1995-01-04",
     "title": "Shinya Hashimoto defends the IWGP title against Kensuke Sasaki at Battle 7",
     "brand": "NJPW",
@@ -256,6 +304,18 @@
     "title": "Dustin Rhodes and the Blacktop Bully fight on a moving truck",
     "brand": "WCW",
     "source": "https://en.wikipedia.org/wiki/Uncensored_(1995)"
+  },
+  {
+    "date": "1995-04-03",
+    "title": "Alundra Blayze regains the women’s title from Bull Nakano",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
+    "date": "1995-08-27",
+    "title": "Bertha Faye takes the women’s championship from Alundra Blayze",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "1995-09-04",
@@ -402,6 +462,12 @@
     "source": "https://en.wikipedia.org/wiki/Heat_Wave_(1998)"
   },
   {
+    "date": "1998-09-21",
+    "title": "Jacqueline begins her first WWF women’s championship reign",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "1998-10-25",
     "title": "Hogan gets his rematch with The Warrior at Halloween Havoc",
     "brand": "WCW",
@@ -444,6 +510,12 @@
     "source": "https://en.wikipedia.org/wiki/Spring_Stampede_(1999)"
   },
   {
+    "date": "1999-05-10",
+    "title": "Debra’s women’s title reign begins after Sable’s",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "1999-09-19",
     "title": "Mike Awesome captures the ECW title in a three-way with Taz and Tanaka",
     "brand": "ECW",
@@ -454,6 +526,12 @@
     "title": "Big Show wins his first WWF title in a triple threat",
     "brand": "WWF",
     "source": "https://en.wikipedia.org/wiki/Survivor_Series_(1999)"
+  },
+  {
+    "date": "1999-12-12",
+    "title": "The Kat ends Ivory’s second reign with the women’s title",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "1999-12-19",
@@ -474,6 +552,12 @@
     "source": "https://en.wikipedia.org/wiki/Royal_Rumble_(2000)"
   },
   {
+    "date": "2000-03-30",
+    "title": "Stephanie McMahon becomes WWF women’s champion",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "2000-04-22",
     "title": "Tommy Dreamer wins the ECW title and loses it to Justin Credible",
     "brand": "ECW",
@@ -490,6 +574,18 @@
     "title": "Booker T wins his first WCW world title against Jeff Jarrett",
     "brand": "WCW",
     "source": "https://en.wikipedia.org/wiki/Bash_at_the_Beach_(2000)"
+  },
+  {
+    "date": "2000-08-21",
+    "title": "Lita takes the women’s championship from Stephanie McMahon",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
+    "date": "2000-11-02",
+    "title": "Ivory wins the women’s championship from Lita",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "2000-11-05",
@@ -522,6 +618,12 @@
     "source": "https://en.wikipedia.org/wiki/Survivor_Series_(2001)"
   },
   {
+    "date": "2002-02-04",
+    "title": "Jazz ends Trish Stratus’ first women’s title reign",
+    "brand": "WWF",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "2002-03-17",
     "title": "Hulk Hogan shakes The Rock’s hand after their WrestleMania match",
     "brand": "WWF",
@@ -532,6 +634,12 @@
     "title": "Ken Shamrock wins the NWA world title at TNA’s first show",
     "brand": "TNA",
     "source": "https://en.wikipedia.org/wiki/List_of_NWA_World_Heavyweight_Champions"
+  },
+  {
+    "date": "2002-06-23",
+    "title": "Molly Holly takes the women’s championship from Trish Stratus",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "2002-07-22",
@@ -564,6 +672,12 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XIX"
   },
   {
+    "date": "2003-06-30",
+    "title": "Gail Kim starts her first WWE women’s championship reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "2003-08-20",
     "title": "Michael Shane wins the first Ultimate X match",
     "brand": "TNA",
@@ -576,10 +690,22 @@
     "source": "https://en.wikipedia.org/wiki/No_Way_Out_(2004)"
   },
   {
+    "date": "2004-02-23",
+    "title": "Victoria takes the women’s championship back from Molly Holly",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "2004-11-07",
     "title": "Jeff Hardy challenges Jeff Jarrett in a ladder match at Victory Road",
     "brand": "TNA",
     "source": "https://en.wikipedia.org/wiki/Victory_Road_(2004)"
+  },
+  {
+    "date": "2004-12-06",
+    "title": "Lita ends Trish Stratus’ reign with the women’s championship",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "2004-12-26",
@@ -636,10 +762,22 @@
     "source": "https://www.wwe.com/shows/snme/history/march182006/matches/2302440"
   },
   {
+    "date": "2006-04-02",
+    "title": "Mickie James ends Trish Stratus’ longest women’s title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "2006-06-11",
     "title": "Rob Van Dam cashes in against John Cena at the Hammerstein Ballroom",
     "brand": "ECW",
     "source": "https://en.wikipedia.org/wiki/ECW_One_Night_Stand_(2006)"
+  },
+  {
+    "date": "2006-09-17",
+    "title": "Trish Stratus wins the women’s title on the night of her farewell match",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "2006-11-19",
@@ -672,6 +810,12 @@
     "source": "https://en.wikipedia.org/wiki/Sacrifice_(2007)"
   },
   {
+    "date": "2007-06-24",
+    "title": "Candice Michelle ends Melina’s women’s title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
     "date": "2007-10-14",
     "title": "Gail Kim becomes the inaugural Knockouts champion",
     "brand": "TNA",
@@ -696,10 +840,28 @@
     "source": "https://en.wikipedia.org/wiki/Lockdown_(2008)"
   },
   {
+    "date": "2008-04-14",
+    "title": "Mickie James takes the women’s championship from Beth Phoenix",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
+    "date": "2008-07-20",
+    "title": "Michelle McCool becomes the inaugural Divas champion",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2008-09-14",
     "title": "Taylor Wilde beats Angelina Love to retain the Knockouts title in Canada",
     "brand": "TNA",
     "source": "https://en.wikipedia.org/wiki/No_Surrender_(2008)"
+  },
+  {
+    "date": "2008-12-26",
+    "title": "Maryse ends Michelle McCool’s inaugural Divas title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
   },
   {
     "date": "2008-12-27",
@@ -712,6 +874,12 @@
     "title": "Hiroshi Tanahashi takes the IWGP title from Keiji Muto",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_III"
+  },
+  {
+    "date": "2009-01-25",
+    "title": "Melina takes the women’s championship from Beth Phoenix",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
   },
   {
     "date": "2009-09-20",
@@ -744,16 +912,40 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XXVI"
   },
   {
+    "date": "2010-05-14",
+    "title": "Layla begins the final reign of the original WWE women’s title",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/wwe-womens-championship"
+  },
+  {
+    "date": "2010-06-20",
+    "title": "Alicia Fox begins her Divas championship reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2010-08-08",
     "title": "Rob Van Dam faces Sabu in the main event of Hardcore Justice",
     "brand": "TNA",
     "source": "https://en.wikipedia.org/wiki/Hardcore_Justice_(2010)"
   },
   {
+    "date": "2010-09-19",
+    "title": "Michelle McCool unifies the Divas and original women’s championships",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2010-10-10",
     "title": "Jeff Hardy joins Immortal at Bound for Glory",
     "brand": "TNA",
     "source": "https://www.pwtorch.com/artman2/publish/TNA_News_1/article_44420.shtml"
+  },
+  {
+    "date": "2010-11-21",
+    "title": "Natalya claims the Divas championship for the first time",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
   },
   {
     "date": "2010-12-18",
@@ -774,6 +966,12 @@
     "source": "https://en.wikipedia.org/wiki/Victory_Road_(2011)"
   },
   {
+    "date": "2011-06-20",
+    "title": "Kelly Kelly takes the Divas title from Brie Bella",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2011-06-26",
     "title": "Davey Richards beats Eddie Edwards for the ROH title",
     "brand": "ROH",
@@ -786,6 +984,12 @@
     "source": "https://en.wikipedia.org/wiki/Money_in_the_Bank_(2011)"
   },
   {
+    "date": "2011-10-02",
+    "title": "Beth Phoenix ends Kelly Kelly’s Divas title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2011-11-03",
     "title": "Bobby Roode uses a beer bottle to take the TNA title from James Storm",
     "brand": "TNA",
@@ -796,6 +1000,18 @@
     "title": "Kazuchika Okada stuns Tanahashi for his first IWGP title",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/The_New_Beginning_(2012)"
+  },
+  {
+    "date": "2012-04-23",
+    "title": "Nikki Bella ends Beth Phoenix’s run with the butterfly belt",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
+    "date": "2012-04-29",
+    "title": "Layla wins the Divas championship from Nikki Bella",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
   },
   {
     "date": "2012-07-08",
@@ -822,6 +1038,12 @@
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_7"
   },
   {
+    "date": "2013-01-14",
+    "title": "Kaitlyn’s Divas championship reign begins",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2013-03-10",
     "title": "Bully Ray reveals he leads Aces & Eights",
     "brand": "TNA",
@@ -832,6 +1054,18 @@
     "title": "John Cena avenges his WrestleMania loss to The Rock",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_29"
+  },
+  {
+    "date": "2013-06-16",
+    "title": "AJ Lee takes the Divas title from Kaitlyn",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
+    "date": "2013-07-24",
+    "title": "Paige defeats Emma to become the first NXT women’s champion",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
   },
   {
     "date": "2013-09-13",
@@ -864,10 +1098,22 @@
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XXX"
   },
   {
+    "date": "2014-04-07",
+    "title": "Paige wins the Divas title on her main-roster debut",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
+  },
+  {
     "date": "2014-05-03",
     "title": "AJ Styles wins the IWGP heavyweight championship from Okada",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Wrestling_Dontaku_2014"
+  },
+  {
+    "date": "2014-05-29",
+    "title": "Charlotte begins her first NXT women’s championship reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
   },
   {
     "date": "2014-06-02",
@@ -886,6 +1132,12 @@
     "title": "Atlantis wins Último Guerrero’s mask at Arena México",
     "brand": "CMLL",
     "source": "https://en.wikipedia.org/wiki/CMLL_81st_Anniversary_Show"
+  },
+  {
+    "date": "2014-09-21",
+    "title": "AJ Lee begins her third Divas title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
   },
   {
     "date": "2014-10-12",
@@ -912,6 +1164,12 @@
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_9"
   },
   {
+    "date": "2015-02-11",
+    "title": "Sasha Banks begins her NXT women’s championship reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2015-03-29",
     "title": "Seth Rollins cashes in during the WrestleMania main event",
     "brand": "WWE",
@@ -930,10 +1188,22 @@
     "source": "https://en.wikipedia.org/wiki/Triplemanía_XXIII"
   },
   {
+    "date": "2015-08-22",
+    "title": "Bayley dethrones Sasha Banks for the NXT women’s championship",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2015-09-18",
     "title": "Atlantis unmasks La Sombra in the CMLL anniversary main event",
     "brand": "CMLL",
     "source": "https://en.wikipedia.org/wiki/CMLL_82nd_Anniversary_Show"
+  },
+  {
+    "date": "2015-09-20",
+    "title": "Charlotte ends Nikki Bella’s record Divas title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/divas-championship"
   },
   {
     "date": "2016-01-04",
@@ -948,10 +1218,22 @@
     "source": "https://en.wikipedia.org/wiki/Royal_Rumble_(2016)"
   },
   {
+    "date": "2016-04-01",
+    "title": "Asuka starts her undefeated run as NXT women’s champion",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2016-05-30",
     "title": "AJ Styles and The Club attack John Cena on his return to Raw",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/raw/2016-05-30/article/aj-styles-confronted-john-cena"
+  },
+  {
+    "date": "2016-09-11",
+    "title": "Becky Lynch becomes the first SmackDown women’s champion",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2016-12-02",
@@ -960,10 +1242,22 @@
     "source": "https://en.wikipedia.org/wiki/Final_Battle_(2016)"
   },
   {
+    "date": "2016-12-04",
+    "title": "Alexa Bliss ends Becky Lynch’s inaugural SmackDown women’s title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2017-01-04",
     "title": "Kenny Omega challenges Okada in their first Tokyo Dome main event",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_11"
+  },
+  {
+    "date": "2017-02-12",
+    "title": "Naomi takes the SmackDown women’s title from Alexa Bliss",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2017-06-11",
@@ -978,6 +1272,12 @@
     "source": "https://en.wikipedia.org/wiki/Best_in_the_World_(2017)"
   },
   {
+    "date": "2017-08-20",
+    "title": "Natalya ends Naomi’s second SmackDown women’s title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2017-08-26",
     "title": "Dr. Wagner Jr. loses his mask to Psycho Clown",
     "brand": "AAA",
@@ -990,16 +1290,40 @@
     "source": "https://www.wwe.com/shows/hellinacell/2017/shane-mcmahon-kevin-owens-results"
   },
   {
+    "date": "2017-11-14",
+    "title": "Charlotte Flair takes the SmackDown women’s championship from Natalya",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
+    "date": "2017-11-18",
+    "title": "Ember Moon takes the vacant NXT women’s championship",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2018-01-04",
     "title": "Chris Jericho challenges Kenny Omega in Alpha vs. Omega",
     "brand": "NJPW",
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_12"
   },
   {
+    "date": "2018-04-07",
+    "title": "Shayna Baszler ends Ember Moon’s NXT women’s title reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2018-04-08",
     "title": "Shinsuke Nakamura hits AJ Styles with a low blow at WrestleMania",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/wrestlemania/wrestlemania-34/aj-styles-shinsuke-nakamura-results"
+  },
+  {
+    "date": "2018-04-10",
+    "title": "Carmella’s SmackDown women’s title reign begins",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2018-06-09",
@@ -1014,10 +1338,22 @@
     "source": "https://en.wikipedia.org/wiki/Slammiversary_XVI"
   },
   {
+    "date": "2018-08-18",
+    "title": "Kairi Sane takes the NXT women’s championship from Shayna Baszler",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2018-09-01",
     "title": "Cody Rhodes wins the NWA title from Nick Aldis at All In",
     "brand": "Independent",
     "source": "https://en.wikipedia.org/wiki/All_In_(2018)"
+  },
+  {
+    "date": "2018-09-16",
+    "title": "Becky Lynch takes the SmackDown women’s title from Charlotte Flair",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2018-10-22",
@@ -1038,6 +1374,12 @@
     "source": "https://en.wikipedia.org/wiki/Final_Battle_(2018)"
   },
   {
+    "date": "2018-12-16",
+    "title": "Asuka wins her first championship on WWE’s main roster",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2019-01-04",
     "title": "Tanahashi takes the IWGP heavyweight title from Kenny Omega",
     "brand": "NJPW",
@@ -1054,6 +1396,12 @@
     "title": "Becky Lynch wins the first women’s WrestleMania main event",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_35"
+  },
+  {
+    "date": "2019-05-19",
+    "title": "Bayley ends Charlotte Flair’s one-night SmackDown title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2019-05-25",
@@ -1086,6 +1434,18 @@
     "source": "https://www.wwe.com/shows/raw/2019-09-02/article/bayley-attacked-becky-lynch"
   },
   {
+    "date": "2019-10-02",
+    "title": "Riho beats Nyla Rose to become AEW’s first women’s world champion",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
+    "date": "2019-10-11",
+    "title": "Bayley begins her year-long SmackDown women’s title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2019-10-23",
     "title": "Finn Bálor attacks Johnny Gargano on NXT",
     "brand": "WWE",
@@ -1102,6 +1462,12 @@
     "title": "Dakota Kai attacks Tegan Nox during the first women’s WarGames",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/wwenxt/2019-11-27/article/dakota-kai-preview"
+  },
+  {
+    "date": "2019-12-18",
+    "title": "Rhea Ripley ends Shayna Baszler’s second NXT women’s title reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
   },
   {
     "date": "2020-01-05",
@@ -1122,6 +1488,36 @@
     "source": "https://www.wwe.com/shows/raw/wwe-raw-jan-27-2020/article/randy-orton-attacked-edge"
   },
   {
+    "date": "2020-02-12",
+    "title": "Nyla Rose takes the AEW women’s world title from Riho",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
+    "date": "2020-04-05",
+    "title": "Charlotte Flair wins her second NXT women’s championship",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2020-05-23",
+    "title": "Hikaru Shida takes the AEW women’s championship from Nyla Rose",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
+    "date": "2020-06-07",
+    "title": "Io Shirai begins her NXT women’s championship reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2020-10-25",
+    "title": "Sasha Banks ends Bayley’s 379-day SmackDown title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2020-12-02",
     "title": "Kenny Omega wins his first AEW world title with help from Don Callis",
     "brand": "AEW",
@@ -1140,16 +1536,40 @@
     "source": "https://en.wikipedia.org/wiki/Stardom_All_Star_Dream_Cinderella"
   },
   {
+    "date": "2021-04-07",
+    "title": "Raquel González ends Io Shirai’s NXT women’s title reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2021-04-10",
+    "title": "Bianca Belair takes the SmackDown women’s title from Sasha Banks",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2021-04-25",
     "title": "Kenny Omega beats Rich Swann in a title-for-title match",
     "brand": "Impact",
     "source": "https://en.wikipedia.org/wiki/Impact_Wrestling_Rebellion_(2021)"
   },
   {
+    "date": "2021-05-30",
+    "title": "Britt Baker ends Hikaru Shida’s year-long title reign",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
     "date": "2021-08-14",
     "title": "Kenny Omega defends the AAA Mega Championship against Andrade",
     "brand": "AAA",
     "source": "https://en.wikipedia.org/wiki/Triplemanía_XXIX"
+  },
+  {
+    "date": "2021-08-21",
+    "title": "Becky Lynch returns and leaves with Bianca Belair’s championship",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2021-09-04",
@@ -1164,6 +1584,12 @@
     "source": "https://en.wikipedia.org/wiki/Bound_for_Glory_(2021)"
   },
   {
+    "date": "2021-10-26",
+    "title": "Mandy Rose takes the NXT women’s title from Raquel González",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2021-11-13",
     "title": "Hangman Page beats Kenny Omega for the AEW world title",
     "brand": "AEW",
@@ -1174,6 +1600,12 @@
     "title": "Jonathan Gresham beats Jay Lethal for the original ROH world title belt",
     "brand": "ROH",
     "source": "https://en.wikipedia.org/wiki/Final_Battle_(2021)"
+  },
+  {
+    "date": "2022-01-05",
+    "title": "Jade Cargill beats Ruby Soho to become the first TBS champion",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/tbs-championship-history"
   },
   {
     "date": "2022-01-23",
@@ -1188,6 +1620,12 @@
     "source": "https://www.allelitewrestling.com/post/aew-revolution-2022-results"
   },
   {
+    "date": "2022-03-16",
+    "title": "Thunder Rosa dethrones Britt Baker in a steel cage",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
     "date": "2022-04-01",
     "title": "FTR and the Briscoes meet for the first time at Supercard of Honor",
     "brand": "ROH",
@@ -1198,6 +1636,12 @@
     "title": "Rhea Ripley attacks Liv Morgan after their tag title loss",
     "brand": "WWE",
     "source": "https://www.wwe.com/videos/rhea-ripley-attacks-liv-morgan-after-title-match-loss-to-sasha-banks-naomi-raw-april-18-2022"
+  },
+  {
+    "date": "2022-05-08",
+    "title": "Ronda Rousey takes the SmackDown women’s title from Charlotte Flair",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2022-06-15",
@@ -1212,6 +1656,12 @@
     "source": "https://en.wikipedia.org/wiki/Forbidden_Door_(2022)"
   },
   {
+    "date": "2022-07-02",
+    "title": "Liv Morgan wins her first SmackDown women’s championship",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2022-07-31",
     "title": "Ric Flair teams with Andrade against Jeff Jarrett and Jay Lethal in Nashville",
     "brand": "JCP",
@@ -1224,10 +1674,22 @@
     "source": "https://www.wwe.com/shows/clash-at-the-castle/2022/edge-rey-mysterio-vs-the-judgment-day-results"
   },
   {
+    "date": "2022-09-04",
+    "title": "Toni Storm wins the interim AEW women’s world title at All Out",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
     "date": "2022-11-05",
     "title": "Lashley puts Lesnar back in the Hurt Lock after their Crown Jewel match",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/wwe-crown-jewel/2022/brock-lesnar-vs-bobby-lashley-results"
+  },
+  {
+    "date": "2022-11-19",
+    "title": "Jamie Hayter defeats Toni Storm at Full Gear for the women’s title",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
   },
   {
     "date": "2022-11-20",
@@ -1240,6 +1702,18 @@
     "title": "Athena takes the ROH women’s title from Mercedes Martinez",
     "brand": "ROH",
     "source": "https://en.wikipedia.org/wiki/Final_Battle_(2022)"
+  },
+  {
+    "date": "2022-12-13",
+    "title": "Roxanne Perez ends Mandy Rose’s year-plus championship reign",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2022-12-30",
+    "title": "Charlotte Flair ends Ronda Rousey’s second SmackDown title reign",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2023-01-13",
@@ -1260,10 +1734,22 @@
     "source": "https://en.wikipedia.org/wiki/Keiji_Muto_Grand_Final_Pro-Wrestling_%22Last%22_Love"
   },
   {
+    "date": "2023-04-01",
+    "title": "Rhea Ripley takes the SmackDown women’s title from Charlotte Flair",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
     "date": "2023-04-23",
     "title": "Tam Nakano defeats Giulia for the World of Stardom title",
     "brand": "Stardom",
     "source": "https://en.wikipedia.org/wiki/Stardom_All_Star_Grand_Queendom"
+  },
+  {
+    "date": "2023-05-28",
+    "title": "Tiffany Stratton becomes NXT women’s champion",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
   },
   {
     "date": "2023-06-16",
@@ -1278,10 +1764,40 @@
     "source": "https://www.fightful.com/wrestling/jack-perry-turns-hook-after-losing-sanada-aew-x-njpw-forbidden-door/"
   },
   {
+    "date": "2023-08-02",
+    "title": "Hikaru Shida regains the women’s world title on Dynamite’s 200th episode",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
     "date": "2023-08-27",
     "title": "MJF defends the AEW title against Adam Cole at Wembley",
     "brand": "AEW",
     "source": "https://en.wikipedia.org/wiki/All_In_(2023)"
+  },
+  {
+    "date": "2023-09-12",
+    "title": "Becky Lynch adds the NXT women’s title to her résumé",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2023-10-10",
+    "title": "Hikaru Shida beats Saraya to become AEW’s first three-time women’s world champion",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
+    "date": "2023-10-24",
+    "title": "Lyra Valkyria takes NXT gold from Becky Lynch",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2023-11-18",
+    "title": "Julia Hart beats Kris Statlander and Skye Blue for the TBS title",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/tbs-championship-history"
   },
   {
     "date": "2023-12-15",
@@ -1320,10 +1836,28 @@
     "source": "https://www.allelitewrestling.com/post/aew-dynamite-results-for-april-3-2024"
   },
   {
+    "date": "2024-04-06",
+    "title": "Roxanne Perez wins her second NXT women’s title",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2024-04-07",
     "title": "Cody Rhodes finishes the story by beating Roman Reigns",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_XL"
+  },
+  {
+    "date": "2024-04-21",
+    "title": "Willow Nightingale wins the TBS title from Julia Hart at Dynasty",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/tbs-championship-history"
+  },
+  {
+    "date": "2024-05-25",
+    "title": "Liv Morgan takes the Women’s World Championship from Becky Lynch",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
   },
   {
     "date": "2024-05-26",
@@ -1368,15 +1902,81 @@
     "source": "https://en.wikipedia.org/wiki/Wrestle_Kingdom_19"
   },
   {
+    "date": "2025-01-06",
+    "title": "Rhea Ripley takes the Women’s World Championship back from Liv Morgan",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
+    "date": "2025-01-07",
+    "title": "Giulia dethrones Roxanne Perez for the NXT women’s title",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2025-02-15",
+    "title": "Toni Storm takes the women’s world title back from Mariah May",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
     "date": "2025-03-01",
     "title": "John Cena turns on Cody Rhodes at Elimination Chamber",
     "brand": "WWE",
     "source": "https://www.wwe.com/shows/eliminationchamber/2025/results"
   },
   {
+    "date": "2025-03-03",
+    "title": "IYO SKY wins the Women’s World Championship from Rhea Ripley",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
+    "date": "2025-03-11",
+    "title": "Stephanie Vaquer’s NXT women’s title reign begins",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
     "date": "2025-04-20",
     "title": "John Cena defeats Cody Rhodes for his 17th world title",
     "brand": "WWE",
     "source": "https://en.wikipedia.org/wiki/WrestleMania_41"
+  },
+  {
+    "date": "2025-05-27",
+    "title": "Jacy Jayne ends Stephanie Vaquer’s NXT women’s title run",
+    "brand": "NXT",
+    "source": "https://www.wwe.com/titlehistory/nxt-womens-championship"
+  },
+  {
+    "date": "2025-07-12",
+    "title": "Hangman Adam Page takes the AEW world title from Jon Moxley in Texas",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-world-championship-history"
+  },
+  {
+    "date": "2025-07-13",
+    "title": "Naomi’s first Women’s World Championship reign begins",
+    "brand": "WWE",
+    "source": "https://www.wwe.com/titlehistory/smackdown-womens-championship"
+  },
+  {
+    "date": "2025-09-20",
+    "title": "Kris Statlander begins her first AEW women’s world title reign",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+  },
+  {
+    "date": "2025-12-31",
+    "title": "Willow Nightingale takes the TBS title back from Mercedes Moné",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/tbs-championship-history"
+  },
+  {
+    "date": "2026-02-11",
+    "title": "Thekla takes the AEW women’s world title from Kris Statlander",
+    "brand": "AEW",
+    "source": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
   }
 ]
