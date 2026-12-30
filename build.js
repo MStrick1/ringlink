@@ -22,7 +22,7 @@ const {auditDaily,requireCoverage}=require('./release-audit');
 const Challenges=require('./challenges');
 const dailyCoverage=auditDaily(graph);
 const bonusCoverage=auditDaily(graph,Challenges.bonus.pairs);
-console.log('RingLink January connection audit:',JSON.stringify(bonusCoverage));
+console.log('RingLink bonus connection audit:',JSON.stringify(bonusCoverage));
 console.log('RingLink daily challenge audit:',JSON.stringify({archive,roster:graph.roster.length,...dailyCoverage},null,2));
 if(dailyCoverage.unavailable.length)console.warn('Daily challenge coverage incomplete; review the audit before production release.');
 if(process.env.RINGLINK_REQUIRE_DAILY_COVERAGE==='1'){requireCoverage(dailyCoverage);requireCoverage(bonusCoverage);}
@@ -82,7 +82,10 @@ console.log('RingLink Mystery Wrestler daily career audit:',JSON.stringify(myste
 const MysteryWrestler=require('./mystery-wrestler');
 MysteryWrestler.validate(mysteryDaily);
 assert.equal(mysteryDaily.length,40,'Preserve the v1 daily schedule; do not reorder or append');
-const mysteryBonus=require('./mystery-wrestler-january-2027.json');
+const mysteryBonus=[
+ ...require('./mystery-wrestler-january-2027.json'),
+ ...require('./mystery-wrestler-winter-2027.json')
+];
 assert.equal(mysteryBonus.length,Challenges.bonus.pairs.length,'Daily bonus games must cover the same dates');
 MysteryWrestler.validate([...mysteryDaily,...mysteryBonus]);
 const mysteryRandom=require('./mystery-wrestler-bank').buildBank(graph,require('./game-pairs').names,{debutYears:original.meta?.mysteryDebutYears||{},careers:mysteryCareers,lookupCareer});

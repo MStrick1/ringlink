@@ -68,9 +68,9 @@ Daily #001 starts December 3, 2026 UTC. The immutable v1 schedule contains 156 d
 
 Sharing uses the current site's origin; development links remain on development. Daily links contain their date; custom links contain two endpoints, never a solution. Result text includes matchup, outcome, moves, archive best, hints and link, without intermediate wrestlers. Clipboard fallback displays selectable text. No server, scheduled deployment, archive format change or new environment variables.
 
-### January 2027 bonus run
+### January–February 2027 daily run
 
-Daily RingLink and Mystery Wrestler use a separate block of twenty new puzzles from January 5 through January 24, 2027 (UTC). The original cycles resume on their original dates outside the bonus window. Daily numbers, save keys and dated links outside the bonus window are unchanged. The build audits both Connection schedules, and strict release mode refuses an archive with missing routes. The bonus Mystery Wrestler clues are fixed, with event links shown after play. The other games still deal from their own banks, not from the calendar.
+RingLink Daily and Mystery Wrestler each have 40 bonus puzzles: January 5–24 and January 25–February 13, 2027 (UTC). The two Mystery Wrestler files are concatenated in that order in the build. Keep each date paired with the same index in the connection bonus; never append to the underlying v1 cycles. The original cycles resume on their original dates outside the bonus window. Daily numbers, save keys and dated links outside the bonus window are unchanged. The build audits both Connection schedules, and strict release mode refuses an archive with missing routes. The bonus Mystery Wrestler clues are fixed, with event links shown after play. The other games still deal from their own banks, not from the calendar.
 
 ### Chain result motif
 

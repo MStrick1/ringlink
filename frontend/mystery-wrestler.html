@@ -31,7 +31,7 @@
 <script>/*MYSTERY_CORE*/</script><script>/*MATCH_LINKS*/</script><script>const DAILY=/*MYSTERY_DAILY*/;const BONUS=/*MYSTERY_BONUS*/;const RANDOM=/*MYSTERY_RANDOM*/;</script><script>
 const M=MysteryWrestler,$=id=>document.getElementById(id);let state=null,lastRandom=null,randomState=null;
 function storage(){try{return localStorage;}catch(e){return null;}}
-const guesses=new Set([...DAILY,...RANDOM].flatMap(q=>[q.name,...q.aliases]));
+const guesses=new Set([...DAILY,...BONUS.puzzles,...RANDOM].flatMap(q=>[q.name,...q.aliases]));
 for(const n of [...guesses].sort((a,b)=>a.localeCompare(b))){const o=document.createElement('option');o.value=n;$('wrestlerNames').append(o);}
 function setMode(mode){
  $('dailyMode').setAttribute('aria-pressed',String(mode==='daily'));$('randomMode').setAttribute('aria-pressed',String(mode==='random'));
