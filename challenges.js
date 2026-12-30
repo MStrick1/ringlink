@@ -3,7 +3,50 @@ const Challenges=(()=>{
  const epoch='2026-12-03',version='v1',DAY=86400000;
  const schedule=[["Nick Wayne","Adam Copeland"],["Swerve Strickland","Shawn Michaels"],["Claudio Castagnoli","Shelton Benjamin"],["CM Punk","Matt Jackson"],["Nick Jackson","Chris Jericho"],["Shawn Michaels","Nick Wayne"],["Adam Copeland","Jack Perry"],["Austin Theory","Hulk Hogan"],["Lita","Trish Stratus"],["Nick Wayne","Claudio Castagnoli"],["Jake Roberts","Adam Copeland"],["Kenny Omega","Jack Perry"],["Darby Allin","Sting"],["Nick Wayne","CM Punk"],["Adam Copeland","The Undertaker"],["Claudio Castagnoli","Jack Perry"],["IYO SKY","Bayley"],["Bobby Lashley","Shelton Benjamin"],["Adam Copeland","Matt Jackson"],["Jack Perry","CM Punk"],["Shawn Michaels","Claudio Castagnoli"],["Swerve Strickland","Bobby Lashley"],["Chris Jericho","The Undertaker"],["Adam Copeland","CM Punk"],["Jack Perry","Shelton Benjamin"],["Sid Justice","AJ Styles"],["The Undertaker","Bobby Lashley"],["Triple H","Adam Copeland"],["Chris Jericho","Hangman Adam Page"],["Hulk Hogan","AJ Styles"],["Matt Jackson","Nick Wayne"],["Kenny Omega","Shelton Benjamin"],["Bobby Lashley","Adam Copeland"],["Ric Flair","CM Punk"],["Hangman Adam Page","Nick Wayne"],["Kenny Omega","Chris Jericho"],["Bobby Lashley","Shawn Michaels"],["Austin Theory","The Rock"],["Randy Savage","Triple H"],["Darby Allin","Kenny Omega"],["Jack Perry","Shawn Michaels"],["The Undertaker","Ric Flair"],["The Rock","Sid Justice"],["Matt Jackson","Nick Jackson"],["Randy Savage","Shawn Michaels"],["The Undertaker","CM Punk"],["Jack Perry","Sting"],["Sid Justice","John Cena"],["Darby Allin","Shawn Michaels"],["Randy Savage","The Undertaker"],["Sting","Chris Jericho"],["Jack Perry","Bobby Lashley"],["Swerve Strickland","Hangman Adam Page"],["Randy Savage","CM Punk"],["Nick Wayne","Chris Jericho"],["Bobby Lashley","Sting"],["Shelton Benjamin","Ric Flair"],["CM Punk","Triple H"],["Nick Wayne","Kenny Omega"],["Swerve Strickland","Sting"],["Bobby Lashley","Ric Flair"],["Christian Cage","CM Punk"],["Shawn Michaels","Triple H"],["Sting","Kenny Omega"],["Bobby Lashley","Matt Jackson"],["Chris Jericho","Ric Flair"],["Claudio Castagnoli","Christian Cage"],["Sting","Shelton Benjamin"],["Jack Perry","Nick Wayne"],["CM Punk","Jake Roberts"],["Christian Cage","Kenny Omega"],["Shelton Benjamin","The Undertaker"],["Jey Uso","Jimmy Uso"],["Becky Lynch","Trish Stratus"],["Swerve Strickland","Kenny Omega"],["Chris Jericho","Bobby Lashley"],["Shelton Benjamin","Darby Allin"],["Sting","Hangman Adam Page"],["The Rock","AJ Styles"],["Christian Cage","Shawn Michaels"],["Darby Allin","Bobby Lashley"],["Claudio Castagnoli","Matt Jackson"],["Nick Jackson","Swerve Strickland"],["CM Punk","Shawn Michaels"],["Hangman Adam Page","Bobby Lashley"],["Adam Copeland","Claudio Castagnoli"],["Austin Theory","Sid Justice"],["The Undertaker","Christian Cage"],["Nick Jackson","Bobby Lashley"],["Claudio Castagnoli","Hangman Adam Page"],["Matt Jackson","Swerve Strickland"],["Sting","Christian Cage"],["Nick Jackson","Shelton Benjamin"],["Jack Perry","Hangman Adam Page"],["CM Punk","Swerve Strickland"],["Nick Wayne","Christian Cage"],["Becky Lynch","Lita"],["Hangman Adam Page","Kenny Omega"],["Nick Jackson","CM Punk"],["Christian Cage","Ric Flair"],["Jack Perry","Chris Jericho"],["Shelton Benjamin","Matt Jackson"],["Nick Jackson","Shawn Michaels"],["Christian Cage","Jake Roberts"],["Bobby Lashley","Kenny Omega"],["Swerve Strickland","Claudio Castagnoli"],["Shelton Benjamin","Adam Copeland"],["Ric Flair","Jake Roberts"],["Hangman Adam Page","Darby Allin"],["Jack Perry","Swerve Strickland"],["Christian Cage","Adam Copeland"],["Jake Roberts","Shawn Michaels"],["Austin Theory","AJ Styles"],["Swerve Strickland","Shelton Benjamin"],["Ric Flair","Adam Copeland"],["Darby Allin","The Undertaker"],["Nick Wayne","Nick Jackson"],["Chris Jericho","Triple H"],["Shawn Michaels","Adam Copeland"],["Christian Cage","Swerve Strickland"],["Nick Wayne","Sting"],["Randy Savage","Chris Jericho"],["Darby Allin","Adam Copeland"],["Shawn Michaels","Matt Jackson"],["Hangman Adam Page","Shelton Benjamin"],["Triple H","Jake Roberts"],["Randy Savage","Christian Cage"],["Darby Allin","CM Punk"],["Shawn Michaels","Shelton Benjamin"],["Chris Jericho","Jake Roberts"],["Jack Perry","Nick Jackson"],["CM Punk","Claudio Castagnoli"],["Christian Cage","Hangman Adam Page"],["John Cena","Hulk Hogan"],["Matt Jackson","Jack Perry"],["Claudio Castagnoli","Nick Jackson"],["Bobby Lashley","CM Punk"],["Darby Allin","Chris Jericho"],["Matt Jackson","Christian Cage"],["Claudio Castagnoli","Kenny Omega"],["Adam Copeland","Nick Jackson"],["Shelton Benjamin","CM Punk"],["Swerve Strickland","Chris Jericho"],["Claudio Castagnoli","Sting"],["Triple H","Christian Cage"],["Randy Savage","Adam Copeland"],["Shelton Benjamin","Chris Jericho"],["Claudio Castagnoli","Bobby Lashley"],["Nick Jackson","Christian Cage"],["Swerve Strickland","Adam Copeland"],["Matt Jackson","Chris Jericho"],["Ric Flair","Triple H"],["Christian Cage","Jack Perry"],["Jake Roberts","Randy Savage"],["Chris Jericho","Claudio Castagnoli"],["Darby Allin","Ric Flair"]];
  // A bounded bonus block: leave the base cycle and existing saves intact.
- const bonus={start:"2027-01-05",pairs:[["AR Fox","The Undertaker"],["Dakota Kai","IYO SKY"],["Ricky Starks","Shelton Benjamin"],["Kevin Knight","Ric Flair"],["Bayley","Lita"],["Brody King","Bobby Lashley"],["Big Bill","Jake Roberts"],["Trish Stratus","Dakota Kai"],["Sami Zayn","Jimmy Uso"],["AR Fox","Randy Savage"],["Becky Lynch","IYO SKY"],["Brody King","Chris Jericho"],["Ricky Starks","Ric Flair"],["Dakota Kai","Lita"],["Big Bill","Nick Wayne"],["Kevin Owens","Jey Uso"],["Brody King","Mike Bailey"],["Trish Stratus","IYO SKY"],["Ricky Starks","Kenny Omega"],["AR Fox","Kevin Knight"]]};
+ const bonus={start:"2027-01-05",pairs:[
+  // January 5–24. Entries are positional; only append to the end.
+  ["AR Fox","The Undertaker"],
+  ["Dakota Kai","IYO SKY"],
+  ["Ricky Starks","Shelton Benjamin"],
+  ["Kevin Knight","Ric Flair"],
+  ["Bayley","Lita"],
+  ["Brody King","Bobby Lashley"],
+  ["Big Bill","Jake Roberts"],
+  ["Trish Stratus","Dakota Kai"],
+  ["Sami Zayn","Jimmy Uso"],
+  ["AR Fox","Randy Savage"],
+  ["Becky Lynch","IYO SKY"],
+  ["Brody King","Chris Jericho"],
+  ["Ricky Starks","Ric Flair"],
+  ["Dakota Kai","Lita"],
+  ["Big Bill","Nick Wayne"],
+  ["Kevin Owens","Jey Uso"],
+  ["Brody King","Mike Bailey"],
+  ["Trish Stratus","IYO SKY"],
+  ["Ricky Starks","Kenny Omega"],
+  ["AR Fox","Kevin Knight"],
+  // January 25–February 13 (UTC).
+  ["Sting","Adam Copeland"],
+  ["Darby Allin","Randy Savage"],
+  ["The Undertaker","Mike Bailey"],
+  ["Ricky Starks","Christian Cage"],
+  ["Bobby Lashley","AR Fox"],
+  ["Jake Roberts","Nick Wayne"],
+  ["Hangman Adam Page","Shawn Michaels"],
+  ["Kenny Omega","CM Punk"],
+  ["Kevin Knight","Triple H"],
+  ["Big Bill","Shelton Benjamin"],
+  ["Jack Perry","The Undertaker"],
+  ["Ric Flair","Claudio Castagnoli"],
+  ["Nick Jackson","Ricky Starks"],
+  ["Jake Roberts","Matt Jackson"],
+  ["Brody King","Shawn Michaels"],
+  ["Triple H","AR Fox"],
+  ["Kevin Knight","Randy Savage"],
+  ["Adam Copeland","Hangman Adam Page"],
+  ["Swerve Strickland","Big Bill"],
+  ["Ric Flair","Mike Bailey"]
+ ]};
  function today(now=new Date()){return now.toISOString().slice(0,10);}
  function daily(day){
   if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
