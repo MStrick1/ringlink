@@ -18,7 +18,21 @@ const preferred=[
  ['Randy Savage','Diamond Dallas Page'],['Randy Savage','Steve Austin'],['Randy Savage','The Rock'],
  ['Charlotte Flair','Asuka'],['Asuka','Mercedes Martinez'],['Mercedes Mone','Mickie James'],['Becky Lynch','Natalya'],
  ['Trish Stratus','Lita'],['Mickie James','Trish Stratus'],['Gail Kim','Awesome Kong'],['Gail Kim','Charlotte Flair'],
- ['Nick Wayne','Darby Allin'],['Nick Wayne','Christian Cage'],['Nick Wayne','Chris Jericho']
+ ['Nick Wayne','Darby Allin'],['Nick Wayne','Christian Cage'],['Nick Wayne','Chris Jericho'],
+ // Showcases, crossover matches, former partners and plausible what-ifs.
+ // The archive determines every answer; these preferences carry no result.
+ ['Rhea Ripley','Toni Storm'],['Toni Storm','Io Shirai'],['Rhea Ripley','Raquel Rodriguez'],
+ ['Bianca Belair','Mercedes Moné'],['Bayley','Toni Storm'],['Becky Lynch','Ronda Rousey'],
+ ['Mickie James','Asuka'],['Mickie James','Deonna Purrazzo'],['Gail Kim','Mia Yim'],
+ ['Trish Stratus','Becky Lynch'],['Lita','Natalya'],['Meiko Satomura','Toni Storm'],
+ ['Will Ospreay','Ricochet'],['Will Ospreay','Katsuyori Shibata'],['Will Ospreay','Zack Sabre Jr.'],
+ ['Kazuchika Okada','Bryan Danielson'],['Kazuchika Okada','Samoa Joe'],['Kazuchika Okada','CM Punk'],
+ ['Hiroshi Tanahashi','Chris Jericho'],['Hiroshi Tanahashi','John Cena'],['Shinsuke Nakamura','Brock Lesnar'],
+ ['KENTA','CM Punk'],['KENTA','Bryan Danielson'],['Minoru Suzuki','Bryan Danielson'],
+ ['Minoru Suzuki','Samoa Joe'],['Minoru Suzuki','Darby Allin'],['Nick Gage','Matt Cardona'],
+ ['Nick Gage','Sabu'],['Nick Wayne','Will Ospreay'],['Nick Wayne','Ricochet'],
+ ['Kevin Owens','Sami Zayn'],['Kevin Owens','Bryan Danielson'],['Sami Zayn','Kenny Omega'],
+ ['Eddie Guerrero','Rey Mysterio Jr.'],['Vader','Kenta Kobashi'],['Terry Funk','Sabu']
 ];
 function buildBank(graph,groups,archiveHash){
  const byName=new Map();
@@ -56,7 +70,7 @@ function buildBank(graph,groups,archiveHash){
  for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++)add(names[i],names[j]);
  // Stable selection spread across names, rather than alphabetical truncation.
  function hash(q){let h=2166136261;for(const c of JSON.stringify(q.pair))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
- const limit=250;
+ const limit=390;
  const select=qs=>qs.sort((a,b)=>Number(b.priority)-Number(a.priority)||hash(a)-hash(b)||JSON.stringify(a.pair).localeCompare(JSON.stringify(b.pair))).slice(0,limit).map(({priority,...q})=>q);
  const bank={version:1,archiveHash,rosterSize:graph.roster.length,questions:[...select(yes),...select(no)]};
  return validate(bank);

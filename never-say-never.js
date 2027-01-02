@@ -15,7 +15,11 @@ const NeverSayNever=(()=>{
   }
   return bank;
  }
- function start(bank,rng=Math.random){
+ const pairKey=q=>JSON.stringify([...q.pair].sort());
+ function start(bank,rng=Math.random,history={}){
+  // Accept only known IDs after an archive change or an invalid storage value.
+  const parse=ids=>new Set(Array.isArray(ids)?ids:[]);
+  const seen=parse(history?.seen),last=parse(history?.last);
   validate(bank);
   const yes=shuffle(bank.questions.filter(q=>q.documented),rng),no=shuffle(bank.questions.filter(q=>!q.documented),rng);
   const count=Math.min(roundCount,yes.length+no.length);
@@ -23,7 +27,20 @@ const NeverSayNever=(()=>{
   // Vary the ratio rather than letting players deduce the last answer from a fixed quota.
   const target=Math.floor(count*(0.35+rng()*0.3));
   const y=Math.max(1,count-no.length,Math.min(yes.length,count-1,target));
-  return {rounds:shuffle([...yes.slice(0,y),...no.slice(0,count-y)],rng),answers:[]};
+  const nextSeen=new Set();
+  function deal(pool,n){
+   const fresh=pool.filter(q=>!seen.has(pairKey(q)));
+   const leftovers=pool.filter(q=>seen.has(pairKey(q)));
+   // Restart only the exhausted answer pool. Deal its last fresh matchups
+   // first, and avoid repeating the preceding game when alternatives exist.
+   const options=fresh.length>=n?fresh:[...fresh,...leftovers.filter(q=>!last.has(pairKey(q))),...leftovers.filter(q=>last.has(pairKey(q)))];
+   if(fresh.length>=n)for(const q of leftovers)nextSeen.add(pairKey(q));
+   const chosen=options.slice(0,n);
+   for(const q of chosen)nextSeen.add(pairKey(q));
+   return chosen;
+  }
+  const rounds=shuffle([...deal(yes,y),...deal(no,count-y)],rng);
+  return {rounds,answers:[],history:{seen:[...nextSeen],last:rounds.map(pairKey)}};
  }
  function answer(state,choice){if(typeof choice!=='boolean'||state.answers.length>=state.rounds.length)return state;return {...state,answers:[...state.answers,choice]};}
  function score(state){return state.answers.reduce((n,a,i)=>n+Number(a===state.rounds[i].documented),0);}

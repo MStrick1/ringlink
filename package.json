@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test.js",
+    "test": "node --test test.js content-rotation.test.js",
     "build": "node build.js",
     "start": "node server.js",
     "prepare:archive": "node prepare-archive.js",

@@ -22,10 +22,14 @@ const MysteryWrestler=(()=>{
   }
   return bank;
  }
- function daily(bank,day,now=today()){
+ function daily(bank,day,now=today(),bonus){
   const n=dayNumber(day),max=dayNumber(now);
   if(n===null||max===null||n>max||!bank.length)return null;
-  return {mode:'daily',day,number:n+1,puzzle:bank[n%bank.length]};
+  const index=bonus?n-dayNumber(bonus.start):-1;
+  // Pause the base rotation during bonus dates so a partial cycle never skips unseen identities.
+  const paused=bonus&&index>=bonus.puzzles.length?bonus.puzzles.length:0;
+  const puzzle=bonus?.puzzles[index]||bank[(n-paused)%bank.length];
+  return {mode:'daily',day,number:n+1,puzzle};
  }
  function isCorrect(puzzle,guess){const k=normalize(guess);return !!k&&[puzzle.name,...puzzle.aliases].some(a=>normalize(a)===k);}
  function outcome(puzzle,moves){

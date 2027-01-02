@@ -28,10 +28,10 @@
 <div id="dailyNav" class="daily-nav"><button id="previousDay" type="button">← Previous day</button><button id="today" type="button">Today</button><button id="nextDay" type="button">Next day →</button></div></section>
 <section id="unavailable" class="panel" hidden><h2>Challenge unavailable</h2><p id="unavailableReason"></p><button id="returnToday" class="primary" type="button">Return to today's challenge</button></section>
 <details class="note"><summary>How to play</summary><p>The silhouette shows whether you’re guessing a male or female wrestler. Start with one clue. Each incorrect guess or skip uses one of your five attempts and unlocks the next clue. Alternate ring names are accepted when supported by the puzzle's identity records. Daily puzzles reset at midnight UTC and progress is saved on this browser; random puzzles are independent. The initial daily schedule repeats after its fixed set of puzzles.</p><p>Career debut clues use explicit biographical information. Other clues describe known appearances, not the start or end of a wrestler's career. Some archive records may be incomplete or incorrect. Daily answers and saved attempts are unchanged when factual clues are corrected.</p></details><footer><p>Based on <a href="https://huggingface.co/datasets/datamatters24/ringside-analytics">Ringside Analytics</a> and RingLink's starter match archive, drawing on <a href="https://www.cagematch.net/">Cagematch</a>, ProFightDB and linked event results.</p><p><a href="/plot-twist.html">Plot Twist</a> · <a href="/never-say-never.html">Never Say Never</a></p></footer></main>
-<script>/*MYSTERY_CORE*/</script><script>/*MATCH_LINKS*/</script><script>const DAILY=/*MYSTERY_DAILY*/;const RANDOM=/*MYSTERY_RANDOM*/;</script><script>
+<script>/*MYSTERY_CORE*/</script><script>/*MATCH_LINKS*/</script><script>const DAILY=/*MYSTERY_DAILY*/;const BONUS=/*MYSTERY_BONUS*/;const RANDOM=/*MYSTERY_RANDOM*/;</script><script>
 const M=MysteryWrestler,$=id=>document.getElementById(id);let state=null,lastRandom=null,randomState=null;
 function storage(){try{return localStorage;}catch(e){return null;}}
-const guesses=new Set([...DAILY,...RANDOM].flatMap(q=>[q.name,...q.aliases]));
+const guesses=new Set([...DAILY,...BONUS.puzzles,...RANDOM].flatMap(q=>[q.name,...q.aliases]));
 for(const n of [...guesses].sort((a,b)=>a.localeCompare(b))){const o=document.createElement('option');o.value=n;$('wrestlerNames').append(o);}
 function setMode(mode){
  $('dailyMode').setAttribute('aria-pressed',String(mode==='daily'));$('randomMode').setAttribute('aria-pressed',String(mode==='random'));
@@ -42,10 +42,10 @@ function open(challenge,reason='That date is outside the available daily schedul
  state=M.restore(storage(),challenge);if(challenge.mode==='random'&&randomState?.challenge===challenge)state=randomState;
  setMode(challenge.mode);updateURL(challenge);$('unavailable').hidden=true;$('game').hidden=false;$('guess').value='';$('copyStatus').textContent='';$('copyFallback').hidden=true;render(); 
 }
-function openDay(day){open(M.daily(DAILY,day));}
+function openDay(day){open(M.daily(DAILY,day,M.today(),BONUS));}
 function openRandom(fresh=false){
  if(!fresh&&randomState){open(randomState.challenge);return;}
- const daily=M.daily(DAILY,M.today());const excludes=[daily?.puzzle,lastRandom].filter(Boolean);
+ const daily=M.daily(DAILY,M.today(),M.today(),BONUS);const excludes=[daily?.puzzle,lastRandom].filter(Boolean);
  let c=M.random(RANDOM,excludes);if(!c)c=M.random(RANDOM,daily?[daily.puzzle]:[]);
  if(!c){open(null,'This archive does not have another eligible mystery wrestler. Try the daily challenge.','random');return;}
  lastRandom=c.puzzle;randomState=M.initial(c);open(c);

@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "winter27-steveaustin",
+    "name": "Steve Austin",
+    "aliases": [
+      "Stone Cold Steve Austin",
+      "Stone Cold",
+      "Stunning Steve Austin",
+      "The Ringmaster"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "Chris Adams trained me in Texas."
+      },
+      {
+        "label": "Context",
+        "text": "I held the WCW Television Championship before a stint in ECW."
+      },
+      {
+        "label": "Detail",
+        "text": "The crowd in Rosemont cheered me even though I lost."
+      },
+      {
+        "label": "Match clue",
+        "text": "Ken Shamrock stopped my WrestleMania match when I passed out."
+      },
+      {
+        "label": "Final clue",
+        "text": "Bret Hart had me in the Sharpshooter. I never tapped."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 13",
+        "date": "1997-03-23",
+        "promotion": "WWF",
+        "kind": "Submission",
+        "url": "https://www.wwe.com/shows/wrestlemania/13",
+        "sides": [
+          [
+            "Steve Austin"
+          ],
+          [
+            "Bret Hart"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 13",
+        "url": "https://www.wwe.com/shows/wrestlemania/13"
+      },
+      {
+        "label": "Event details · WrestleMania 13",
+        "url": "https://www.wwe.com/superstars/stone-cold-steve-austin"
+      },
+      {
+        "label": "Career history · Steve Austin",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/stone-cold-steve-austin"
+      }
+    ]
+  },
+  {
+    "id": "winter27-hikarushida",
+    "name": "Hikaru Shida",
+    "aliases": [
+      "Shida"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won a world title at Daily’s Place in Jacksonville."
+      },
+      {
+        "label": "Context",
+        "text": "That reign lasted more than a year."
+      },
+      {
+        "label": "Detail",
+        "text": "I got the belt back on the 200th episode of Dynamite."
+      },
+      {
+        "label": "Match clue",
+        "text": "I beat Saraya on Title Tuesday to become the first three-time AEW Women’s World Champion."
+      },
+      {
+        "label": "Final clue",
+        "text": "My first reign started with a no-DQ win over Nyla Rose."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Double or Nothing 2020",
+        "date": "2020-05-23",
+        "promotion": "AEW",
+        "kind": "No Disqualification",
+        "url": "https://www.allelitewrestling.com/aew-womens-world-championship-history",
+        "sides": [
+          [
+            "Hikaru Shida"
+          ],
+          [
+            "Nyla Rose"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Double or Nothing 2020",
+        "url": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+      },
+      {
+        "label": "Career history · Hikaru Shida",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/hikaru-shida"
+      }
+    ]
+  },
+  {
+    "id": "winter27-kofikingston",
+    "name": "Kofi Kingston",
+    "aliases": [
+      "Kofi"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My teammates brought a surprise to MetLife Stadium."
+      },
+      {
+        "label": "Context",
+        "text": "The champion stomped me into the mat. I returned the favor."
+      },
+      {
+        "label": "Detail",
+        "text": "When Rowan tried to interfere, my friends took him out on the floor."
+      },
+      {
+        "label": "Match clue",
+        "text": "Big E and Xavier Woods had a replacement belt ready, complete with my side plates."
+      },
+      {
+        "label": "Final clue",
+        "text": "I hit Daniel Bryan with Trouble in Paradise to win the WWE Championship."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 35",
+        "date": "2019-04-07",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-35/daniel-bryan-vs-kofi-kingston-results",
+        "sides": [
+          [
+            "Kofi Kingston"
+          ],
+          [
+            "Daniel Bryan"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 35",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-35/daniel-bryan-vs-kofi-kingston-results"
+      },
+      {
+        "label": "Career history · Kofi Kingston",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/kofi-kingston"
+      }
+    ]
+  },
+  {
+    "id": "winter27-mickiejames",
+    "name": "Mickie James",
+    "aliases": [
+      "Alexis Laree"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My rivalry with a champion started with an obsession."
+      },
+      {
+        "label": "Context",
+        "text": "We traded holds and kicks on a WrestleMania card in the mid-2000s."
+      },
+      {
+        "label": "Detail",
+        "text": "I survived a powerbomb from the defending champion."
+      },
+      {
+        "label": "Match clue",
+        "text": "A kick to the head won me the Women’s Championship at WrestleMania 22."
+      },
+      {
+        "label": "Final clue",
+        "text": "I went from Trish Stratus’ obsessed fan to the woman who pinned her."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 22",
+        "date": "2006-04-02",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/22/matches/22593202",
+        "sides": [
+          [
+            "Mickie James"
+          ],
+          [
+            "Trish Stratus"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 22",
+        "url": "https://www.wwe.com/shows/wrestlemania/22/matches/22593202"
+      },
+      {
+        "label": "Career history · Mickie James",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/mickie-james"
+      }
+    ]
+  },
+  {
+    "id": "winter27-orangecassidy",
+    "name": "Orange Cassidy",
+    "aliases": [
+      "Freshly Squeezed"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "The belt I carried changed names during my reign."
+      },
+      {
+        "label": "Context",
+        "text": "I won it on the first show AEW held in Canada."
+      },
+      {
+        "label": "Detail",
+        "text": "My run lasted 326 days."
+      },
+      {
+        "label": "Match clue",
+        "text": "I was the All-Atlantic Champion when the title became the International Championship."
+      },
+      {
+        "label": "Final clue",
+        "text": "I pinned PAC in Toronto to start that reign."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Dynamite",
+        "date": "2022-10-12",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/aew-international-championship-history",
+        "sides": [
+          [
+            "Orange Cassidy"
+          ],
+          [
+            "PAC"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Dynamite",
+        "url": "https://www.allelitewrestling.com/aew-international-championship-history"
+      },
+      {
+        "label": "Career history · Orange Cassidy",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/orange-cassidy"
+      }
+    ]
+  },
+  {
+    "id": "winter27-rickysteamboat",
+    "name": "Ricky Steamboat",
+    "aliases": [
+      "Ricky The Dragon Steamboat",
+      "Ricky Dragon Steamboat"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I wrestled in front of a packed Pontiac Silverdome."
+      },
+      {
+        "label": "Context",
+        "text": "My rivalry with the champion had started months earlier with a ring bell to my throat."
+      },
+      {
+        "label": "Detail",
+        "text": "George Steele was in my corner."
+      },
+      {
+        "label": "Match clue",
+        "text": "I won the Intercontinental Championship the night Hogan slammed André."
+      },
+      {
+        "label": "Final clue",
+        "text": "I took the belt from Randy Savage at WrestleMania III."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania III",
+        "date": "1987-03-29",
+        "promotion": "WWF",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/3",
+        "sides": [
+          [
+            "Ricky Steamboat"
+          ],
+          [
+            "Randy Savage"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania III",
+        "url": "https://www.wwe.com/shows/wrestlemania/3"
+      },
+      {
+        "label": "Event details · WrestleMania III",
+        "url": "https://www.wwe.com/classics/five-star-match-steamboat-savage"
+      },
+      {
+        "label": "Career history · Ricky Steamboat",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/ricky-steamboat"
+      }
+    ]
+  },
+  {
+    "id": "winter27-sashabanks",
+    "name": "Sasha Banks",
+    "aliases": [
+      "Mercedes Moné",
+      "The Boss Sasha Banks"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "A former best friend stood between me and a title."
+      },
+      {
+        "label": "Context",
+        "text": "As the cage came down, I threw my opponent’s chair out."
+      },
+      {
+        "label": "Detail",
+        "text": "I used the champion’s own signature move on a ladder."
+      },
+      {
+        "label": "Match clue",
+        "text": "My third Hell in a Cell match brought me my first SmackDown Women’s Championship."
+      },
+      {
+        "label": "Final clue",
+        "text": "I used that same chair to make Bayley tap."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Hell in a Cell 2020",
+        "date": "2020-10-25",
+        "promotion": "WWE",
+        "kind": "Hell in a Cell",
+        "url": "https://www.wwe.com/shows/hellinacell/10-25-2020/sasha-banks-def-bayley-to-become-the-new-smackdown-womens-champion-hell",
+        "sides": [
+          [
+            "Sasha Banks"
+          ],
+          [
+            "Bayley"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Hell in a Cell 2020",
+        "url": "https://www.wwe.com/shows/hellinacell/10-25-2020/sasha-banks-def-bayley-to-become-the-new-smackdown-womens-champion-hell"
+      },
+      {
+        "label": "Career history · Sasha Banks",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/sasha-banks"
+      }
+    ]
+  },
+  {
+    "id": "winter27-danielbryan",
+    "name": "Daniel Bryan",
+    "aliases": [
+      "Bryan Danielson",
+      "The American Dragon Bryan Danielson"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I wrestled twice in one night in New Orleans."
+      },
+      {
+        "label": "Context",
+        "text": "I had to win my first match just to get into the main event."
+      },
+      {
+        "label": "Detail",
+        "text": "My first opponent that night was Triple H."
+      },
+      {
+        "label": "Match clue",
+        "text": "I beat Randy Orton and Batista for the WWE World Heavyweight Championship."
+      },
+      {
+        "label": "Final clue",
+        "text": "The Superdome celebrated my win with a huge Yes chant."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 30",
+        "date": "2014-04-06",
+        "promotion": "WWE",
+        "kind": "Triple Threat",
+        "url": "https://www.wwe.com/shows/wrestlemania/30/wrestlemania-30-results",
+        "sides": [
+          [
+            "Daniel Bryan"
+          ],
+          [
+            "Randy Orton"
+          ],
+          [
+            "Batista"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 30",
+        "url": "https://www.wwe.com/shows/wrestlemania/30/wrestlemania-30-results"
+      },
+      {
+        "label": "Event details · WrestleMania 30",
+        "url": "https://www.wwe.com/shows/wrestlemania/30"
+      },
+      {
+        "label": "Career history · Daniel Bryan",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/daniel-bryan"
+      }
+    ]
+  },
+  {
+    "id": "winter27-krisstatlander",
+    "name": "Kris Statlander",
+    "aliases": [
+      "Statlander"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I returned to AEW in Las Vegas."
+      },
+      {
+        "label": "Context",
+        "text": "The champion had just beaten Taya Valkyrie when I came out."
+      },
+      {
+        "label": "Detail",
+        "text": "I answered an open challenge at Double or Nothing."
+      },
+      {
+        "label": "Match clue",
+        "text": "Sunday Night Fever put an end to a 60-match winning streak."
+      },
+      {
+        "label": "Final clue",
+        "text": "I took the TBS Championship from Jade Cargill."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Double or Nothing 2023",
+        "date": "2023-05-28",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-double-or-nothing-2023-results",
+        "sides": [
+          [
+            "Kris Statlander"
+          ],
+          [
+            "Jade Cargill"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Double or Nothing 2023",
+        "url": "https://www.allelitewrestling.com/news/aew-double-or-nothing-2023-results"
+      },
+      {
+        "label": "Title history · Double or Nothing 2023",
+        "url": "https://www.allelitewrestling.com/tbs-championship-history"
+      },
+      {
+        "label": "Career history · Kris Statlander",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/kris-statlander"
+      }
+    ]
+  },
+  {
+    "id": "winter27-kane",
+    "name": "Kane",
+    "aliases": [
+      "Glenn Jacobs",
+      "Isaac Yankem",
+      "Isaac Yankem DDS"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I earned a title shot and used it the same night in Orlando."
+      },
+      {
+        "label": "Context",
+        "text": "I outlasted 23 other wrestlers in a battle royal to get that shot."
+      },
+      {
+        "label": "Detail",
+        "text": "The champion saw my pyro before he saw me."
+      },
+      {
+        "label": "Match clue",
+        "text": "I came out from under the ring and won with a chokeslam in seconds."
+      },
+      {
+        "label": "Final clue",
+        "text": "I left WrestleMania XXIV with Chavo Guerrero’s ECW Championship."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania XXIV",
+        "date": "2008-03-30",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/24/matches/6514336",
+        "sides": [
+          [
+            "Kane"
+          ],
+          [
+            "Chavo Guerrero"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania XXIV",
+        "url": "https://www.wwe.com/shows/wrestlemania/24/matches/6514336"
+      },
+      {
+        "label": "Career history · Kane",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/kane"
+      }
+    ]
+  },
+  {
+    "id": "winter27-codyrhodes",
+    "name": "Cody Rhodes",
+    "aliases": [
+      "Cody",
+      "Stardust",
+      "The American Nightmare Cody Rhodes"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I handed my weight belt to Luke Harper’s son on the way to the ring."
+      },
+      {
+        "label": "Context",
+        "text": "An opponent’s ally hit me with that very belt and got ejected."
+      },
+      {
+        "label": "Detail",
+        "text": "I even broke out the Bionic Elbow in the main event."
+      },
+      {
+        "label": "Match clue",
+        "text": "Solo Sikoa came back and caught me with a Samoan Spike."
+      },
+      {
+        "label": "Final clue",
+        "text": "I won the 2023 Royal Rumble but lost my title shot against Roman Reigns."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 39 Night 2",
+        "date": "2023-04-02",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/roman-reigns-vs-cody-rhodes-results",
+        "sides": [
+          [
+            "Cody Rhodes"
+          ],
+          [
+            "Roman Reigns"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 39 Night 2",
+        "url": "https://www.wwe.com/shows/wrestlemania/roman-reigns-vs-cody-rhodes-results"
+      },
+      {
+        "label": "Career history · Cody Rhodes",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/cody-rhodes"
+      }
+    ]
+  },
+  {
+    "id": "winter27-bethphoenix",
+    "name": "Beth Phoenix",
+    "aliases": [
+      "The Glamazon",
+      "Glamazon"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My first Divas Championship win came in New Orleans."
+      },
+      {
+        "label": "Context",
+        "text": "Eve was rooting for my opponent at ringside."
+      },
+      {
+        "label": "Detail",
+        "text": "I used a hold Natalya had tried on the champion days earlier."
+      },
+      {
+        "label": "Match clue",
+        "text": "While the referee warned me, Natalya struck the champion with a microphone."
+      },
+      {
+        "label": "Final clue",
+        "text": "A Glam Slam finished off Kelly Kelly."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Hell in a Cell 2011",
+        "date": "2011-10-02",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/hellinacell/2011/divas-championship",
+        "sides": [
+          [
+            "Beth Phoenix"
+          ],
+          [
+            "Kelly Kelly"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Hell in a Cell 2011",
+        "url": "https://www.wwe.com/shows/hellinacell/2011/divas-championship"
+      },
+      {
+        "label": "Career history · Beth Phoenix",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/beth-phoenix"
+      }
+    ]
+  },
+  {
+    "id": "winter27-pac",
+    "name": "PAC",
+    "aliases": [
+      "Neville",
+      "Adrian Neville",
+      "The Bastard PAC"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won a tournament in Chicago’s United Center."
+      },
+      {
+        "label": "Context",
+        "text": "The final had four wrestlers in the ring."
+      },
+      {
+        "label": "Detail",
+        "text": "My 108-day reign ended on AEW’s first show in Canada."
+      },
+      {
+        "label": "Match clue",
+        "text": "I became the very first All-Atlantic Champion at Forbidden Door."
+      },
+      {
+        "label": "Final clue",
+        "text": "I beat Malakai Black, Clark Connors and Miro for the belt. Orange Cassidy took it from me."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Forbidden Door 2022",
+        "date": "2022-06-26",
+        "promotion": "AEW",
+        "kind": "Four Way",
+        "url": "https://www.allelitewrestling.com/aew-international-championship-history",
+        "sides": [
+          [
+            "PAC"
+          ],
+          [
+            "Malakai Black"
+          ],
+          [
+            "Clark Connors"
+          ],
+          [
+            "Miro"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Forbidden Door 2022",
+        "url": "https://www.allelitewrestling.com/aew-international-championship-history"
+      },
+      {
+        "label": "Career history · PAC",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/pac-neville"
+      }
+    ]
+  },
+  {
+    "id": "winter27-owenhart",
+    "name": "Owen Hart",
+    "aliases": [
+      "Blue Blazer",
+      "The Blue Blazer"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I opened a show at Madison Square Garden."
+      },
+      {
+        "label": "Context",
+        "text": "I surprised my opponent with a rarely used Tombstone."
+      },
+      {
+        "label": "Detail",
+        "text": "I got the pin with a roll-up, but the man I beat left with the world title."
+      },
+      {
+        "label": "Match clue",
+        "text": "He went on to beat Yokozuna in the main event of WrestleMania X."
+      },
+      {
+        "label": "Final clue",
+        "text": "That man was my older brother Bret."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania X",
+        "date": "1994-03-20",
+        "promotion": "WWF",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/10",
+        "sides": [
+          [
+            "Owen Hart"
+          ],
+          [
+            "Bret Hart"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania X",
+        "url": "https://www.wwe.com/shows/wrestlemania/10"
+      },
+      {
+        "label": "Event details · WrestleMania X",
+        "url": "https://www.wwe.com/article/10-awesome-opening-matches"
+      },
+      {
+        "label": "Career history · Owen Hart",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/owen-hart"
+      }
+    ]
+  },
+  {
+    "id": "winter27-livmorgan",
+    "name": "Liv Morgan",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won my first WWE championship with a roll-up."
+      },
+      {
+        "label": "Context",
+        "text": "The champion had just finished a match with Natalya."
+      },
+      {
+        "label": "Detail",
+        "text": "I had to kick my way out of an ankle lock before I got the pin."
+      },
+      {
+        "label": "Match clue",
+        "text": "I cashed in a contract I’d won in a ladder match just hours earlier."
+      },
+      {
+        "label": "Final clue",
+        "text": "I took the SmackDown Women’s Championship from Ronda Rousey in 2022."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Money in the Bank 2022",
+        "date": "2022-07-02",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/moneyinthebank/ronda-rousey-vs-natalya-results",
+        "sides": [
+          [
+            "Liv Morgan"
+          ],
+          [
+            "Ronda Rousey"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Money in the Bank 2022",
+        "url": "https://www.wwe.com/shows/moneyinthebank/ronda-rousey-vs-natalya-results"
+      },
+      {
+        "label": "Career history · Liv Morgan",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/liv-morgan"
+      }
+    ]
+  },
+  {
+    "id": "winter27-gunther",
+    "name": "Gunther",
+    "aliases": [
+      "WALTER",
+      "The Ring General"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My first singles match against this champion came at SummerSlam."
+      },
+      {
+        "label": "Context",
+        "text": "I kicked one of his allies in the face through the ropes."
+      },
+      {
+        "label": "Detail",
+        "text": "That same man put my foot on the rope to break up a pin."
+      },
+      {
+        "label": "Match clue",
+        "text": "I won King of the Ring in 2024 before winning the World Heavyweight Championship."
+      },
+      {
+        "label": "Final clue",
+        "text": "Damian Priest passed out in my sleeper as Finn Bálor watched."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "SummerSlam 2024",
+        "date": "2024-08-03",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/summerslam/2024/results",
+        "sides": [
+          [
+            "Gunther"
+          ],
+          [
+            "Damian Priest"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · SummerSlam 2024",
+        "url": "https://www.wwe.com/shows/summerslam/2024/results"
+      },
+      {
+        "label": "Career history · Gunther",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/walter-gunther"
+      }
+    ]
+  },
+  {
+    "id": "winter27-brittbaker",
+    "name": "Britt Baker",
+    "aliases": [
+      "Dr. Britt Baker D.M.D.",
+      "Dr. Britt Baker",
+      "Britt Baker DMD"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "A crutch nearly cost me a world title match."
+      },
+      {
+        "label": "Context",
+        "text": "Rebel was trying to help but hit me instead."
+      },
+      {
+        "label": "Detail",
+        "text": "I ended a 372-day reign in Jacksonville."
+      },
+      {
+        "label": "Match clue",
+        "text": "I slipped on a glove before trying my favorite submission."
+      },
+      {
+        "label": "Final clue",
+        "text": "Hikaru Shida eventually tapped to my Lock Jaw at Double or Nothing."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Double or Nothing 2021",
+        "date": "2021-05-30",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-double-or-nothing-2021-results",
+        "sides": [
+          [
+            "Britt Baker"
+          ],
+          [
+            "Hikaru Shida"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Double or Nothing 2021",
+        "url": "https://www.allelitewrestling.com/news/aew-double-or-nothing-2021-results"
+      },
+      {
+        "label": "Title history · Double or Nothing 2021",
+        "url": "https://www.allelitewrestling.com/aew-womens-world-championship-history"
+      },
+      {
+        "label": "Career history · Britt Baker",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/britt-baker"
+      }
+    ]
+  },
+  {
+    "id": "winter27-reymysterio",
+    "name": "Rey Mysterio",
+    "aliases": [
+      "Rey Mysterio Jr.",
+      "Rey Misterio",
+      "Rey Misterio Jr."
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won a world title without pinning the champion."
+      },
+      {
+        "label": "Context",
+        "text": "The champion actually made me tap while the referee was distracted."
+      },
+      {
+        "label": "Detail",
+        "text": "I countered an Angle Slam with an arm drag that sent the champ outside."
+      },
+      {
+        "label": "Match clue",
+        "text": "Chavo and Vickie Guerrero met me at the top of the ramp after the win."
+      },
+      {
+        "label": "Final clue",
+        "text": "I hit Randy Orton with the 619 and pinned him at WrestleMania 22."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 22",
+        "date": "2006-04-02",
+        "promotion": "WWE",
+        "kind": "Triple Threat",
+        "url": "https://www.wwe.com/shows/wrestlemania/22/matches/141602621",
+        "sides": [
+          [
+            "Rey Mysterio"
+          ],
+          [
+            "Kurt Angle"
+          ],
+          [
+            "Randy Orton"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 22",
+        "url": "https://www.wwe.com/shows/wrestlemania/22/matches/141602621"
+      },
+      {
+        "label": "Career history · Rey Mysterio",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/rey-mysterio"
+      }
+    ]
+  },
+  {
+    "id": "winter27-jadecargill",
+    "name": "Jade Cargill",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My title win came at the Prudential Center in Newark."
+      },
+      {
+        "label": "Context",
+        "text": "I made it to the final of a 12-woman tournament."
+      },
+      {
+        "label": "Detail",
+        "text": "I held the belt for 508 days."
+      },
+      {
+        "label": "Match clue",
+        "text": "My win came on the first episode of Dynamite to air on TBS."
+      },
+      {
+        "label": "Final clue",
+        "text": "I beat Ruby Soho to become the inaugural TBS Champion."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Dynamite",
+        "date": "2022-01-05",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/tbs-championship-history",
+        "sides": [
+          [
+            "Jade Cargill"
+          ],
+          [
+            "Ruby Soho"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Dynamite",
+        "url": "https://www.allelitewrestling.com/tbs-championship-history"
+      },
+      {
+        "label": "Career history · Jade Cargill",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/jade-cargill"
+      }
+    ]
+  },
+  {
+    "id": "winter27-jeffhardy",
+    "name": "Jeff Hardy",
+    "aliases": [
+      "Brother Nero",
+      "Willow the Wisp"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won my first world title in Buffalo."
+      },
+      {
+        "label": "Context",
+        "text": "Vladimir Kozlov interfered, pulling a challenger out of the ring."
+      },
+      {
+        "label": "Detail",
+        "text": "My brother cleared Kozlov from ringside."
+      },
+      {
+        "label": "Match clue",
+        "text": "I climbed to the top rope as Triple H closed in on victory with a Pedigree to Edge."
+      },
+      {
+        "label": "Final clue",
+        "text": "I came off the top with a Swanton Bomb to win the WWE Championship at Armageddon."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Armageddon 2008",
+        "date": "2008-12-14",
+        "promotion": "WWE",
+        "kind": "Triple Threat",
+        "url": "https://www.wwe.com/shows/armageddon/2008/8764234",
+        "sides": [
+          [
+            "Jeff Hardy"
+          ],
+          [
+            "Edge"
+          ],
+          [
+            "Triple H"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Armageddon 2008",
+        "url": "https://www.wwe.com/shows/armageddon/2008/8764234"
+      },
+      {
+        "label": "Career history · Jeff Hardy",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/jeff-hardy"
+      }
+    ]
+  }
+]
