@@ -1,0 +1,1129 @@
+[
+  {
+    "id": "latewinter27-mickfoley",
+    "name": "Mick Foley",
+    "aliases": [
+      "Cactus Jack",
+      "Mankind",
+      "Dude Love"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I dressed for a fight, right down to a hidden layer under my shirt."
+      },
+      {
+        "label": "Context",
+        "text": "My opponent hit his big move early. He was the one clutching his arm."
+      },
+      {
+        "label": "Detail",
+        "text": "The surprise under my shirt was barbed wire."
+      },
+      {
+        "label": "Match clue",
+        "text": "Edge had a back full of thumbtacks before we were done."
+      },
+      {
+        "label": "Final clue",
+        "text": "Edge speared me through a flaming table in our WrestleMania 22 hardcore match."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 22",
+        "date": "2006-04-02",
+        "promotion": "WWE",
+        "kind": "Hardcore",
+        "url": "https://www.wwe.com/shows/wrestlemania/22/matches/2258060",
+        "sides": [
+          [
+            "Mick Foley"
+          ],
+          [
+            "Edge"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 22",
+        "url": "https://www.wwe.com/shows/wrestlemania/22/matches/2258060"
+      },
+      {
+        "label": "Career history · Mick Foley",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/mick-foley"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-jamiehayter",
+    "name": "Jamie Hayter",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I challenged for gold in Newark."
+      },
+      {
+        "label": "Context",
+        "text": "When I ducked a chop, the champion hit the ring post."
+      },
+      {
+        "label": "Detail",
+        "text": "Rebel got tossed out of the ringside area."
+      },
+      {
+        "label": "Match clue",
+        "text": "I kicked out of Storm Zero before Britt Baker exposed a turnbuckle."
+      },
+      {
+        "label": "Final clue",
+        "text": "A ripcord lariat won me the interim AEW Women’s World Championship at Full Gear 2022."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Full Gear 2022",
+        "date": "2022-11-19",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-full-gear-2022-results",
+        "sides": [
+          [
+            "Jamie Hayter"
+          ],
+          [
+            "Toni Storm"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Full Gear 2022",
+        "url": "https://www.allelitewrestling.com/news/aew-full-gear-2022-results"
+      },
+      {
+        "label": "Career history · Jamie Hayter",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/jamie-hayter"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-konosuketakeshita",
+    "name": "Konosuke Takeshita",
+    "aliases": [
+      "Takeshita"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I had two opponents but only one champion to dethrone."
+      },
+      {
+        "label": "Context",
+        "text": "I put one challenger through a table from the apron."
+      },
+      {
+        "label": "Detail",
+        "text": "Two Hidden Blades nearly ended my night."
+      },
+      {
+        "label": "Match clue",
+        "text": "Don Callis pulled the referee out and Kyle Fletcher turned on Will Ospreay."
+      },
+      {
+        "label": "Final clue",
+        "text": "I dropped my knee pad and pinned Ospreay for the International Title at WrestleDream."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleDream 2024",
+        "date": "2024-10-12",
+        "promotion": "AEW",
+        "kind": "Three-way",
+        "url": "https://www.allelitewrestling.com/news/aew-wrestledream-2024-results",
+        "sides": [
+          [
+            "Konosuke Takeshita"
+          ],
+          [
+            "Will Ospreay"
+          ],
+          [
+            "Ricochet"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleDream 2024",
+        "url": "https://www.allelitewrestling.com/news/aew-wrestledream-2024-results"
+      },
+      {
+        "label": "Career history · Konosuke Takeshita",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/konosuke-takeshita"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-ultimatewarrior",
+    "name": "Ultimate Warrior",
+    "aliases": [
+      "The Ultimate Warrior"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I walked into the main event with gold around my waist."
+      },
+      {
+        "label": "Context",
+        "text": "My opponent did too. Neither belt was safe."
+      },
+      {
+        "label": "Detail",
+        "text": "I came in as Intercontinental Champion and lasted nearly twenty minutes."
+      },
+      {
+        "label": "Match clue",
+        "text": "I dodged the leg drop and hit a splash. My opponent handed me his belt afterward."
+      },
+      {
+        "label": "Final clue",
+        "text": "I beat Hulk Hogan in the Ultimate Challenge at WrestleMania VI."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania VI",
+        "date": "1990-04-01",
+        "promotion": "WWF",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/6/mainevent",
+        "sides": [
+          [
+            "Ultimate Warrior"
+          ],
+          [
+            "Hulk Hogan"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania VI",
+        "url": "https://www.wwe.com/shows/wrestlemania/6/mainevent"
+      },
+      {
+        "label": "Career history · Ultimate Warrior",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/the-ultimate-warrior"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-athena",
+    "name": "Athena",
+    "aliases": [
+      "Ember Moon"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I tried to hand a champion her first loss."
+      },
+      {
+        "label": "Context",
+        "text": "I sent one of her allies into the guardrail."
+      },
+      {
+        "label": "Detail",
+        "text": "A crossbody got me a near fall and Kiera Hogan caught a kick."
+      },
+      {
+        "label": "Match clue",
+        "text": "My O-Face didn’t put the TBS Champion away."
+      },
+      {
+        "label": "Final clue",
+        "text": "Jade Cargill caught me with Jaded at All Out 2022. In WWE, I was Ember Moon."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "All Out 2022",
+        "date": "2022-09-04",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-all-out-2022-results",
+        "sides": [
+          [
+            "Athena"
+          ],
+          [
+            "Jade Cargill"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · All Out 2022",
+        "url": "https://www.allelitewrestling.com/news/aew-all-out-2022-results"
+      },
+      {
+        "label": "Career history · Athena",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/ember-moon-athena"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-finnbalor",
+    "name": "Finn Bálor",
+    "aliases": [
+      "Finn Balor",
+      "Prince Devitt"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I got a shot at a brand-new belt in Brooklyn."
+      },
+      {
+        "label": "Context",
+        "text": "I had made my Raw debut just four weeks earlier."
+      },
+      {
+        "label": "Detail",
+        "text": "A powerbomb sent me crashing into the barricade."
+      },
+      {
+        "label": "Match clue",
+        "text": "Seth Rollins stood between me and a place in the record books."
+      },
+      {
+        "label": "Final clue",
+        "text": "My Coup de Grace crowned me the very first Universal Champion."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "SummerSlam 2016",
+        "date": "2016-08-21",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/summerslam/2016/wwe-universal-championship-finn-balor-seth-rollins-result",
+        "sides": [
+          [
+            "Finn Bálor"
+          ],
+          [
+            "Seth Rollins"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · SummerSlam 2016",
+        "url": "https://www.wwe.com/shows/summerslam/2016/wwe-universal-championship-finn-balor-seth-rollins-result"
+      },
+      {
+        "label": "Career history · Finn Bálor",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/finn-balor"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-jaywhite",
+    "name": "Jay White",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I picked a leg and spent much of the match working on it."
+      },
+      {
+        "label": "Context",
+        "text": "My opponent caught me with a Death Valley Driver on the apron."
+      },
+      {
+        "label": "Detail",
+        "text": "I used the edge of the ramp for a knee breaker."
+      },
+      {
+        "label": "Match clue",
+        "text": "We traded counters involving Dead Eye and the Blade Runner."
+      },
+      {
+        "label": "Final clue",
+        "text": "I turned Hangman’s Buckshot into a Blade Runner at WrestleDream 2024."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleDream 2024",
+        "date": "2024-10-12",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-wrestledream-2024-results",
+        "sides": [
+          [
+            "Jay White"
+          ],
+          [
+            "Hangman Adam Page"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleDream 2024",
+        "url": "https://www.allelitewrestling.com/news/aew-wrestledream-2024-results"
+      },
+      {
+        "label": "Career history · Jay White",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/jay-white"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-naomi",
+    "name": "Naomi",
+    "aliases": [
+      "Trinity"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My partner already knew what it felt like to win these belts twice."
+      },
+      {
+        "label": "Context",
+        "text": "We were one of four teams chasing the same prize."
+      },
+      {
+        "label": "Detail",
+        "text": "Two Towers of Doom came crashing down at once."
+      },
+      {
+        "label": "Match clue",
+        "text": "I survived a superkick from Carmella and drove her face into my partner’s knees."
+      },
+      {
+        "label": "Final clue",
+        "text": "Sasha Banks and I won tag gold as Boss ’n’ Glow at WrestleMania 38."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 38 Sunday",
+        "date": "2022-04-03",
+        "promotion": "WWE",
+        "kind": "Fatal 4-Way Tag Team",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-38/wrestlemania-sunday/fatal-4-way-results",
+        "sides": [
+          [
+            "Naomi",
+            "Sasha Banks"
+          ],
+          [
+            "Carmella",
+            "Queen Zelina"
+          ],
+          [
+            "Rhea Ripley",
+            "Liv Morgan"
+          ],
+          [
+            "Shayna Baszler",
+            "Natalya"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 38 Sunday",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-38/wrestlemania-sunday/fatal-4-way-results"
+      },
+      {
+        "label": "Career history · Naomi",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/naomi"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-jonmoxley",
+    "name": "Jon Moxley",
+    "aliases": [
+      "Dean Ambrose"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My opponent wanted to team up. First we had to fight."
+      },
+      {
+        "label": "Context",
+        "text": "I tried to finish him with a bulldog choke."
+      },
+      {
+        "label": "Detail",
+        "text": "I turned a triangle into a pin, but the bell didn’t stop the fight."
+      },
+      {
+        "label": "Match clue",
+        "text": "William Regal slapped us both and demanded a handshake."
+      },
+      {
+        "label": "Final clue",
+        "text": "I beat Bryan Danielson at Revolution 2022. The Shield knew me as Dean Ambrose."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Revolution 2022",
+        "date": "2022-03-06",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-revolution-2022-results",
+        "sides": [
+          [
+            "Jon Moxley"
+          ],
+          [
+            "Bryan Danielson"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Revolution 2022",
+        "url": "https://www.allelitewrestling.com/news/aew-revolution-2022-results"
+      },
+      {
+        "label": "Career history · Jon Moxley",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/dean-ambrose"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-razorramon",
+    "name": "Razor Ramon",
+    "aliases": [
+      "Scott Hall"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I won a vacant championship in late 1993."
+      },
+      {
+        "label": "Context",
+        "text": "The man stripped of the title still carried a belt of his own."
+      },
+      {
+        "label": "Detail",
+        "text": "Both belts hung above the ring at Madison Square Garden."
+      },
+      {
+        "label": "Match clue",
+        "text": "I climbed a ladder to settle the dispute with Shawn Michaels at WrestleMania X."
+      },
+      {
+        "label": "Final clue",
+        "text": "Before joining the Outsiders as Scott Hall, I was the Bad Guy."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania X",
+        "date": "1994-03-20",
+        "promotion": "WWF",
+        "kind": "Ladder",
+        "url": "https://www.wwe.com/shows/wrestlemania/32/article/25-best-wrestlemania-matches",
+        "sides": [
+          [
+            "Razor Ramon"
+          ],
+          [
+            "Shawn Michaels"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania X",
+        "url": "https://www.wwe.com/shows/wrestlemania/32/article/25-best-wrestlemania-matches"
+      },
+      {
+        "label": "Career history · Razor Ramon",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/scott-hall-razor-ramon"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-zacksabrejr",
+    "name": "Zack Sabre Jr.",
+    "aliases": [
+      "ZSJ"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I opened a match on Long Island with a chain wrestling exchange."
+      },
+      {
+        "label": "Context",
+        "text": "I took a pair of dragon screws, one on the floor."
+      },
+      {
+        "label": "Detail",
+        "text": "I stomped an elbow to take a punch out of the equation."
+      },
+      {
+        "label": "Match clue",
+        "text": "I survived Beach Break and escaped the Mouse Trap."
+      },
+      {
+        "label": "Final clue",
+        "text": "I tied Orange Cassidy in knots for the tap at Forbidden Door 2024. My initials are ZSJ."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Forbidden Door 2024",
+        "date": "2024-06-30",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/forbidden-door-2024-results",
+        "sides": [
+          [
+            "Zack Sabre Jr."
+          ],
+          [
+            "Orange Cassidy"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Forbidden Door 2024",
+        "url": "https://www.allelitewrestling.com/news/forbidden-door-2024-results"
+      },
+      {
+        "label": "Career history · Zack Sabre Jr.",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/zack-sabre-jr"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-niajax",
+    "name": "Nia Jax",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I earned a summer title shot by winning a tournament."
+      },
+      {
+        "label": "Context",
+        "text": "The champion caught me with a powerbomb and a flying elbow."
+      },
+      {
+        "label": "Detail",
+        "text": "She was the first to kick out of my usual finish."
+      },
+      {
+        "label": "Match clue",
+        "text": "Tiffany Stratton teased a cash-in, but I got the pin myself."
+      },
+      {
+        "label": "Final clue",
+        "text": "As Queen of the Ring, I hit Bayley with two more Annihilators to win the WWE Women’s Title."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "SummerSlam 2024",
+        "date": "2024-08-03",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/summerslam/2024",
+        "sides": [
+          [
+            "Nia Jax"
+          ],
+          [
+            "Bayley"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · SummerSlam 2024",
+        "url": "https://www.wwe.com/shows/summerslam/2024"
+      },
+      {
+        "label": "Career history · Nia Jax",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/nia-jax"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-reyfenix",
+    "name": "Rey Fénix",
+    "aliases": [
+      "Rey Fenix",
+      "Fénix"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My brother and I challenged for the belts inside a cage."
+      },
+      {
+        "label": "Context",
+        "text": "We got some unwanted mail when Brandon Cutler threw a bag over the wall."
+      },
+      {
+        "label": "Detail",
+        "text": "My brother put himself between me and a shoe studded with thumbtacks."
+      },
+      {
+        "label": "Match clue",
+        "text": "I got hold of that shoe and used it on Nick Jackson."
+      },
+      {
+        "label": "Final clue",
+        "text": "I flew off the cage at All Out 2021 as the Lucha Bros took the AEW tag titles from the Bucks."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "All Out 2021",
+        "date": "2021-09-05",
+        "promotion": "AEW",
+        "kind": "Tag Team Steel Cage",
+        "url": "https://www.allelitewrestling.com/news/aew-all-out-2021-results",
+        "sides": [
+          [
+            "Rey Fénix",
+            "Penta El Zero Miedo"
+          ],
+          [
+            "Matt Jackson",
+            "Nick Jackson"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · All Out 2021",
+        "url": "https://www.allelitewrestling.com/news/aew-all-out-2021-results"
+      },
+      {
+        "label": "Career history · Rey Fénix",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/rey-fenix"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-brocklesnar",
+    "name": "Brock Lesnar",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "A casket was waiting for me as part of my opponent’s entrance."
+      },
+      {
+        "label": "Context",
+        "text": "I powered out of the same submission twice by lifting him off the mat."
+      },
+      {
+        "label": "Detail",
+        "text": "I stopped him from going Old School."
+      },
+      {
+        "label": "Match clue",
+        "text": "I reversed a Tombstone into my third F-5 of the match."
+      },
+      {
+        "label": "Final clue",
+        "text": "I handed The Undertaker his first WrestleMania loss in New Orleans."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania XXX",
+        "date": "2014-04-06",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/undertaker-brock-lesnar",
+        "sides": [
+          [
+            "Brock Lesnar"
+          ],
+          [
+            "The Undertaker"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania XXX",
+        "url": "https://www.wwe.com/shows/wrestlemania/undertaker-brock-lesnar"
+      },
+      {
+        "label": "Career history · Brock Lesnar",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/brock-lesnar"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-saraya",
+    "name": "Saraya",
+    "aliases": [
+      "Paige"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I was back in a match after nearly five years away."
+      },
+      {
+        "label": "Context",
+        "text": "My opponent went right after my neck."
+      },
+      {
+        "label": "Detail",
+        "text": "I rolled through an attempt at Lockjaw."
+      },
+      {
+        "label": "Match clue",
+        "text": "I survived two stomps and needed a knee and two DDTs to win."
+      },
+      {
+        "label": "Final clue",
+        "text": "I beat Britt Baker at Full Gear 2022. WWE fans knew me as Paige."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Full Gear 2022",
+        "date": "2022-11-19",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-full-gear-2022-results",
+        "sides": [
+          [
+            "Saraya"
+          ],
+          [
+            "Britt Baker"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Full Gear 2022",
+        "url": "https://www.allelitewrestling.com/news/aew-full-gear-2022-results"
+      },
+      {
+        "label": "Career history · Saraya",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/paige"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-danielgarcia",
+    "name": "Daniel Garcia",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My opponent spent the night trying to hurt my neck."
+      },
+      {
+        "label": "Context",
+        "text": "He offered me his belt as a weapon. I handed it to the referee."
+      },
+      {
+        "label": "Detail",
+        "text": "The official missed a low blow, and I had to kick out after a knee to the head."
+      },
+      {
+        "label": "Match clue",
+        "text": "My first piledriver only got two. After the next one, I went for a submission."
+      },
+      {
+        "label": "Final clue",
+        "text": "My Dragon Tamer took the TNT Title from Jack Perry at Full Gear 2024."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Full Gear 2024",
+        "date": "2024-11-23",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/aew-full-gear-2024-results",
+        "sides": [
+          [
+            "Daniel Garcia"
+          ],
+          [
+            "Jack Perry"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Full Gear 2024",
+        "url": "https://www.allelitewrestling.com/news/aew-full-gear-2024-results"
+      },
+      {
+        "label": "Career history · Daniel Garcia",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/daniel-garcia"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-laknight",
+    "name": "LA Knight",
+    "aliases": [
+      "Eli Drake"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My opponent brought a musician to ringside."
+      },
+      {
+        "label": "Context",
+        "text": "I smashed a window on the champion’s Hummer."
+      },
+      {
+        "label": "Detail",
+        "text": "I delivered a neckbreaker on the announce desk before the bell."
+      },
+      {
+        "label": "Match clue",
+        "text": "Machine Gun Kelly supplied the champ with brass knuckles."
+      },
+      {
+        "label": "Final clue",
+        "text": "I caught Logan Paul coming off the ropes with a BFT to win the United States Title in Cleveland."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "SummerSlam 2024",
+        "date": "2024-08-03",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/summerslam/2024",
+        "sides": [
+          [
+            "LA Knight"
+          ],
+          [
+            "Logan Paul"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · SummerSlam 2024",
+        "url": "https://www.wwe.com/shows/summerslam/2024"
+      },
+      {
+        "label": "Career history · LA Knight",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/la-knight"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-tetsuyanaito",
+    "name": "Tetsuya Naito",
+    "aliases": [
+      "Naito"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "I came to Long Island to take back a championship."
+      },
+      {
+        "label": "Context",
+        "text": "My opponent wrapped my knee around the post."
+      },
+      {
+        "label": "Detail",
+        "text": "I took a backdrop on the Spanish announce desk."
+      },
+      {
+        "label": "Match clue",
+        "text": "I survived a Death Rider, and the referee took a chair out of play."
+      },
+      {
+        "label": "Final clue",
+        "text": "I hit Destino to regain the IWGP World Heavyweight Title from Jon Moxley at Forbidden Door."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "Forbidden Door 2024",
+        "date": "2024-06-30",
+        "promotion": "AEW",
+        "kind": "Singles",
+        "url": "https://www.allelitewrestling.com/news/forbidden-door-2024-results",
+        "sides": [
+          [
+            "Tetsuya Naito"
+          ],
+          [
+            "Jon Moxley"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · Forbidden Door 2024",
+        "url": "https://www.allelitewrestling.com/news/forbidden-door-2024-results"
+      },
+      {
+        "label": "Career history · Tetsuya Naito",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/tetsuya-naito"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-drewmcintyre",
+    "name": "Drew McIntyre",
+    "aliases": [
+      "Drew Galloway"
+    ],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "Our referee was almost as involved as either wrestler."
+      },
+      {
+        "label": "Context",
+        "text": "I sent my opponent into the metal frame under the ring."
+      },
+      {
+        "label": "Detail",
+        "text": "The guest official took a chair from me. A bracelet kept changing wrists."
+      },
+      {
+        "label": "Match clue",
+        "text": "CM Punk ended up giving our referee, Seth Rollins, a GTS."
+      },
+      {
+        "label": "Final clue",
+        "text": "I won with a Claymore and left SummerSlam 2024 with Punk’s bracelet."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "SummerSlam 2024",
+        "date": "2024-08-03",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/summerslam/2024",
+        "sides": [
+          [
+            "Drew McIntyre"
+          ],
+          [
+            "CM Punk"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · SummerSlam 2024",
+        "url": "https://www.wwe.com/shows/summerslam/2024"
+      },
+      {
+        "label": "Career history · Drew McIntyre",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/drew-mcintyre"
+      }
+    ]
+  },
+  {
+    "id": "latewinter27-romanreigns",
+    "name": "Roman Reigns",
+    "aliases": [],
+    "clues": [
+      {
+        "label": "Career clue",
+        "text": "My opponent took his gloves off to start the fight."
+      },
+      {
+        "label": "Context",
+        "text": "A distraction on the floor gave me an opening at the barricade."
+      },
+      {
+        "label": "Detail",
+        "text": "I drove my opponent through it, but he beat the count."
+      },
+      {
+        "label": "Match clue",
+        "text": "Paul Heyman helped me reach the rope to break a Kimura."
+      },
+      {
+        "label": "Final clue",
+        "text": "I escaped Brock Lesnar’s F-5 and speared him to unify the WWE and Universal Titles at WrestleMania 38."
+      }
+    ],
+    "evidence": [
+      {
+        "event": "WrestleMania 38 Sunday",
+        "date": "2022-04-03",
+        "promotion": "WWE",
+        "kind": "Singles",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-38/wrestlemania-sunday/brock-lesnar-vs-roman-reigns-results",
+        "sides": [
+          [
+            "Roman Reigns"
+          ],
+          [
+            "Brock Lesnar"
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Match source · WrestleMania 38 Sunday",
+        "url": "https://www.wwe.com/shows/wrestlemania/wrestlemania-38/wrestlemania-sunday/brock-lesnar-vs-roman-reigns-results"
+      },
+      {
+        "label": "Career history · Roman Reigns",
+        "url": "https://www.thesmackdownhotel.com/wrestlers/roman-reigns"
+      }
+    ]
+  }
+]

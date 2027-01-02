@@ -1198,9 +1198,11 @@ test('Before the Bell scores all 120 permutations and preserves picks in the rev
 
 const firstRun=require('./mystery-wrestler-january-2027.json');
 const winterRun=require('./mystery-wrestler-winter-2027.json');
-const bonusMystery=[...firstRun,...winterRun];
-test('both daily games cover 40 distinct UTC dates without changing saves or surrounding puzzles',()=>{
- assert.equal(firstRun.length,20);assert.equal(winterRun.length,20);
+const lateWinterRun=require('./mystery-wrestler-late-winter-2027.json');
+const winterGames=[...winterRun,...lateWinterRun];
+const bonusMystery=[...firstRun,...winterGames];
+test('both daily games cover 60 distinct UTC dates and preserve daily numbering',()=>{
+ assert.equal(firstRun.length,20);assert.equal(winterRun.length,20);assert.equal(lateWinterRun.length,20);
  assert.equal(Challenges.bonus.start,'2027-01-05');
  assert.equal(Challenges.bonus.pairs.length,bonusMystery.length);
  const bonus={start:Challenges.bonus.start,puzzles:bonusMystery};
@@ -1222,7 +1224,8 @@ test('both daily games cover 40 distinct UTC dates without changing saves or sur
   assert.equal(MysteryWrestler.key(m),'ringlink-mystery-v1-'+day);
   if(i<0||i>=bonusMystery.length){
    assert.deepEqual(c.pair,Challenges.schedule[(c.number-1)%Challenges.schedule.length]);
-   assert.equal(m.puzzle,MysteryWrestler.daily(mysteryDaily,day,day).puzzle);
+   const baseDay=i<0?day:PlayerRecords.shift(day,-bonusMystery.length);
+   assert.equal(m.puzzle,MysteryWrestler.daily(mysteryDaily,baseDay,day).puzzle);
   }else{
    assert.deepEqual(c.pair,Challenges.bonus.pairs[i]);
    assert.ok(Challenges.resolve(g,c.pair,require('./game-pairs').names),day+': '+c.pair);
@@ -1233,13 +1236,15 @@ test('both daily games cover 40 distinct UTC dates without changing saves or sur
  assert.equal(MysteryWrestler.daily(mysteryDaily,bonus.start,'2027-01-04',bonus),null);
 });
 
-test('winter handoff: January 24 stays put, both games resume their original cycles on February 14',()=>{
+test('winter handoff: preserve the first two packs and resume the base games on March 6',()=>{
  const bonus={start:Challenges.bonus.start,puzzles:bonusMystery};
  for(const [day,number,puzzle,pair] of [
   ['2027-01-24',53,firstRun.at(-1),['AR Fox','Kevin Knight']],
   ['2027-01-25',54,winterRun[0],['Sting','Adam Copeland']],
   ['2027-02-13',73,winterRun.at(-1),['Ric Flair','Mike Bailey']],
-  ['2027-02-14',74,mysteryDaily[26],Challenges.schedule[73]]
+  ['2027-02-14',74,lateWinterRun[0],['Sting','The Undertaker']],
+  ['2027-03-05',93,lateWinterRun.at(-1),['Adam Copeland','Ricky Starks']],
+  ['2027-03-06',94,mysteryDaily[26],Challenges.schedule[93]]
  ]){
   const d=Challenges.daily(day),m=MysteryWrestler.daily(mysteryDaily,day,day,bonus);
   assert.equal(d.number,number);assert.deepEqual(d.pair,pair);
@@ -1251,12 +1256,12 @@ test('winter handoff: January 24 stays put, both games resume their original cyc
 test('new connections need an intermediate opponent, avoid spoilers and support completed saves',()=>{
  const g=build(require('./data.json')),groups=require('./game-pairs').names;
  const lastSeen=new Map();
- for(let i=0;i<winterRun.length;i++){
+ for(let i=0;i<winterGames.length;i++){
   const day=PlayerRecords.shift('2027-01-25',i);
   const challenge=Challenges.daily(day),{pair,best}=Challenges.resolve(g,challenge.pair,groups);
   assert.ok(best>=2&&best<=6,day);
   for(const name of pair){
-   assert.ok(!MysteryWrestler.isCorrect(winterRun[i],name),day);
+   assert.ok(!MysteryWrestler.isCorrect(winterGames[i],name),day);
    if(lastSeen.has(name))assert.ok(i-lastSeen.get(name)>=7,day+': '+name);
    lastSeen.set(name,i);
   }
@@ -1269,7 +1274,7 @@ test('new connections need an intermediate opponent, avoid spoilers and support 
 test('winter identities have sourced clues, accepted aliases, portraits and spoiler-free shares',()=>{
  const {reviewFor}=require('./promotion-reviews'),photos=require('./mystery-portraits.json');
  const bonus={start:Challenges.bonus.start,puzzles:bonusMystery};
- for(const [i,q] of winterRun.entries()){
+ for(const [i,q] of winterGames.entries()){
   const review=reviewFor(q),day=PlayerRecords.shift('2027-01-25',i);
   const challenge=MysteryWrestler.daily(mysteryDaily,day,day,bonus);
   assert.ok(photos[review.name]);assert.ok(q.references.some(r=>r.url===review.sources[0].url));
@@ -1289,11 +1294,15 @@ test('winter identities have sourced clues, accepted aliases, portraits and spoi
  }
 });
 
-test('first 80 Mystery Wrestler dates have no repeat identity before the base cycle wraps',()=>{
+test('first 100 Mystery Wrestler dates have no repeat identity before the base cycle wraps',()=>{
  const bonus={start:Challenges.bonus.start,puzzles:bonusMystery};
  const {reviewFor}=require('./promotion-reviews');
  const identity=day=>reviewFor(MysteryWrestler.daily(mysteryDaily,day,day,bonus).puzzle).name;
- const first80=Array.from({length:80},(_,i)=>identity(PlayerRecords.shift(MysteryWrestler.epoch,i)));
- assert.equal(new Set(first80).size,80);
- assert.equal(identity('2027-02-28'),first80[0]);
+ const first100=Array.from({length:100},(_,i)=>identity(PlayerRecords.shift(MysteryWrestler.epoch,i)));
+ assert.equal(new Set(first100).size,100);
+ for(let i=0;i<14;i++){
+  const date=PlayerRecords.shift('2027-03-06',i);
+  assert.equal(MysteryWrestler.daily(mysteryDaily,date,date,bonus).puzzle,mysteryDaily[26+i]);
+ }
+ assert.equal(identity('2027-03-20'),first100[0]);
 });

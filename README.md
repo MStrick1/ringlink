@@ -68,9 +68,9 @@ Daily #001 starts December 3, 2026 UTC. The immutable v1 schedule contains 156 d
 
 Sharing uses the current site's origin; development links remain on development. Daily links contain their date; custom links contain two endpoints, never a solution. Result text includes matchup, outcome, moves, archive best, hints and link, without intermediate wrestlers. Clipboard fallback displays selectable text. No server, scheduled deployment, archive format change or new environment variables.
 
-### January–February 2027 daily run
+### January–March 2027 daily run
 
-RingLink Daily and Mystery Wrestler each have 40 bonus puzzles: January 5–24 and January 25–February 13, 2027 (UTC). The two Mystery Wrestler files are concatenated in that order in the build. Keep each date paired with the same index in the connection bonus; never append to the underlying v1 cycles. The original cycles resume on their original dates outside the bonus window. Daily numbers, save keys and dated links outside the bonus window are unchanged. The build audits both Connection schedules, and strict release mode refuses an archive with missing routes. The bonus Mystery Wrestler clues are fixed, with event links shown after play. The other games still deal from their own banks, not from the calendar.
+RingLink Daily and Mystery Wrestler each have 60 bonus puzzles: January 5–24, January 25–February 13 and February 14–March 5, 2027 (UTC). The three Mystery Wrestler files are concatenated in that order in the build. Keep each date paired with the same index in the connection bonus; never append to the underlying v1 cycles. On March 6, connections resume by calendar date, while Mystery Wrestler picks up the 14 unplayed base identities before repeating on March 20. Daily numbers, save keys and dated link formats are unchanged. The build audits both Connection schedules, and strict release mode refuses an archive with missing routes. The bonus Mystery Wrestler clues are fixed, with event links shown after play. The other games still deal from their own banks, not from the calendar.
 
 ### Chain result motif
 

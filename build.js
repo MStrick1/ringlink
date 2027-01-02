@@ -84,7 +84,8 @@ MysteryWrestler.validate(mysteryDaily);
 assert.equal(mysteryDaily.length,40,'Preserve the v1 daily schedule; do not reorder or append');
 const mysteryBonus=[
  ...require('./mystery-wrestler-january-2027.json'),
- ...require('./mystery-wrestler-winter-2027.json')
+ ...require('./mystery-wrestler-winter-2027.json'),
+ ...require('./mystery-wrestler-late-winter-2027.json')
 ];
 assert.equal(mysteryBonus.length,Challenges.bonus.pairs.length,'Daily bonus games must cover the same dates');
 MysteryWrestler.validate([...mysteryDaily,...mysteryBonus]);
