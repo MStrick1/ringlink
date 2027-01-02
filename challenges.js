@@ -45,7 +45,28 @@ const Challenges=(()=>{
   ["Kevin Knight","Randy Savage"],
   ["Adam Copeland","Hangman Adam Page"],
   ["Swerve Strickland","Big Bill"],
-  ["Ric Flair","Mike Bailey"]
+  ["Ric Flair","Mike Bailey"],
+  // February 14–March 5 (UTC).
+  ["Sting","The Undertaker"],
+  ["Claudio Castagnoli","Jake Roberts"],
+  ["AR Fox","Christian Cage"],
+  ["Bobby Lashley","Randy Savage"],
+  ["Chris Jericho","Kevin Knight"],
+  ["Adam Copeland","Kenny Omega"],
+  ["Mike Bailey","Triple H"],
+  ["Brody King","Nick Wayne"],
+  ["CM Punk","Sting"],
+  ["Darby Allin","Jake Roberts"],
+  ["Bobby Lashley","Ricky Starks"],
+  ["Kevin Knight","Shawn Michaels"],
+  ["Hangman Adam Page","Ric Flair"],
+  ["Nick Jackson","Triple H"],
+  ["Mike Bailey","Swerve Strickland"],
+  ["AR Fox","Sting"],
+  ["Randy Savage","Shelton Benjamin"],
+  ["Big Bill","Matt Jackson"],
+  ["Kevin Knight","The Undertaker"],
+  ["Adam Copeland","Ricky Starks"]
  ]};
  function today(now=new Date()){return now.toISOString().slice(0,10);}
  function daily(day){
